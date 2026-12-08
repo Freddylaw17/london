@@ -1,0 +1,24 @@
+name: Data correction
+description: Report a wrong, outdated or missing entry
+labels: [data]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Church name and charity number (or parish id)
+      placeholder: "St Paul's Cathedral, 1206171"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what it should be
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link that shows the correct value
+      placeholder: https://
+    validations:
+      required: true

@@ -83,6 +83,16 @@ python3 -m http.server 8000
 All three scripts use only the Python standard library. GitHub Actions runs them on
 every push and pull request, and checks that every file the page loads exists.
 
+**Page check.** `node tests/page_check.js` opens the page in a real browser
+(Playwright, Chromium), on a phone and a desktop screen, with a slowed-down
+processor and a slow line. It fails if the page throws a JavaScript error, if the
+markers or ward areas on the map do not match the data, if the markers are drawn
+more than once at start-up, if the layout shift (CLS) is over 0.1, or if the tabs,
+search, church card or compare table stop working. It also checks that
+`vendor/leaflet-1.9.4.js` is the published file. GitHub Actions runs it on every
+push. To run it yourself: `npm install --no-save playwright`, then
+`npx playwright install chromium`.
+
 `validate.py` checks required fields and types, unique ids, that every point is
 inside Greater London, that every named borough and ward exists, and that every
 point lies inside the borough and the ward its record names.

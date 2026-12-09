@@ -1,0 +1,114 @@
+/* Page check for the London map (added 9 Dec 2026).
+   Opens the real page in a headless browser, on a phone and a desktop screen, and fails if:
+   - the page throws a JavaScript error;
+   - the markers or ward areas on the map do not match the data;
+   - the markers are drawn more than once while the page starts (start-up speed);
+   - the page jumps while loading (Cumulative Layout Shift above the budget);
+   - the main controls (tabs, search, church card, compare table) stop working.
+   Requests to other sites are blocked, so the result does not depend on the network.
+   Run:  node tests/page_check.js   (needs: npm i playwright && npx playwright install chromium) */
+const {chromium, devices} = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+
+const ROOT = path.resolve(__dirname, '..');
+const CLS_BUDGET = 0.1;            // Google's "good" threshold
+const SLOW_MS = 300;
+const LEAFLET_SHA256 = '20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';  // as published by leafletjs.com for 1.9.4
+const TYPES = {'.html':'text/html; charset=utf-8', '.js':'application/javascript', '.json':'application/json', '.css':'text/css', '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml', '.txt':'text/plain'};
+
+function serve() {
+  return new Promise(res => {
+    const s = http.createServer((q, r) => {
+      let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+      const f = path.join(ROOT, p);
+      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+      r.writeHead(200, {'content-type': TYPES[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r);
+    }).listen(0, '127.0.0.1', () => res(s));
+  });
+}
+
+const fails = [];
+const check = (ok, what) => { console.log((ok ? '  ok   ' : '  FAIL ') + what); if (!ok) fails.push(what); };
+
+async function open(browser, base, opt, hash) {
+  const ctx = await browser.newContext(opt), page = await ctx.newPage(), errs = [];
+  page.on('pageerror', e => errs.push(e.message));
+  await page.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({type: 'layout-shift', buffered: true});
+  });
+  // a slow phone on a slow line: the page paints before its scripts and data arrive, which is when layout shift shows
+  const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 4});
+  await page.route('**/*', async r => { if (!r.request().url().startsWith(base)) return r.abort();
+    if (r.request().resourceType() !== 'document') await new Promise(f => setTimeout(f, SLOW_MS)); try { await r.continue(); } catch (e) {} });
+  // count how many times the church markers are cleared and redrawn
+  await page.route('**/vendor/leaflet-1.9.4.js', r => r.fulfill({contentType: 'application/javascript',
+    body: fs.readFileSync(path.join(ROOT, 'vendor/leaflet-1.9.4.js'), 'utf8') +
+      '\n;(function(){var c=L.LayerGroup.prototype.clearLayers;window.__clears=new Map();L.LayerGroup.prototype.clearLayers=function(){window.__clears.set(this,(window.__clears.get(this)||0)+1);return c.apply(this,arguments)}})();'}));
+  await page.goto(base + '/' + (hash || ''), {waitUntil: 'load'});
+  await page.waitForTimeout(7000);
+  await cdp.send('Emulation.setCPUThrottlingRate', {rate: 1});   // full speed again for the control checks
+  return {ctx, page, errs};
+}
+
+(async () => {
+  const sha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'vendor/leaflet-1.9.4.js'))).digest('base64');
+  console.log('Leaflet file'); check(sha === LEAFLET_SHA256, 'vendor/leaflet-1.9.4.js is the published 1.9.4 file');
+
+  const server = await serve(), base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch();
+  const screens = [['phone', devices['Moto G4']], ['desktop', {viewport: {width: 1350, height: 940}}]];
+
+  for (const [name, opt] of screens) {
+    // 1. home view
+    console.log(`${name}: home view`);
+    let {ctx, page, errs} = await open(browser, base, opt);
+    const s = await page.evaluate(() => {
+      let markers = 0; mk.eachLayer(() => markers++);
+      let wards = 0, coloured = 0; wLayer.eachLayer(l => { wards++; if (l.options.fillColor) coloured++; });
+      return {markers, churches: DATA.length, top: TOP.length, wards, coloured, wardData: WG.features.length,
+        redraws: window.__clears.get(mk) || 0, list: document.querySelectorAll('#list > *').length, cls: window.__cls,
+        uxmain: document.getElementById('uxmain').children.length, boot: __boot};
+    });
+    check(errs.length === 0, 'no JavaScript errors' + (errs.length ? ': ' + errs[0] : ''));
+    check(s.markers === s.top && s.top === s.churches, `one marker for each church (${s.markers} markers, ${s.churches} churches)`);
+    check(s.wards === s.wardData && s.coloured === s.wards, `every ward is drawn and coloured (${s.coloured} of ${s.wardData})`);
+    check(s.redraws === 1 && s.boot === false, `markers drawn once at start-up (drawn ${s.redraws} time(s))`);
+    check(s.list > 0 && s.uxmain > 0, 'church list and main filters are filled');
+    check(s.cls <= CLS_BUDGET, `layout shift ${s.cls.toFixed(3)} within ${CLS_BUDGET}`);
+
+    // 2. controls
+    console.log(`${name}: controls`);
+    const panel = async k => { await page.click(`.uxtab[data-p="${k}"]`); return page.$eval('#shell', e => e.dataset.ldp); };
+    check(await panel('w') === 'w' && await panel('x') === 'x' && await panel('c') === 'c', 'Churches / Wards / Layers tabs switch the panel');
+    await page.click('#vTable'); await page.waitForTimeout(400);
+    const tv = await page.$eval('#shell', e => e.dataset.view);
+    await page.click('#vMap'); await page.waitForTimeout(300);
+    check(tv === 'table' && await page.$eval('#shell', e => e.dataset.view) === 'map', 'Compare table opens and the map comes back');
+    await page.fill('#q', 'baptist'); await page.waitForTimeout(800);
+    const found = await page.evaluate(() => S.rows.length);
+    check(found > 0 && found < s.churches, `search narrows the list (${found} for "baptist")`);
+    await page.fill('#q', ''); await page.waitForTimeout(600);
+    await page.evaluate(() => select(TOP[0].n)); await page.waitForTimeout(500);
+    check(await page.evaluate(() => !document.getElementById('card').hidden && document.querySelector('#card h2').textContent === TOP[0].name), 'a church card opens with the church name');
+    check(errs.length === 0, 'no JavaScript errors after using the controls' + (errs.length ? ': ' + errs[0] : ''));
+    const churchN = await page.evaluate(() => TOP[0].n), wardC = await page.evaluate(() => WG.features[0].properties.ward24_code);
+    await ctx.close();
+
+    // 3. direct links
+    for (const [label, hash, test] of [
+      ['church link', '#c' + encodeURIComponent(churchN), () => !document.getElementById('card').hidden && S.sel === TOP[0].n],
+      ['ward link', '#w' + wardC, () => !document.getElementById('card').hidden && S.wsel === WG.features[0].properties.ward24_code]]) {
+      console.log(`${name}: ${label}`);
+      ({ctx, page, errs} = await open(browser, base, opt, hash));
+      check(errs.length === 0, 'no JavaScript errors' + (errs.length ? ': ' + errs[0] : ''));
+      check(await page.evaluate(test), 'the card for the linked item is open');
+      const cls = await page.evaluate(() => window.__cls);
+      check(cls <= CLS_BUDGET, `layout shift ${cls.toFixed(3)} within ${CLS_BUDGET}`);
+      await ctx.close();
+    }
+  }
+  await browser.close(); server.close();
+  if (fails.length) { console.log(`\n${fails.length} check(s) failed:`); fails.forEach(f => console.log(' - ' + f)); process.exit(1); }
+  console.log('\nAll page checks passed.');
+})().catch(e => { console.error(e); process.exit(1); });

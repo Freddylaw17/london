@@ -1,5 +1,20 @@
 # Changelog
 
+## 9 December 2026 (page check in a real browser)
+
+- New `tests/page_check.js`, run by GitHub Actions on every push next to the data
+  checks. It opens the page in Chromium on a phone and a desktop screen, with the
+  processor slowed 4 times and each file delayed by 0.3 s, and fails on:
+  a JavaScript error; map markers or ward areas that do not match the data; markers drawn more than
+  once at start-up;
+  a layout shift (CLS) over 0.1; main controls that stop working; or a
+  `vendor/leaflet-1.9.4.js` that is not the published file.
+- Tested against older versions of the page: it fails when the start-up change of
+  9 December is taken out ("drawn 4 times") and when the last start-up script is
+  removed. A shift of 0.031 (one moved style block) stays under the 0.1 limit and
+  passes, by design.
+- No change to the page or the data.
+
 ## 9 December 2026 (layout shift, round 2)
 
 - PageSpeed measured a layout shift of 0.161 once Leaflet came from this site.

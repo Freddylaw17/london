@@ -1,17 +1,30 @@
-# Data licence
+# Data licence: Open Database License (ODbL) 1.0
 
-The files in this `data/` folder are © 2026 Freddy Law and are released under the
-**Creative Commons Attribution 4.0 International licence (CC BY 4.0)**:
-https://creativecommons.org/licenses/by/4.0/
+The database in this folder (`data/`) and the data files the map loads from the
+repository root (`layers.json`, `streets.json`, `osbase/`, and the data held in
+`ur7.js` and `act8.js`) are made available under the
+[Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The individual contents of the database are under the
+[Database Contents License (DbCL) 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
 
-You may copy, share and adapt the data for any purpose, including commercial use,
-as long as you give credit. Suggested credit:
+You are free to copy, share, adapt and build on the data, including commercially,
+as long as you:
 
-> The London Church Index, Freddy Law (2026), https://github.com/freddylaw17/london-churches-and-data, CC BY 4.0.
-> Contains public sector information licensed under the Open Government Licence v3.0.
+- **Attribute:** credit "5000 London Churches and London Data, by Freddy Law"
+  with a link to https://github.com/freddylaw17/london-churches-and-data, and keep
+  the source notices in [`../NOTICE.md`](../NOTICE.md);
+- **Share alike:** if you publicly use an adapted version of the database, offer
+  that adapted database under the ODbL as well;
+- **Keep it open:** do not apply technical measures that stop others from using
+  the database, unless you also offer an unrestricted version.
 
-The data is built partly from third-party sources, whose own terms still apply to
-what came from them. They are listed in [`../NOTICE.md`](../NOTICE.md).
+## Why ODbL
 
-The code in this repository (`index.html`, `scripts/`) is under the MIT licence in
+About 1,760 church locations, and part of the contact details, come from
+OpenStreetMap, which is licensed under the ODbL. A database built with them must
+stay under the ODbL when it is shared. The other sources (Charity Commission, ONS,
+GLA, DfE, TfL, HM Land Registry, Metropolitan Police, Ordnance Survey) are under
+the Open Government Licence v3.0 or similar open terms, which allow this.
+
+The code (HTML, JavaScript, Python) is under the MIT licence in
 [`../LICENSE`](../LICENSE).

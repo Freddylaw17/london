@@ -1,0 +1,940 @@
+{
+ "about": "Points that fall outside the borough or ward their record names. Each is a real discrepancy to look into: the point, or the borough/ward field, may be wrong. Regenerate with: python3 scripts/validate.py --update-known",
+ "borough": {
+  "1057133": {
+   "name": "St Mary and St George Coptic Orthodox Charity",
+   "named": "Barking and Dagenham",
+   "point_in": "Newham",
+   "address": "30 Fieldway, Dagenham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1059649": {
+   "name": "Grace Chapel London Trust",
+   "named": "Barnet",
+   "point_in": "Camden",
+   "address": "107 Station Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1061736": {
+   "name": "Rhema Christian Ministries - School of Psalmody",
+   "named": "Croydon",
+   "point_in": "Lambeth",
+   "address": "Rhema House, 11 Woodside Green, South Norwood, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1070584": {
+   "name": "Frontline Ministries Enfield Trust",
+   "named": "Enfield",
+   "point_in": "Haringey",
+   "address": "Flat 7, Swift House, 1 Bloomsbury Avenue, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1074632": {
+   "name": "Life Chapel Ministries Limited",
+   "named": "Barking and Dagenham",
+   "point_in": "Redbridge",
+   "address": "56 Davington Road, Dagenham - Essex",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1080712": {
+   "name": "Heart2heart Sanctuary House LTD.",
+   "named": "Croydon",
+   "point_in": "Lambeth",
+   "address": "Heart2Heart Sanctaury House Ltd., PO Box 2096, CROYDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1083578": {
+   "name": "Feed My Lambs Healing and Deliverance Ministries",
+   "named": "Bromley",
+   "point_in": "Lewisham",
+   "address": "5 Ridgeway Drive, Bromley",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1084777": {
+   "name": "RCCG Inspiration House",
+   "named": "Bexley",
+   "point_in": "Greenwich",
+   "address": "Royal Greenwich Trust School (temporary Sunday venue), Greenwich, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1085892": {
+   "name": "London Shepherd Church",
+   "named": "Merton",
+   "point_in": "Sutton",
+   "address": "36 Cheshire Close, Mitcham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1088861": {
+   "name": "Sacred Sanctuary Apostolic Church",
+   "named": "Croydon",
+   "point_in": "Bromley",
+   "address": "6 Wisbeach Road, Croydon",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1090732": {
+   "name": "Christian Family Ministry",
+   "named": "Brent",
+   "point_in": "Camden",
+   "address": "22 Fairway Avenue, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1093970": {
+   "name": "Brooks of Life Ministries International",
+   "named": "Ealing",
+   "point_in": "Hounslow",
+   "address": "396 Shropshire Court, Copley Close, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1103392": {
+   "name": "City Gates Church",
+   "named": "Camden",
+   "point_in": "City of London",
+   "address": "43-45 Camden Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1104080": {
+   "name": "Only Believe Christian Assembly",
+   "named": "Lambeth",
+   "point_in": "Wandsworth",
+   "address": "29 Lambeth Walk, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1105674": {
+   "name": "Christ Faith Tabernacle",
+   "named": "Lewisham",
+   "point_in": "Greenwich",
+   "address": "CFT New Cross, Bethesda Building, 56-62 New Cross Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1107680": {
+   "name": "Redeemed Christian Church of God (\"RCCG\") Jesus Pavilion",
+   "named": "Bromley",
+   "point_in": "Bexley",
+   "address": "5 Wagtail Way, Orpington",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1111510": {
+   "name": "Power of the Living Word Ministries International",
+   "named": "Lambeth",
+   "point_in": "Wandsworth",
+   "address": "Power ofthe Living Word Ministries, Premier House, 325 Streatham High Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1111838": {
+   "name": "Global Harvest Ministries",
+   "named": "Croydon",
+   "point_in": "Lewisham",
+   "address": "391 Chipstead Valley Road, Coulsdon",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1113543": {
+   "name": "Word of Life Ministries",
+   "named": "Islington",
+   "point_in": "Hackney",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1119702": {
+   "name": "Freedom House International Ministries",
+   "named": "Hackney",
+   "point_in": "Brent",
+   "address": "20-22 Wenlock Road, London, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1123343": {
+   "name": "Potters House Christian Fellowship UK Wandsworth Church",
+   "named": "Greenwich",
+   "point_in": "Wandsworth",
+   "address": "PO Box 73866, London, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1125429": {
+   "name": "Power and Mercy Outreach International Ministries",
+   "named": "Greenwich",
+   "point_in": "Hackney",
+   "address": "140 Llanover Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1125974": {
+   "name": "Bethel Prayer Centre International Ministries",
+   "named": "Lambeth",
+   "point_in": "Croydon",
+   "address": "345 Davidson Road, Croydon",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1126546": {
+   "name": "Christ Royal Assembly",
+   "named": "Southwark",
+   "point_in": "Greenwich",
+   "address": "68 Chilton Grove, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1127358": {
+   "name": "Salvation and Deliverance Ministry Apostolic Intl",
+   "named": "Croydon",
+   "point_in": "Bromley",
+   "address": "5 Gurney Crescent, Croydon",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1128397": {
+   "name": "Emmanuel Evangelical Church North London Limited",
+   "named": "Waltham Forest",
+   "point_in": "Enfield",
+   "address": "33 Higham Station Avenue, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1128713": {
+   "name": "Bible Life Christian Centre LTD",
+   "named": "Bexley",
+   "point_in": "Southwark",
+   "address": "9 Clive Avenue, Crayford, Dartford",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1129920": {
+   "name": "St Richard of Chichester, Hanworth",
+   "named": "Hounslow",
+   "point_in": "Richmond upon Thames",
+   "address": "St Richard's Church, 35 Forge Lane, Hanworth, Feltham",
+   "location_basis": "Church building (OpenStreetMap), matched by name"
+  },
+  "1129962": {
+   "name": "Gujarati Christian Fellowship United Kingdom",
+   "named": "Hillingdon",
+   "point_in": "Brent",
+   "address": "210 Grosvenor Avenue, HAYES, Middlesex",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1130357": {
+   "name": "Gomer Faith Ministries",
+   "named": "Redbridge",
+   "point_in": "Waltham Forest",
+   "address": "3 Rivington Avenue, Woodford Green",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1130950": {
+   "name": "Bethel International Revival Church",
+   "named": "Kingston upon Thames",
+   "point_in": "Merton",
+   "address": "75 Roebuck Road, Chessington",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1131256": {
+   "name": "The Reality of Grace Ministries International Limited",
+   "named": "Islington",
+   "point_in": "Hackney",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1132782": {
+   "name": "Emmanuel Christian Fellowship Manor Park",
+   "named": "Redbridge",
+   "point_in": "Newham",
+   "address": "66 Marlands Road, Ilford",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1133323": {
+   "name": "The Redeemed Christian Church of God Redemption Light Parish",
+   "named": "Havering",
+   "point_in": "Barking and Dagenham",
+   "address": "50 Stanley Road North, Rainham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1135233": {
+   "name": "Newday Ministries",
+   "named": "Barking and Dagenham",
+   "point_in": "Waltham Forest",
+   "address": "74 Westrow Drive, Barking",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1135492": {
+   "name": "The Believers Mission",
+   "named": "Greenwich",
+   "point_in": "Lewisham",
+   "address": "63 Wendover Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1135963": {
+   "name": "Redeemed Christian Church of God - House of Hope for All the Nations",
+   "named": "Richmond upon Thames",
+   "point_in": "Wandsworth",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1136365": {
+   "name": "Potters House Christian Church Lewisham",
+   "named": "Greenwich",
+   "point_in": "Lewisham",
+   "address": "433 Rochester Way, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1136761": {
+   "name": "Jesus Life Ministry",
+   "named": "Lambeth",
+   "point_in": "Southwark",
+   "address": "61-65 Paulet Road, Camberwell, London",
+   "location_basis": "Church building (OpenStreetMap), matched by name"
+  },
+  "1137274": {
+   "name": "Catholic Voices",
+   "named": "Westminster",
+   "point_in": "Hillingdon",
+   "address": "6 Orme Court, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1137360": {
+   "name": "Evangelists for Christ Ministries",
+   "named": "Westminster",
+   "point_in": "Havering",
+   "address": "85 Great Portland street,, First Floor, London,",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1137892": {
+   "name": "Christ Light Assemblies",
+   "named": "Bexley",
+   "point_in": "Greenwich",
+   "address": "Christ Light Assemblies UK, 2 Cross Street, Erith, Erith, Kent",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1138288": {
+   "name": "Fresh Grace Global Christian Centre",
+   "named": "Bexley",
+   "point_in": "Greenwich",
+   "address": "119 Picardy Road, Belvedere",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1138293": {
+   "name": "All Saints Church, Queensbury (Diocese of London)",
+   "named": "Harrow",
+   "point_in": "Brent",
+   "address": "24 Waltham Drive, Edgware",
+   "location_basis": "Church building (OpenStreetMap), matched by name"
+  },
+  "1140111": {
+   "name": "St Peter, Belsize Park",
+   "named": "Brent",
+   "point_in": "Camden",
+   "address": "2A Braemar Avenue, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1141121": {
+   "name": "Kingdom Baptist Church",
+   "named": "Lambeth",
+   "point_in": "Southwark",
+   "address": "Kingdom Baptist Church, 61-65 Paulet Road, London",
+   "location_basis": "Church building (OpenStreetMap), matched by name"
+  },
+  "1141528": {
+   "name": "Shoreline Calvary North London Limited",
+   "named": "Croydon",
+   "point_in": "Camden",
+   "address": "26 Estcourt Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1141785": {
+   "name": "The Gospel Faith Mission International (Gofamint)uk Branch",
+   "named": "Lambeth",
+   "point_in": "Greenwich",
+   "address": "13 Broxholm Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1141926": {
+   "name": "RCCG Christ Chapel",
+   "named": "Barking and Dagenham",
+   "point_in": "Newham",
+   "address": "14 Farm Close, Dagenham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1144400": {
+   "name": "Daystar Ministries/ Dsm",
+   "named": "Croydon",
+   "point_in": "Sutton",
+   "address": "19 Gravel Hill, Croydon",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1145157": {
+   "name": "The Redeemed Christian Church of God the King's Court",
+   "named": "Sutton",
+   "point_in": "Wandsworth",
+   "address": "21 Tewkesbury Road, Carshalton",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1145905": {
+   "name": "Tower of Grace Church of All Nations",
+   "named": "Barking and Dagenham",
+   "point_in": "Redbridge",
+   "address": "7 Berryman Close, Dagenham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1146216": {
+   "name": "Living Springs Christian Centre",
+   "named": "Greenwich",
+   "point_in": "Lewisham",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1150350": {
+   "name": "Vessel Unto Honour Christ Apostolic Church",
+   "named": "Bexley",
+   "point_in": "Haringey",
+   "address": "29 Sutherland Road, Belvedere",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1151492": {
+   "name": "RCCG House of Praise Kidbrooke",
+   "named": "Greenwich",
+   "point_in": "Southwark",
+   "address": "4 Merbury Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1153326": {
+   "name": "Stratford Church of Christ",
+   "named": "Barking and Dagenham",
+   "point_in": "Newham",
+   "address": "9 Plymouth House, Keir Hardie Way, BARKING, Essex",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1154231": {
+   "name": "The Redeemed Christian Church of God, Shekhinah Glory of the Living God (Rccgsglg)",
+   "named": "Southwark",
+   "point_in": "Westminster",
+   "address": "Flat 9, Harbord House, Cope Street, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1154926": {
+   "name": "The Emmanuel Church, UK",
+   "named": "Barking and Dagenham",
+   "point_in": "Newham",
+   "address": "113 Movers Lane, Barking",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1156050": {
+   "name": "South Harrow Christian Fellowship",
+   "named": "Brent",
+   "point_in": "Harrow",
+   "address": "553 Kenton Road, Harrow",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1156097": {
+   "name": "Christ Miracle Church Mission",
+   "named": "Waltham Forest",
+   "point_in": "Hackney",
+   "address": "Christ Miracle Church Mission, Regent 88, 210 Church Road, Leyton, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1162861": {
+   "name": "The Living Ark Apostolic Ministry Limited",
+   "named": "Islington",
+   "point_in": "Hackney",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1165076": {
+   "name": "House of Mercy Church Worldwide",
+   "named": "Greenwich",
+   "point_in": "Lewisham",
+   "address": "Flat 57, Acworth House, Barnfield Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1165975": {
+   "name": "Faith Christian Ministries London",
+   "named": "Lewisham",
+   "point_in": "Southwark",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1167558": {
+   "name": "Bethal Paradise Church",
+   "named": "Hackney",
+   "point_in": "Tower Hamlets",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1169864": {
+   "name": "The Liberty Church",
+   "named": "Waltham Forest",
+   "point_in": "Redbridge",
+   "address": "Liberty Point, 4 High Elms, Woodford Green",
+   "location_basis": "Ministry headquarters (trustees' report 2025 and charity register)"
+  },
+  "1170777": {
+   "name": "The Healing Church of God in Christ",
+   "named": "Newham",
+   "point_in": "Westminster",
+   "address": "Healing Church Of God In Christ, 62 Field Road, LONDON, Forest Gate",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1171242": {
+   "name": "New House of Sion",
+   "named": "Southwark",
+   "point_in": "Newham",
+   "address": "Flat 22, Millbrook House, Peckham Park Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1171311": {
+   "name": "The Redeemed Christian Church of God Rehoboth Centre Beckenham",
+   "named": "Sutton",
+   "point_in": "Bromley",
+   "address": "99 Ferndale Crescent, CARSHALTON, Surrey",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1171320": {
+   "name": "The Redeemed Christian Church of God Embassy of Faith",
+   "named": "Havering",
+   "point_in": "Newham",
+   "address": "67 Christchurch Avenue, Rainham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1171662": {
+   "name": "Woolwich Evangelical Church",
+   "named": "Lewisham",
+   "point_in": "Greenwich",
+   "address": "C/O 83 Durham Hill, Bromley",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1176992": {
+   "name": "The Redeemed Evangelical Mission",
+   "named": "Barnet",
+   "point_in": "Newham",
+   "address": "30 Oakleigh Road South, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1177452": {
+   "name": "Evangelical Global Outreach Church",
+   "named": "Newham",
+   "point_in": "Barking and Dagenham",
+   "address": "137 Hooper Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1178245": {
+   "name": "Living Praise Chapel",
+   "named": "Richmond upon Thames",
+   "point_in": "Hounslow",
+   "address": "3 Edwin Stray House, Glebe Way, Hanworth, Feltham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1179042": {
+   "name": "Mission Fellowship International",
+   "named": "Croydon",
+   "point_in": "Lewisham",
+   "address": "45 Virginia Road, Thornton Heath",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1179777": {
+   "name": "St Thomas's Church, Finsbury Park, London",
+   "named": "Hackney",
+   "point_in": "Islington",
+   "address": "St John's Vicarage, 2a Gloucester Drive, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1181970": {
+   "name": "Joy Christian Centre International",
+   "named": "Waltham Forest",
+   "point_in": "Camden",
+   "address": "94 Leslie Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1183120": {
+   "name": "Sureway International Christian Ministries",
+   "named": "Croydon",
+   "point_in": "Lambeth",
+   "address": "17 Stonecroft Way, Croydon",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1183934": {
+   "name": "The London Full Gospel Finchley Church",
+   "named": "Kingston upon Thames",
+   "point_in": "Camden",
+   "address": "7 Amberwood Rise, NEW MALDEN, Surrey",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1185204": {
+   "name": "United Assembly of God International",
+   "named": "Barnet",
+   "point_in": "Haringey",
+   "address": "19 Morphou Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1186975": {
+   "name": "World Outreach Evangelism",
+   "named": "Lewisham",
+   "point_in": "Southwark",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1189999": {
+   "name": "Pierre de Vie Church",
+   "named": "Newham",
+   "point_in": "Barking and Dagenham",
+   "address": "International House, 12 Constance Street, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1190229": {
+   "name": "Emmanuel Christian Fellowship - Walthamstow",
+   "named": "Enfield",
+   "point_in": "Waltham Forest",
+   "address": "8 Broadlands Avenue, ENFIELD",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1190743": {
+   "name": "Hope & Anchor Community Church",
+   "named": "Camden",
+   "point_in": "Tower Hamlets",
+   "address": "39A CAMDEN HIGH STREET, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1191717": {
+   "name": "Lighthouse Ministry",
+   "named": "Greenwich",
+   "point_in": "Lambeth",
+   "address": "305,, 10 Lighthouse view, SE10 0YE, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1191797": {
+   "name": "Glorious Council International Ministries",
+   "named": "Islington",
+   "point_in": "Hackney",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1192974": {
+   "name": "Christ Family Foursquare Church",
+   "named": "Brent",
+   "point_in": "Harrow",
+   "address": "1 Falcon Way, Harrow",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1193303": {
+   "name": "Christ Preachers Chamber",
+   "named": "Newham",
+   "point_in": "Barking and Dagenham",
+   "address": "Flat 15, College Point, Wolffe Gardens, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1194648": {
+   "name": "Christ Divine Grace International Ministries",
+   "named": "Hackney",
+   "point_in": "Newham",
+   "address": "Flat 7, Clifford Lawton House, 3 Whiston Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1195862": {
+   "name": "Mandarin Evangelical Church London LTD",
+   "named": "Newham",
+   "point_in": "Camden",
+   "address": "165 Legacy Tower, 88 Great Eastern Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1197054": {
+   "name": "Light of the World Ministries International",
+   "named": "Waltham Forest",
+   "point_in": "Redbridge",
+   "address": "16 Mill Houses, 27 Mill Lane, WOODFORD GREEN, Essex",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1197172": {
+   "name": "Christian Mission Church",
+   "named": "Hillingdon",
+   "point_in": "Ealing",
+   "address": "13 Sharps Lane, RUISLIP, Middlesex",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1198003": {
+   "name": "The Gospel Church of Jesus Christ",
+   "named": "Camden",
+   "point_in": "Lewisham",
+   "address": "Russell House, 37 Great Russell Street, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1201055": {
+   "name": "First Love Calvary Church",
+   "named": "Redbridge",
+   "point_in": "Newham",
+   "address": "127 Fencepiece Road, Ilford, ILFORD, Essex",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1201089": {
+   "name": "The Redeemed Christian Church of God- House of God London",
+   "named": "Bromley",
+   "point_in": "Wandsworth",
+   "address": "2 Edenbridge Close, Orpington",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1202143": {
+   "name": "Believers Worship Centre",
+   "named": "Islington",
+   "point_in": "Haringey",
+   "address": "Capital Office, 124-128 City Road, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1202825": {
+   "name": "Airport Baptist Revival Church",
+   "named": "Ealing",
+   "point_in": "Hounslow",
+   "address": "396 Shropshire Court, Copley Close, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1204899": {
+   "name": "Potters House Church Wandsworth",
+   "named": "Greenwich",
+   "point_in": "Wandsworth",
+   "address": "Flat 18 Bridge House, Defence Close, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1208457": {
+   "name": "St Saviour, Chalk Farm",
+   "named": "Brent",
+   "point_in": "Camden",
+   "address": "2A Braemar Avenue, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1209314": {
+   "name": "Restoration Centre Ministries",
+   "named": "Islington",
+   "point_in": "Haringey",
+   "address": "14 Sussex Close, Sussex Way, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1209646": {
+   "name": "Redemption Church London",
+   "named": "Islington",
+   "point_in": "Southwark",
+   "address": "Redemption Church London, C/O Sedulo London, Office 605 Albert House, 256-260 Old Street, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1209783": {
+   "name": "The New Church",
+   "named": "Greenwich",
+   "point_in": "City of London",
+   "address": "107-115 Eastmoor Street, Charlton, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1213940": {
+   "name": "Commonwealth Christian Church",
+   "named": "Lambeth",
+   "point_in": "Wandsworth",
+   "address": "Commonwealth Christian Fellowship, 6 CALAIS STREET, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1215511": {
+   "name": "The Glorious Church UK Ministries",
+   "named": "Westminster",
+   "point_in": "Harrow",
+   "address": "156-158 Buckingham Palace Road, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1217732": {
+   "name": "Trinity Church",
+   "named": "Southwark",
+   "point_in": "Westminster",
+   "address": "15 Merrick Square, LONDON",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1218691": {
+   "name": "The Court of the Lord Church",
+   "named": "Bromley",
+   "point_in": "Lewisham",
+   "address": "",
+   "location_basis": "Address withheld: it may be a private home or office. Shown at the centre of its ward."
+  },
+  "1219944": {
+   "name": "St Mary and St George Coptic Orthodox Church in East London",
+   "named": "Barking and Dagenham",
+   "point_in": "Newham",
+   "address": "30 Fieldway, Dagenham",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "292014": {
+   "name": "The London Community Church",
+   "named": "Barnet",
+   "point_in": "Camden",
+   "address": "29 Redbourne Avenue, London",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "292174": {
+   "name": "Rhenish Church (United Kingdom) Limited",
+   "named": "Brent",
+   "point_in": "Westminster",
+   "address": "2 Manor Farm Road, Wembley",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "293629": {
+   "name": "Metropolitan Community Church of North London",
+   "named": "Enfield",
+   "point_in": "Camden",
+   "address": "22 Charles Street, Bush Hill Park, Enfield",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "OSMn13086802829": {
+   "name": "Maranatha Christian Church",
+   "named": "Brent",
+   "point_in": "Hammersmith and Fulham",
+   "address": "",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMn7995586701": {
+   "name": "The King's Court",
+   "named": "Merton",
+   "point_in": "Wandsworth",
+   "address": "",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMr15828965": {
+   "name": "Saint Agnes Church",
+   "named": "Southwark",
+   "point_in": "Lambeth",
+   "address": "37 St. Agnes Place, London",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw289875455": {
+   "name": "Saint Augustine's Church",
+   "named": "Lewisham",
+   "point_in": "Southwark",
+   "address": "London",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw587040921": {
+   "name": "Anchor of Hope",
+   "named": "Tower Hamlets",
+   "point_in": "Hackney",
+   "address": "59-61 Vyner Street, London",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw90153936": {
+   "name": "Saint Andrew's",
+   "named": "Southwark",
+   "point_in": "Lambeth",
+   "address": "",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "RC017": {
+   "name": "St Joseph",
+   "named": "Camden",
+   "point_in": "Islington",
+   "address": "St Joseph's Retreat, Highgate Hill, London",
+   "location_basis": "Church address (diocesan directory)"
+  },
+  "RC198": {
+   "name": "Our Lady Help of Christians",
+   "named": "Greenwich",
+   "point_in": "Bromley",
+   "address": "127 Mottingham Road, Mottingham, London, SE9 4ST",
+   "location_basis": "Church address (diocesan directory)"
+  }
+ },
+ "ward": {
+  "1126350": {
+   "name": "Light of God Evangelical Ministry",
+   "named": "Herne Hill & Loughborough Junction (E05014104)",
+   "point_in": "E05014098",
+   "location_basis": "Charity register contact address"
+  },
+  "1126744": {
+   "name": "Wembley Family Church",
+   "named": "Northwick Park (E05013505)",
+   "point_in": "no ward (on a boundary or in a gap)",
+   "location_basis": "Worship address (church website, postcode)"
+  },
+  "1128611": {
+   "name": "Parish of Brentford",
+   "named": "Brentford West (E05013608)",
+   "point_in": "E05013627",
+   "location_basis": "Church building (OpenStreetMap), matched by name"
+  },
+  "1132126": {
+   "name": "Shoreditch Tabernacle Baptist Church",
+   "named": "Weavers (E05009335)",
+   "point_in": "E05009377",
+   "location_basis": "Main worship address (church website)"
+  },
+  "1134830": {
+   "name": "St Helen's Church, North Kensington",
+   "named": "St. Helen's (E05009404)",
+   "point_in": "E05009394",
+   "location_basis": "Charity register contact address"
+  },
+  "1143469": {
+   "name": "St Mary's Battersea",
+   "named": "St Mary's (E05014018)",
+   "point_in": "no ward (on a boundary or in a gap)",
+   "location_basis": "Charity register contact address"
+  },
+  "1154174": {
+   "name": "Grace Church Brockley",
+   "named": "Ladywell (E05013725)",
+   "point_in": "E05013718",
+   "location_basis": "Main worship address (church website)"
+  },
+  "1159284": {
+   "name": "London City Korean Church",
+   "named": "Marylebone (E05013801)",
+   "point_in": "no ward (on a boundary or in a gap)",
+   "location_basis": "Charity register contact address"
+  },
+  "1169864": {
+   "name": "The Liberty Church",
+   "named": "Hatch Lane & Highams Park North (E05013890)",
+   "point_in": "E05011238",
+   "location_basis": "Ministry headquarters (trustees' report 2025 and charity register)"
+  },
+  "1176918": {
+   "name": "St Cyprian's Church",
+   "named": "Marylebone (E05013801)",
+   "point_in": "no ward (on a boundary or in a gap)",
+   "location_basis": "Charity register contact address"
+  },
+  "801409": {
+   "name": "The Charlton and Blackheath Christian Fellowship Trust",
+   "named": "Kidbrooke Park (E05014083)",
+   "point_in": "E05014074",
+   "location_basis": "Charity register contact address"
+  },
+  "OSMn403850652": {
+   "name": "Honor Oak Baptist Church",
+   "named": "Dulwich Hill (E05011099)",
+   "point_in": "E05011111",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw1066765230": {
+   "name": "Southville Methodist Church",
+   "named": "Feltham North (E05013613)",
+   "point_in": "E05013614",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw1155845293": {
+   "name": "House of Prayer Apostolic Church Ilford",
+   "named": "Loxford (E05011247)",
+   "point_in": "E05011240",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw1527156464": {
+   "name": "St Philip The Apostle",
+   "named": "Forest Hill (E05013722)",
+   "point_in": "E05013731",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw851840995": {
+   "name": "St Antony",
+   "named": "Sanderstead (E05011478)",
+   "point_in": "no ward (on a boundary or in a gap)",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw870831567": {
+   "name": "The Greek Orthodox Church of St. Lazarus and St. Andrew the Apostle",
+   "named": "Plashet (E05013921)",
+   "point_in": "E05013913",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "OSMw90153936": {
+   "name": "Saint Andrew's",
+   "named": "Waterloo & South Bank (E05014118)",
+   "point_in": "E05011095",
+   "location_basis": "Church building (OpenStreetMap)"
+  },
+  "RC326": {
+   "name": "St Francis of Assisi",
+   "named": "Stratford (E05013924)",
+   "point_in": "E05013917",
+   "location_basis": "Church address (diocesan directory)"
+  }
+ }
+}

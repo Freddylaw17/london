@@ -5,7 +5,7 @@ body:
   - type: input
     id: record
     attributes:
-      label: Church name and charity number (or parish id)
+      label: Church name and charity number (or record id)
       placeholder: "St Paul's Cathedral, 1206171"
     validations:
       required: true

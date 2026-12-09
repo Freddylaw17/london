@@ -21,6 +21,8 @@ jobs:
         run: python3 scripts/validate.py
       - name: Postcode moves are applied
         run: python3 scripts/apply_postcodes.py --check
+      - name: Borough pages match the data
+        run: python3 scripts/build_area_pages.py --check
       - name: Every file the page loads exists (and every data script parses)
         run: |
           python3 - <<'PY'

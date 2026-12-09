@@ -1,5 +1,13 @@
 # Changelog
 
+## 9 December 2026 (borough pages)
+
+- New static pages for each of the 33 boroughs and a ranking page at
+  `/london/borough/`: churches, churches per 10,000 residents, confirmed church
+  buildings, Christian share 2021 and 2001, the Gap Index with its rank, the five
+  wards with the biggest gaps and the full church list, each linking into the map.
+  Figures match the map's borough card; `scripts/build_area_pages.py --check` runs in CI.
+
 ## 9 December 2026 (label)
 
 - Church card: attendance estimates outside the Church of England now show

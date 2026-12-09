@@ -48,6 +48,15 @@ base map), and the add-on scripts `ur7.js`, `act8.js`, `dots8.js`, `bar9.js`,
 because part of it comes from OpenStreetMap; code under MIT ([`LICENSE`](LICENSE)).
 Sources and their notices: [`NOTICE.md`](NOTICE.md). Citation: [`CITATION.cff`](CITATION.cff).
 
+## Borough pages
+
+`borough/` holds a plain page for each of the 33 boroughs and a ranking page
+(https://churchmaps.org/london/borough/), so search engines and AI assistants can
+read and quote the figures without running the map. They are built by
+`scripts/build_area_pages.py` with the same formulas as the map's borough card:
+ward figures averaged, weighted by residents; churches counted by their `borough`
+field. GitHub Actions fails if they are out of date.
+
 ## Reporting a correction
 
 Each church card has a **Suggest a correction or add information** link. It opens a
@@ -69,8 +78,9 @@ python3 -m http.server 8000
 1. Edit the JSON in `data/`.
 2. Run `python3 scripts/build.py` to regenerate the CSV, GeoJSON and `data/js/` copies.
 3. Run `python3 scripts/validate.py` to check the data.
+4. Run `python3 scripts/build_area_pages.py` to rebuild the borough pages in `borough/`.
 
-Both scripts use only the Python standard library. GitHub Actions runs both on
+All three scripts use only the Python standard library. GitHub Actions runs them on
 every push and pull request, and checks that every file the page loads exists.
 
 `validate.py` checks required fields and types, unique ids, that every point is

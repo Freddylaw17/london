@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Build static, crawlable borough pages: borough/<slug>/index.html and borough/index.html.
+
+Every figure is worked out the same way as the map's borough card (index.html, borCard and
+bval), from the committed data:
+- data/wards.json: residents (pop, Census 2021), share Christian (chr, chr01), confirmed church
+  buildings (chc), Church Presence Gap Index (worked out from P1, P2, P3b and P4 with equal
+  weights, as the map does by default, and ranked across the 684 wards). Borough shares and the
+  index are ward figures averaged, weighted by residents; chc is summed.
+- data/churches.json: the church points whose borough field is this borough (the map's
+  "List the N church points in ..." button).
+
+Run:  python3 scripts/build_area_pages.py          (writes the pages)
+      python3 scripts/build_area_pages.py --check  (fails if the pages are out of date)
+Standard library only; output is deterministic.
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://churchmaps.org/london/"
+FORM = ("https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/"
+        "viewform?usp=pp_url&entry.548406283=London+%E5%80%AB%E6%95%A6")
+CF = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+      "data-cf-beacon='{\"token\": \"8e891e6416bf46d38b02eb0858897c32\"}'></script>")
+e = html.escape
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def num(x, d=0):
+    return f"{x:,.{d}f}"
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def wavg(ws, k):
+    s = p = 0
+    for w in ws:
+        if w.get(k) is not None and w["pop"] > 0:
+            s += w[k] * w["pop"]
+            p += w["pop"]
+    return s / p if p else None
+
+
+CSS = """*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,-apple-system,"Segoe UI",sans-serif;color:#17192a;background:#f7f7fb}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}a{color:#3b2a8f}nav.crumbs{font-size:14px;color:#5d6278}
+h1{font-size:28px;line-height:1.25;margin:8px 0 4px}h2{font-size:20px;margin:28px 0 8px}.lead{font-size:18px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.kpi div{background:#fff;border:1px solid #d9dce6;border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:#5d6278}.btn{display:inline-block;background:#3b2a8f;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;margin:6px 8px 6px 0}
+.btn.alt{background:#fff;color:#3b2a8f;border:1px solid #3b2a8f}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e8f0;vertical-align:top}th{background:#eef0f4}
+.note{font-size:14px;color:#5d6278}footer{margin-top:32px;font-size:14px;color:#5d6278}.tw{overflow-x:auto}"""
+
+
+def page(title, desc, url, body, ld):
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Church Maps">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="https://churchmaps.org/london.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}</style></head><body><main>
+{body}
+<footer>Data: <a href="{BASE}">London church map</a> (ODbL) · <a href="{BASE}data/churches.csv">download churches CSV</a> ·
+<a href="{BASE}data/wards.csv">wards CSV</a> · <a href="{FORM}" target="_blank" rel="noopener">Report a correction</a> ·
+Made by <a href="https://linktr.ee/freddylaw">Freddy Law</a></footer>
+</main>{CF}</body></html>
+"""
+
+
+def build():
+    W = json.loads((ROOT / "data/wards.json").read_text(encoding="utf-8"))
+    C = json.loads((ROOT / "data/churches.json").read_text(encoding="utf-8"))
+    # the map's default index (calcIdx): equal weights, cm='b', unsmoothed; ward rank by that value
+    for w in W:
+        w["widx"] = (w["P1"] + w["P2"] + w["P3b"] + w["P4"]) / 4
+    for i, w in enumerate(sorted(W, key=lambda w: -w["widx"])):
+        w["wrk"] = i + 1
+    B = {}
+    for b in sorted({w["b"] for w in W}):
+        ws = [w for w in W if w["b"] == b]
+        pop = sum(w["pop"] for w in ws)
+        ch = sorted([c for c in C if c.get("borough") == b], key=lambda c: c["name"].lower())
+        B[b] = dict(ws=ws, pop=pop, ch=ch, pts=len(ch), per10k=len(ch) / pop * 1e4,
+                    chc=sum(w["chc"] or 0 for w in ws), chr=wavg(ws, "chr"), chr01=wavg(ws, "chr01"),
+                    idx=wavg(ws, "widx"))
+    by_idx = sorted(B, key=lambda b: -B[b]["idx"])  # rank 1 = biggest gap, as the map's borough view
+    by_den = sorted(B, key=lambda b: B[b]["per10k"])  # rank 1 = fewest church points per 10,000
+    for b in B:
+        B[b]["rk_idx"] = by_idx.index(b) + 1
+        B[b]["rk_den"] = by_den.index(b) + 1
+    nb = len(B)
+    out = {}
+    for b, v in B.items():
+        s = slug(b)
+        url = f"{BASE}borough/{s}/"
+        rd = v["rk_den"]
+        den_txt = ("the fewest of" if rd == 1 else "the most of" if rd == nb else
+                   f"the {ordinal(rd)} fewest of" if rd <= nb // 2 else f"the {ordinal(nb + 1 - rd)} most of")
+        fact = (f"{b} has {num(v['pts'])} churches on the map and {num(v['pop'])} residents (Census 2021): "
+                f"{v['per10k']:.1f} churches per 10,000 people, {den_txt} London's {nb} boroughs. "
+                f"{v['chr']:.0f}% of residents said they were Christian in 2021, down from {v['chr01']:.0f}% in 2001. "
+                f"On the Church Presence Gap Index it ranks {ordinal(v['rk_idx'])} of {nb} (1 = biggest gap).")
+        title = f"Churches in {b}, London: {num(v['pts'])} churches, {len(v['ws'])} wards | Church Maps"
+        top = sorted(v["ws"], key=lambda w: -w["widx"])[:5]
+        tops = "".join(f"<li><a href=\"{BASE}#w{w['c']}\">{e(w['n'])}</a>: index {w['widx']:.1f}, "
+                       f"rank {w['wrk']} of 684</li>" for w in top)
+        trs = "".join(
+            f"<tr><td><a href=\"{BASE}#c{quote(c['n'])}\">{e(c['name'])}</a></td><td>{e(c.get('denom_group') or '')}</td>"
+            f"<td>{e(c.get('postcode') or '')}</td></tr>" for c in v["ch"])
+        body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">Church Maps</a> › <a href="{BASE}">London</a> › <a href="{BASE}borough/">Boroughs</a> › {e(b)}</nav>
+<h1>Churches in {e(b)}</h1>
+<p class="lead">{e(fact)}</p>
+<div class="kpi"><div><b>{num(v['pts'])}</b><span>churches on the map</span></div>
+<div><b>{v['per10k']:.1f}</b><span>per 10,000 people · rank {rd} of {nb} (1 = fewest)</span></div>
+<div><b>{num(v['pop'])}</b><span>residents, Census 2021 · {len(v['ws'])} wards</span></div>
+<div><b>{num(v['chc'])}</b><span>confirmed church buildings · {v['chc'] / v['pop'] * 1e4:.1f} per 10,000</span></div>
+<div><b>{v['chr']:.0f}%</b><span>Christian in 2021 (2001: {v['chr01']:.0f}%)</span></div>
+<div><b>{v['idx']:.1f}</b><span>Church Presence Gap Index · {ordinal(v['rk_idx'])} of {nb}</span></div></div>
+<p class="note">The Church Presence Gap Index (0–100) combines four ward measures: residents who are not Christian,
+deprivation, people per nearby church and population growth. Borough figures are ward figures averaged, weighted by residents.
+Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>
+<h2>Wards in {e(b)} with the biggest gaps</h2>
+<ol>{tops}</ol>
+<p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>
+<h2>Churches in {e(b)} ({num(v['pts'])})</h2>
+<p class="note">Each church is listed in the borough given in the data, as in the map's borough list. Names link to the church on the map.</p>
+<div class="tw"><table><tr><th>Church</th><th>Tradition</th><th>Postcode</th></tr>{trs}</table></div>"""
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "url": url, "name": title, "description": fact, "inLanguage": "en",
+             "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"},
+             "about": {"@type": "AdministrativeArea", "name": f"{b}, London"},
+             "author": {"@type": "Person", "name": "Freddy Law", "url": "https://linktr.ee/freddylaw"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Church Maps", "item": "https://churchmaps.org/"},
+                {"@type": "ListItem", "position": 2, "name": "London", "item": BASE},
+                {"@type": "ListItem", "position": 3, "name": "Boroughs", "item": f"{BASE}borough/"},
+                {"@type": "ListItem", "position": 4, "name": b, "item": url}]}]}
+        out[f"borough/{s}/index.html"] = page(title, fact[:300], url, body, ld)
+
+    lo, hi = by_den[0], by_den[-1]
+    g1 = by_idx[0]
+    fact = (f"Of London's {nb} boroughs, {lo} has the fewest churches per 10,000 people ({B[lo]['per10k']:.1f}) "
+            f"and {hi} the most ({B[hi]['per10k']:.1f}). {g1} ranks first on the Church Presence Gap Index. "
+            f"The map shows {num(len(C))} churches across {len(W)} wards.")
+    trs = "".join(
+        f"<tr><td>{B[b]['rk_den']}</td><td><a href=\"{slug(b)}/\">{e(b)}</a></td><td>{num(B[b]['pts'])}</td>"
+        f"<td>{num(B[b]['pop'])}</td><td>{B[b]['per10k']:.1f}</td><td>{B[b]['chr']:.0f}%</td>"
+        f"<td>{B[b]['idx']:.1f} ({B[b]['rk_idx']})</td></tr>" for b in by_den)
+    url = f"{BASE}borough/"
+    title = f"Churches in London's {nb} boroughs, ranked | Church Maps"
+    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">Church Maps</a> › <a href="{BASE}">London</a> › Boroughs</nav>
+<h1>Churches in London's {nb} boroughs</h1>
+<p class="lead">{e(fact)}</p>
+<p class="note">Ranked by churches per 10,000 people, fewest first: churches on the map ÷ Census 2021 residents × 10,000.
+Christian share and the Gap Index are ward figures averaged, weighted by residents; the Gap Index rank (1 = biggest gap) is in brackets.</p>
+<div class="tw"><table><tr><th>Rank</th><th>Borough</th><th>Churches</th><th>Residents 2021</th><th>Per 10,000</th><th>Christian 2021</th><th>Gap Index (rank)</th></tr>{trs}</table></div>
+<p><a class="btn" href="{BASE}">Open the map</a></p>
+<p class="note">Sources and method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": fact,
+          "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"}}
+    out["borough/index.html"] = page(title, fact[:300], url, body, ld)
+    return out
+
+
+def main():
+    pages = build()
+    check = "--check" in sys.argv
+    bad = []
+    for rel, txt in pages.items():
+        p = ROOT / rel
+        if check:
+            if not p.exists() or p.read_text(encoding="utf-8") != txt:
+                bad.append(rel)
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(txt, encoding="utf-8")
+    if check and bad:
+        sys.exit("Out of date (run scripts/build_area_pages.py): " + ", ".join(bad))
+    print(f"{len(pages)} borough pages {'up to date' if check else 'written'}")
+
+
+if __name__ == "__main__":
+    main()

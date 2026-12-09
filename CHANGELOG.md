@@ -1,5 +1,15 @@
 # Changelog
 
+## 9 December 2026 (later)
+
+- New monthly GitHub Actions job looks up every postcode in the ONS Postcode
+  Directory (postcodes.io) and commits the result to `data/sources/`.
+- 205 map points moved to their postcode's centre (`scripts/apply_postcodes.py`,
+  log in `data/review/london_point_moves.csv`); `location_precision` gains
+  `postcode`. Points flagged outside their borough: 104 → 11.
+- Distance from point to its own postcode (records not on a church building):
+  90th percentile 1,117 m → 65 m; more than 1 km away 175 → 3.
+
 ## 9 December 2026
 
 Data:

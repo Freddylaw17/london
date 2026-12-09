@@ -21,7 +21,7 @@ Checks:
      A new mismatch fails the check, a listed one that no longer occurs fails
      too (so the list stays exact), and any mismatch farther than BOUNDARY_M
      from the edge fails until it is fixed.
-  5. `location_precision` is building, address or ward_centroid, and is
+  5. `location_precision` is building, address, postcode or ward_centroid, and is
      ward_centroid exactly when the address is withheld.
   6. A point more than BOUNDARY_M inside another borough must carry
      point_check = "outside_borough" and point_borough = that borough (it is
@@ -45,7 +45,7 @@ REQUIRED = {
 }
 
 BOUNDARY_M = 100
-PRECISION = {"building", "address", "ward_centroid"}
+PRECISION = {"building", "address", "postcode", "ward_centroid"}
 
 errors = []
 

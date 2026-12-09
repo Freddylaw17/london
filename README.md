@@ -70,15 +70,25 @@ every push and pull request, and checks that every file the page loads exists.
 inside Greater London, that every named borough and ward exists, and that every
 point lies inside the borough and the ward its record names.
 
-- 104 map points lie more than 100 m inside a different borough from the one the
-  record lists. The postcode districts show the listed borough is usually right
-  and the point is wrong (96 of the first 113 checked agreed with the listed
-  borough, 3 with the point). These records carry
-  `point_check: "outside_borough"` and `point_borough`, the page says
-  "Map point may be wrong", and their ward, which comes from the point, is
-  suspect too. Fixing the point clears the flag.
-- 13 borough, 19 ward and 19 ward-to-borough mismatches lie within 100 m of a
+- **Points checked against postcodes.** Every full postcode was looked up in the
+  ONS Postcode Directory (via postcodes.io; `scripts/fetch/postcodes.py`, run
+  monthly in GitHub Actions, result in `data/sources/postcodes_io.json`).
+  `scripts/apply_postcodes.py` then moved 205 points to their postcode's centre
+  (93 that lay inside another borough, 112 more than 500 m from their own
+  postcode), only where the postcode lies in the borough the record lists. Each
+  move is logged in `data/review/london_point_moves.csv`. For records not placed
+  on a church building, the distance from point to postcode fell from
+  1,117 m to 65 m at the 90th percentile; 3 remain more than 500 m away, listed with
+  8 church-building points far from their postcode in
+  `data/review/london_postcode_disagree.csv`.
+- 11 points still lie more than 100 m inside another borough (10 have no full
+  postcode). They carry `point_check: "outside_borough"` and `point_borough`,
+  and the page says "Map point may be wrong".
+- 12 borough, 19 ward and 19 ward-to-borough mismatches lie within 100 m of a
   boundary: the ward and borough layers are drawn at different detail.
+
+Ward-level figures in `data/wards.json` (churches per ward and the measures
+built on them) were made before these moves and have not been recomputed.
 
 All of them are listed in `data/known_issues.json`. A new mismatch, or a listed
 one that no longer occurs, fails the check; after a fix run
@@ -87,7 +97,7 @@ one that no longer occurs, fails the check; after a fix run
 Other fields set by `scripts/migrations/2026_12_09_location_fields.py`:
 
 - `location_precision`: `building` (OpenStreetMap church building), `address`
-  (geocoded address or postcode), or `ward_centroid` (address withheld; the point
+  (geocoded address), `postcode` (centre of its postcode), or `ward_centroid` (address withheld; the point
   is the centre of its ward). Ward-centre points are drawn as hollow dots, and
   should be left out of distance measures or reported separately.
 - `uncertain_tags`: automatic keyword labels for the `uncertain` note (location,

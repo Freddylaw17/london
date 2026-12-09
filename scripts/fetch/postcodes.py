@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "sources" / "postcodes_io.json"
 API = "https://api.postcodes.io"
 FULL = re.compile(r"^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$")
-UA = {"User-Agent": "london-churches-and-data (GitHub Actions)", "Content-Type": "application/json"}
+UA = {"User-Agent": "churchmaps.org/london (GitHub Actions)", "Content-Type": "application/json"}
 
 
 def call(url, body=None, tries=4):

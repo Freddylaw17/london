@@ -832,6 +832,7 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .sec{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
 .sec h3{margin:0;font-size:var(--fs-1);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
 .note{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:var(--fs-2)}
+.fbk{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#ddd);font-size:var(--fs-2)}.fbk a{display:inline-block;font-weight:600;padding:8px 0;min-height:24px}.fbk span{display:block;color:var(--muted,#666)}
 .stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft)}
 .stack i{display:block;height:100%}
 .keys{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--fs-1);color:var(--muted)}
@@ -1060,7 +1061,7 @@ body{margin:0}
     <div class="tablewrap" id="tableView" hidden><div class="tbar"><b id="tcount"></b><span class="xbtns"><button type="button" class="xbtn" data-x="copy" title="Copy the churches in this list (name, address, contacts) to paste into Excel or Google Sheets">Copy list</button><button type="button" class="xbtn" data-x="csv" title="Download the churches in this list as a CSV file">CSV</button></span><span>Search and filters apply here too. Tap a column heading to sort, or a row to open the church.</span></div><div class="tscroll"><table id="tbl"></table></div></div>
     <div class="legend" id="legend"></div>
         <button type="button" class="borback" id="borback" hidden>← All of London</button><button type="button" class="borback wardback" id="wardback" hidden></button><div class="wlegend" id="wlegend" hidden></div><div class="sidegrip" id="sidegrip" role="separator" aria-orientation="vertical" aria-label="Drag to change the width of the side panel" tabindex="0" title="Drag to resize the panel. Double-click to reset."></div><button type="button" class="sidetog" id="sidetog" aria-expanded="true" title="Hide or show the side panel">◀ Hide panel</button>
-    <div class="mapcredit">Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a></div>
+    <div class="mapcredit">Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a> · <a href='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&amp;entry.548406283=London+%E5%80%AB%E6%95%A6' target='_blank' rel='noopener'>Report a correction</a></div>
     <div class="card" id="card" hidden></div>
   </main>
 </div>
@@ -1366,6 +1367,8 @@ function stack(parts){const tot=parts.reduce((s,p)=>s+(p[1]||0),0);if(!tot)retur
   return `<div class="stack">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/tot*100}%;background:var(${p[2]})" title="${esc(p[0])}"></i>`).join('')}</div><div class="keys">${parts.filter(p=>p[1]>0).map(p=>`<span><i class="dot" style="background:var(${p[2]})"></i>${esc(p[0])} ${Math.round(p[1]/tot*100)}%</span>`).join('')}</div>`}
 function copyBtn(v){return v?`<button class="copy" data-copy="${esc(v)}">Copy</button>`:''}
 function link(u){if(!u)return '';const h=u.startsWith('http')?u:'https://'+u;return `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`}
+const FB_FORM='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform';
+function fbUrl(id,name){const e=encodeURIComponent;let u=FB_FORM+'?usp=pp_url&entry.548406283='+e('London 倫敦');if(id)u+='&entry.1441570265='+e(id)+'&entry.1167848096='+e(name||'');return esc(u)}
 function select(n,fly=true){
   S.sel=n;const d=DATA.find(x=>x.n===n);if(!d){$('#card').hidden=true;return}
   try{history.replaceState(null,'','#c'+encodeURIComponent(n))}catch(e){}
@@ -1399,6 +1402,7 @@ function select(n,fly=true){
    <div class="sec"><h3>On the register</h3><dl class="kv"><dt>Registered</dt><dd>${esc(d.reg_date)}</dd><dt>Legal form</dt><dd>${d.cio==='True'?'CIO':d.company_no?'Charitable company '+esc(d.company_no):'Trust or association'}</dd><dt>Accounts filed</dt><dd>${d.on_time==null?'–':d.on_time?'On time':'Late'}</dd><dt>Works in</dt><dd>${d.areas&&d.areas.length?esc(d.areas.slice(0,8).join(', '))+(d.areas.length>8?` and ${d.areas.length-8} more`:''):'–'}</dd><dt>Government money</dt><dd>${d.govt_funding?'Yes':'No'}</dd></dl>
    <div class="src">${link(d.register_url).replace(/>[^<]+</,'>View on the Charity Commission register<')}</div></div>`:''}
    ${d.uncertain?`<div class="sec"><h3>Still to check</h3><div class="src">${esc(d.uncertain)}</div></div>`:''}
+   <div class="fbk"><a href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Suggest a correction or add information</a><span>Something wrong or missing on this card? Tell us. No sign-in needed.</span></div>
   </div>`;
   $('#card').hidden=false;$('#card').scrollTop=0;
   if(fly&&S.view==='map')map.flyTo(d._ll||[d.lat,d.lon],Math.max(map.getZoom(),13),{duration:.6});

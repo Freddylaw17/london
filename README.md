@@ -48,6 +48,13 @@ base map), and the add-on scripts `ur7.js`, `act8.js`, `dots8.js`, `bar9.js`,
 because part of it comes from OpenStreetMap; code under MIT ([`LICENSE`](LICENSE)).
 Sources and their notices: [`NOTICE.md`](NOTICE.md). Citation: [`CITATION.cff`](CITATION.cff).
 
+## Reporting a correction
+
+Each church card has a **Suggest a correction or add information** link. It opens a
+short [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform) with the map, church ID and name filled in; no sign-in
+is needed. Corrections are checked against a source before the data changes.
+You can also open an issue on GitHub.
+
 ## Running it locally
 
 Serve the folder over HTTP (opening `index.html` as a file will not load the base map):

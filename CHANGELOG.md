@@ -1,5 +1,16 @@
 # Changelog
 
+## 9 December 2026 (Leaflet served from this site)
+
+- Leaflet 1.9.4 is now served from this site (`vendor/leaflet-1.9.4.js`, with its
+  BSD-2-Clause licence) instead of cdnjs. PageSpeed listed the cdnjs copy as
+  render-blocking (about 0.9 s): the page waited for a connection to a second
+  server. The file is byte-for-byte the published release (SHA-256 matches the
+  hash on leafletjs.com). With the real Leaflet, the old and new pages were
+  compared on a phone and a desktop, for the home view and the #c… and #w… links:
+  all 5,090 markers (position, style, tooltip), all 684 ward colours, the list
+  and the legend match, with no errors.
+
 ## 9 December 2026 (fonts)
 
 - The Google Fonts stylesheet no longer holds up the first paint (PageSpeed

@@ -1,5 +1,15 @@
 # Changelog
 
+## 9 December 2026 (fonts)
+
+- The Google Fonts stylesheet no longer holds up the first paint (PageSpeed
+  listed it as render-blocking, about 0.7 s): it is preloaded and applied when it
+  arrives, with a preconnect to fonts.gstatic.com and a <noscript> fallback. Text
+  shows in the fallback font until the fonts arrive, as `display=swap` already
+  did. Simulated locally with the real Bricolage Grotesque and IBM Plex Mono
+  files and a 0.7 s delay: first paint 0.94 s → 0.25 s on a phone; layout
+  shift 0.026 (phone) and 0.027 (desktop).
+
 ## 9 December 2026 (start-up speed)
 
 - The 5,090 church markers were drawn four times while the page started (each

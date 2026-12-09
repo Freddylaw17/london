@@ -140,7 +140,7 @@ Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/l
 <p class="note">Each church is listed in the borough given in the data, as in the map's borough list. Names link to the church on the map.</p>
 <div class="tw"><table><tr><th>Church</th><th>Tradition</th><th>Postcode</th></tr>{trs}</table></div>"""
         ld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "url": url, "name": title, "description": fact, "inLanguage": "en",
+            {"@type": "WebPage", "url": url, "name": title, "description": fact, "inLanguage": "en", "dateModified": iso(updated()),
              "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"},
              "about": {"@type": "AdministrativeArea", "name": f"{b}, London"},
              "author": {"@type": "Person", "name": "Freddy Law", "url": "https://linktr.ee/freddylaw"}},
@@ -168,12 +168,95 @@ Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/l
 <p class="note">Ranked by churches per 10,000 people, fewest first: churches on the map ÷ Census 2021 residents × 10,000.
 Christian share and the Gap Index are ward figures averaged, weighted by residents; the Gap Index rank (1 = biggest gap) is in brackets.</p>
 <div class="tw"><table><tr><th>Rank</th><th>Borough</th><th>Churches</th><th>Residents 2021</th><th>Per 10,000</th><th>Christian 2021</th><th>Gap Index (rank)</th></tr>{trs}</table></div>
-<p><a class="btn" href="{BASE}">Open the map</a></p>
+<p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}facts/">Key facts</a></p>
 <p class="note">Sources and method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": fact,
-          "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"}}
+          "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"}}
     out["borough/index.html"] = page(title, fact[:300], url, body, ld)
+    out["facts/index.html"] = facts(B, W, C, by_den, by_idx)
     return out
+
+
+def updated():
+    """The data date the map itself states (data/about.json: 'Updated 1 December 2026.')."""
+    t = json.loads((ROOT / "data/about.json").read_text(encoding="utf-8"))["about"]
+    d = re.search(r"Updated (\d{1,2} \w+ \d{4})", t).group(1)
+    return d
+
+
+def facts(B, W, C, by_den, by_idx):
+    """Key facts as question and answer pairs, every number computed from the data."""
+    nb, pop = len(B), sum(w["pop"] for w in W)
+    chr21 = sum(w["chr"] * w["pop"] for w in W) / pop
+    chr01 = sum(w["chr01"] * w["pop"] for w in W) / pop
+    AT = json.loads((ROOT / "data/attendance_estimates.json").read_text(encoding="utf-8"))
+    rep = sum(1 for v in AT.values() if v["t"] == "Reported")
+    est = sum(1 for v in AT.values() if v["t"] == "Estimated")
+    tw = max(W, key=lambda w: w["widx"])
+    lo = by_den[:3]
+    hi, hi2 = by_den[-1], by_den[-2]
+    big = sorted(B, key=lambda b: -B[b]["pts"])[:3]
+    g = by_idx[:3]
+    nochc = sum(1 for w in W if not w["chc"])
+    upd = updated()
+    f1 = lambda b: f"{B[b]['per10k']:.1f}"
+    qa = [
+        ("How many churches are there in London?",
+         f"The London church map lists {num(len(C))} churches across London's {nb} boroughs and {len(W)} wards "
+         f"(data updated {upd})."),
+        ("Which London borough has the fewest churches per person?",
+         f"{lo[0]}: {B[lo[0]]['pts']} churches for {num(B[lo[0]]['pop'])} residents, {f1(lo[0])} per 10,000 people. "
+         f"Next are {lo[1]} ({f1(lo[1])}) and {lo[2]} ({f1(lo[2])})."),
+        ("Which London borough has the most churches per person?",
+         f"The {hi}, with {f1(hi)} per 10,000 people, because few people live there. "
+         f"Of the other {nb - 1} boroughs, {hi2} has the most ({f1(hi2)} per 10,000)."),
+        ("Which London borough has the most churches?",
+         f"{big[0]} ({B[big[0]]['pts']}), then {big[1]} ({B[big[1]]['pts']}) and {big[2]} ({B[big[2]]['pts']})."),
+        ("How many people are there for each church in London?",
+         f"About {num(round(pop / len(C), -1))}: {num(pop)} residents (Census 2021) and {num(len(C))} churches."),
+        ("What share of Londoners are Christian?",
+         f"{chr21:.1f}% said they were Christian in the 2021 Census, down from about {chr01:.0f}% in 2001 "
+         f"(2001 figures re-estimated for today's ward boundaries)."),
+        ("Where in London is the biggest gap between people and churches?",
+         f"On the Church Presence Gap Index, {g[0]} ranks first of the {nb} boroughs, then {g[1]} and {g[2]}. "
+         f"The ward with the highest index is {tw['n']} in {tw['b']} ({tw['widx']:.1f} out of 100)."),
+        ("What is the Church Presence Gap Index?",
+         f"A score from 0 to 100 for each of London's {len(W)} wards that combines four measures with equal weight: "
+         f"residents who are not Christian, deprivation (English Indices of Deprivation 2025), people per nearby church, "
+         f"and projected population growth. Higher means a bigger gap."),
+        ("How many London wards have no confirmed church building?",
+         f"{nochc} of {len(W)}, by the map's count of confirmed church buildings in each ward."),
+        ("How many London churches publish their Sunday attendance?",
+         f"{num(rep)} churches on the map have a reported attendance figure. For {num(est)} more, attendance is "
+         f"estimated from the church's income or donations and shown as a likely range, not a count."),
+        ("Where does the data come from?",
+         "The Charity Commission register and accounts, A Church Near You (Church of England), OpenStreetMap, "
+         "church websites, the Census 2001, 2011 and 2021 (ONS), GLA population projections and the English Indices "
+         "of Deprivation 2025. The data is open under the ODbL; the method and code are on GitHub."),
+    ]
+    url = f"{BASE}facts/"
+    title = f"London churches: key facts and figures ({upd}) | Church Maps"
+    desc = (f"{num(len(C))} churches in London's {nb} boroughs and {len(W)} wards. {lo[0]} has the fewest per person "
+            f"({f1(lo[0])} per 10,000). {chr21:.1f}% of Londoners were Christian in 2021.")
+    items = "".join(f"<h2>{e(q)}</h2><p>{e(a_)}</p>" for q, a_ in qa)
+    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">Church Maps</a> › <a href="{BASE}">London</a> › Key facts</nav>
+<h1>London churches: key facts and figures</h1>
+<p class="note">Data updated {e(upd)}. Every figure on this page is computed from the map's open data.
+Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps.org/london.</p>
+{items}
+<p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>"""
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "url": url, "name": title, "description": desc, "inLanguage": "en",
+         "dateModified": iso(upd), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"},
+         "author": {"@type": "Person", "name": "Freddy Law", "url": "https://linktr.ee/freddylaw"}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
+                                             "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in qa]}]}
+    return page(title, desc, url, body, ld)
+
+
+def iso(d):
+    from datetime import datetime
+    return datetime.strptime(d, "%d %B %Y").date().isoformat()
 
 
 def main():
@@ -190,7 +273,7 @@ def main():
             p.write_text(txt, encoding="utf-8")
     if check and bad:
         sys.exit("Out of date (run scripts/build_area_pages.py): " + ", ".join(bad))
-    print(f"{len(pages)} borough pages {'up to date' if check else 'written'}")
+    print(f"{len(pages)} pages {'up to date' if check else 'written'}")
 
 
 if __name__ == "__main__":

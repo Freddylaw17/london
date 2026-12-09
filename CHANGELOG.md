@@ -1,5 +1,13 @@
 # Changelog
 
+## 9 December 2026 (key facts)
+
+- New page `/london/facts/`: eleven questions and answers (counts, the boroughs
+  with the fewest and most churches per person, Christian share 2001 and 2021,
+  the biggest gaps), each computed from the data by `scripts/build_area_pages.py`,
+  with FAQPage structured data. Borough pages now carry `dateModified`.
+- IndexNow: after each GitHub Pages build, the site's URLs are sent to Bing.
+
 ## 9 December 2026 (borough pages)
 
 - New static pages for each of the 33 boroughs and a ranking page at

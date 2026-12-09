@@ -5,8 +5,8 @@ type: dataset
 authors:
   - family-names: Law
     given-names: Freddy
-repository-code: "https://github.com/freddylaw17/london-churches-and-data"
-url: "https://freddylaw17.github.io/london-churches-and-data/"
+repository-code: "https://github.com/Freddylaw17/london"
+url: "https://churchmaps.org/london/"
 license: ODbL-1.0
 date-released: "2026-12-01"
 keywords:

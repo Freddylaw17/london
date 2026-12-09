@@ -6,7 +6,7 @@ growth, transport, schools, house prices and crime, ward by ward (684 wards in
 33 boroughs). It includes the Church Presence Gap Index, which ranks wards by how
 far church presence falls short of local need.
 
-**Live site:** https://freddylaw17.github.io/london-churches-and-data/
+**Live site:** https://churchmaps.org/london/
 
 The page's About view ("How this ran") explains the method, every source and its
 date, and the caveats.

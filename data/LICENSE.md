@@ -11,7 +11,7 @@ You are free to copy, share, adapt and build on the data, including commercially
 as long as you:
 
 - **Attribute:** credit "5000 London Churches and London Data, by Freddy Law"
-  with a link to https://github.com/freddylaw17/london-churches-and-data, and keep
+  with a link to https://github.com/Freddylaw17/london, and keep
   the source notices in [`../NOTICE.md`](../NOTICE.md);
 - **Share alike:** if you publicly use an adapted version of the database, offer
   that adapted database under the ODbL as well;

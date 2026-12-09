@@ -1736,7 +1736,9 @@ const rad=d=>wScale(rad0(d));const rad0=d=>{const k=d.rank||(d.scope==='National
 function jit(d){return d._ll}
 /* While the page starts, several steps each asked for a full redraw of the 5,090 markers (four in all).
    Until the last script has run, only the latest rows are kept; the map is then drawn once (9 Dec 2026). */
-let __boot=true,__bootRows=null;
+let __boot=true,__bootRows=null,__bootUpd=false;
+/* start-up steps call bootUpdate(): it only notes that an update is due, and the full update (list, filters, ward colours, markers) runs once at the end */
+const bootUpdate=()=>{if(__boot)__bootUpd=true;else update()};
 function renderMap(rows){
   if(__boot){__bootRows=rows;mk.clearLayers();return}
   mk.clearLayers();
@@ -1896,7 +1898,7 @@ function setView(v){S.view=v;$('#shell').dataset.view=v;$('#tableView').hidden=v
 $('#vMap').onclick=()=>setView('map');$('#vTable').onclick=()=>setView('table');$('#vAbout').onclick=()=>setView('about');
 document.querySelectorAll('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.color));
 const setTb=()=>document.documentElement.style.setProperty('--tb',$('.topbar').offsetHeight+'px');setTb();addEventListener('resize',setTb);
-update();
+bootUpdate();
 const h=location.hash.match(/^#c(.+)$/);if(h)select(decodeURIComponent(h[1]));
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{bLayer.setStyle({color:cssv('--land-line'),fillColor:cssv('--land')});update()});
 new MutationObserver(()=>{bLayer.setStyle({color:cssv('--land-line'),fillColor:cssv('--land')});update()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -2129,7 +2131,7 @@ function sideFold(f){$('#shell').classList.toggle('sidefold',f);const b=$('#side
  g.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const cur=$('.side').getBoundingClientRect().width;setW(cur+(e.key==='ArrowRight'?30:-30));save();e.preventDefault()});}
 $('#sidetog').onclick=()=>sideFold(!$('#shell').classList.contains('sidefold'));
 {let f=false;try{f=localStorage.getItem('ldSide')==='1'}catch(e){}if(f&&innerWidth>820)sideFold(true)}
-update();
+bootUpdate();
 {const hw=location.hash.match(/^#w(E\d+)$/);if(hw)wardCard(hw[1])}
 
 
@@ -2372,7 +2374,7 @@ function apply(o){
 function readHash(){const h=location.hash;if(!/^#v-[0-9a-v]+$/.test(h))return null;try{return JSON.parse(dec(h.slice(3)))}catch(e){return null}}
 $a('#colorBy button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.color)));
 const first=readHash();
-if(first){apply(first);last=location.hash}else{if(CFG.preset)S.f.pre=PRE;update()}
+if(first){apply(first);last=location.hash}else{if(CFG.preset)S.f.pre=PRE;bootUpdate()}
 ready=true;
 addEventListener('hashchange',()=>{if(location.hash===last)return;const o=readHash();if(o){ready=false;apply(o);last=location.hash;ready=true}});
 window.UX={snap,enc,dec,apply,save};
@@ -2600,7 +2602,7 @@ if(XL.d)xAll();
 /* ---------- 7. Keep everything in step with the view ---------- */
 const _sv=setView;setView=function(v){const r=_sv.apply(this,arguments);leg.style.display=v==='map'?'':'none';zh.hidden=true;if(v==='map')syncDots();return r};
 addEventListener('resize',()=>{if(typeof setTb==='function')setTb()});
-update();
+bootUpdate();
 /* the side panel and header changed size: let the map measure itself again */
 requestAnimationFrame(()=>{map.invalidateSize({pan:false});setTimeout(()=>map.invalidateSize({pan:false}),400)});
 window.UXLD={syncDots,dotsWanted,setPanel,openPick,dock};
@@ -3020,6 +3022,6 @@ window.LD6STYLE=function(){const F=t=>['Noto Sans '+t];
 <!-- ux-ld round 9: search suggestions --><script src="sg9.js"></script>
 <!-- ux-ld round 10: phone control bar under map --><script src="bar9.js"></script>
 <!-- ux-ld round 11: actuarial checks --><script src="act8.js"></script>
-<script>/* draw the markers once, now that every script has added its part */__boot=false;if(__bootRows)renderMap(__bootRows);</script>
+<script>/* run the start-up update and draw the markers once, now that every script has added its part */__boot=false;if(__bootUpd)update();else if(__bootRows)renderMap(__bootRows);</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e891e6416bf46d38b02eb0858897c32"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

@@ -9,6 +9,13 @@
   worked out in slices so the page stays responsive. Results are unchanged:
   the final markers, tooltips, page content, station distances and deep links
   (#c…, #w…) were compared with the previous version and match exactly.
+- The page's full update (list, filter counts, ward colours, markers) also ran
+  four times at start-up; it now runs once, after the last script. The finished
+  page matches the previous version after its first update. One visible change:
+  the list now shows the "attendance figure from …" tags from the start, where
+  before they appeared only after the first click or search. Local
+  mobile-throttled Total Blocking Time, median of 7 runs, against the version
+  before this speed work: 3,921 ms → 1,550 ms.
 
 ## 9 December 2026 (layout shift)
 

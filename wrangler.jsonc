@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker that serves this repository as a static site.
+  // Workers Builds runs `npx wrangler deploy` on every push to main.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "london-churches-and-data",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}

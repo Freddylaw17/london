@@ -1,0 +1,10 @@
+# Files in the repository that are not part of the public site
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+scripts
+__pycache__
+node_modules
+.wrangler

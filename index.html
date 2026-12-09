@@ -832,6 +832,7 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .sec{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
 .sec h3{margin:0;font-size:var(--fs-1);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
 .note{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:var(--fs-2)}
+.fbt{font-size:var(--fs-1);font-weight:600;margin-left:6px;white-space:nowrap}.atg{white-space:nowrap}
 .fbk{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#ddd);font-size:var(--fs-2)}.fbk a{display:inline-block;font-weight:600;padding:8px 0;min-height:24px}.fbk span{display:block;color:var(--muted,#666)}
 .stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft)}
 .stack i{display:block;height:100%}
@@ -986,7 +987,7 @@ body{margin:0}
 
 <div class="shell" id="shell" data-view="map">
 <header class="topbar">
-  <div class="brand"><div class="eyebrow">Census 2011 and 2021 · GLA projections 2026 · TfL · Met Police · HM Land Registry · Planning London Datahub · DfE · Charity Commission · December 2026</div><h1 class="title">5000 London Churches and <em>London Data</em></h1><div class="byline">Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a></div></div>
+  <div class="brand"><div class="eyebrow">Census 2011 and 2021 · GLA projections 2026 · TfL · Met Police · HM Land Registry · Planning London Datahub · DfE · Charity Commission · December 2026</div><h1 class="title">5000 London Churches and <em>London Data</em></h1><div class="byline">Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a> · <a href='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&amp;entry.548406283=London+%E5%80%AB%E6%95%A6' target='_blank' rel='noopener'>Report a correction</a></div></div>
   <nav class="views" role="tablist" aria-label="View">
     <button id="vMap" role="tab" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Map</button>
     <button id="vTable" role="tab" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>Compare table</button>
@@ -1376,7 +1377,7 @@ function select(n,fly=true){
   const giving=d.giving!=null?Math.round(d.giving*100)+'%':'–';
   const fy=d.founded?((d.founded<1000?'c. ':'')+d.founded):'Not yet verified';
   $('#card').innerHTML=`<button class="close" aria-label="Close details">✕</button><div class="card-in">
-   <div><span class="tag"><i class="shape ${shapeCls(d.scope)}" style="color:${col}"></i>${esc(d.scope)}${d.rank?` · #${d.rank}`:''}</span>
+   <div><span class="tag"><i class="shape ${shapeCls(d.scope)}" style="color:${col}"></i>${esc(d.scope)}${d.rank?` · #${d.rank}`:''}</span> <a class="fbt" href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Suggest a correction</a>
    <h2${d.hx?' class="hx"':''}>${d.hx?HXF.replace('width="13" height="13"','width="20" height="20"'):''}${esc(d.name)}</h2><div class="legal">${d.src==='cc'?`${esc(d.legal_name)} · Charity no. ${esc(d.n)}`:d.src==='rc'?esc((d.legal_name?d.legal_name+' · ':'')+(d.denomination||'')+(d.deanery?' · '+d.deanery+' deanery':'')):d.src==='acny'?'From A Church Near You, the Church of England directory'+(d.benefice?' · '+esc(d.benefice):''):d.src==='cn'?'From the UK Chinese church directory'+(d.name_zh?' · '+esc(d.name_zh):''):'From OpenStreetMap · '+link(d.osm_url).replace(/>[^<]+</,'>view the map entry<')}${d.rank1000&&d.rank1000!==d.rank?` · #${d.rank1000} in the top 1000 index`:''}</div></div>
    ${d.hx?`<div class="hxnote"><b>${HXF}Outside historic Christian orthodoxy (${esc(d.hx.level.toLowerCase())})</b><br>${esc(d.hx.basis)}${d.hx.src?' · '+link(d.hx.src).replace(/>[^<]+</,'>Source<'):''}<br><span class="src">Test used: does not affirm the Trinity as in the Nicene Creed. See Method.</span></div>`:''}
    ${attline(d)}
@@ -2017,7 +2018,8 @@ window.UX={snap,enc,dec,apply,save};
 .ldx .chart text{font-family:var(--f-body)!important;font-size:var(--fs-1)!important}
 
 /* ---- header: one slim row ---- */
-.ldx .brand .eyebrow,.ldx .topbar .byline{display:none}
+.ldx .brand .eyebrow{display:none}
+.ldx .topbar .byline{display:block;margin-top:1px;font-size:var(--fs-1)}
 .ldx .topbar{flex-wrap:nowrap;padding-block:8px;min-height:0}
 .ldx .brand{min-width:0}
 .ldx .brand .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}

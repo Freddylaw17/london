@@ -1,5 +1,15 @@
 # Changelog
 
+## 9 December 2026 (start-up speed)
+
+- The 5,090 church markers were drawn four times while the page started (each
+  start-up step asked for a redraw). They are now drawn once, after the last
+  script has run. Money figures use one shared number formatter instead of
+  making a new one for every church, and the nearest station for each church is
+  worked out in slices so the page stays responsive. Results are unchanged:
+  the final markers, tooltips, page content, station distances and deep links
+  (#c…, #w…) were compared with the previous version and match exactly.
+
 ## 9 December 2026 (layout shift)
 
 - The page no longer jumps while the data loads (PageSpeed reported Cumulative

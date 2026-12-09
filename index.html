@@ -1494,7 +1494,8 @@ const CATH=[];
 
 
 const $=s=>document.querySelector(s);
-const fmt=n=>n==null?'–':'£'+Math.round(n).toLocaleString('en-GB');
+const NF_GB=new Intl.NumberFormat('en-GB');/* one formatter, made once: toLocaleString('en-GB') builds a new one on every call (9 Dec 2026) */
+const fmt=n=>n==null?'–':'£'+NF_GB.format(Math.round(n));
 const fmtM=n=>n==null?'–':(n>=1e6?'£'+(n/1e6).toFixed(n>=1e7?0:1)+'m':'£'+Math.round(n/1e3)+'k');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -1733,7 +1734,11 @@ const mk=L.layerGroup().addTo(map);
 const rad=d=>wScale(rad0(d));const rad0=d=>{const k=d.rank||(d.scope==='National body'?51:99999);return k<=10?16:k<=50?12:k<=100?9.5:k<=250?7.5:k<=500?6:k<=1000?4.5:3.6};
 {const seen=new Map();TOP.forEach(d=>{const k=d.lat+','+d.lon;const i=seen.get(k)||0;seen.set(k,i+1);d._ll=i?[d.lat+0.0012*Math.sin(i*2.1),d.lon+0.0018*Math.cos(i*2.1)]:[d.lat,d.lon]})}
 function jit(d){return d._ll}
+/* While the page starts, several steps each asked for a full redraw of the 5,090 markers (four in all).
+   Until the last script has run, only the latest rows are kept; the map is then drawn once (9 Dec 2026). */
+let __boot=true,__bootRows=null;
 function renderMap(rows){
+  if(__boot){__bootRows=rows;mk.clearLayers();return}
   mk.clearLayers();
   [...rows].sort((a,b)=>(b.spend??-1)-(a.spend??-1)).forEach(d=>{
     const col=dotCol(d);const sel=S.sel===d.n;
@@ -2628,9 +2633,14 @@ let ST=null;const NEAR=new Map();
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){(G.get((cx+i)+','+(cy+j))||[]).forEach(e=>{if(e===d)return;const m=Math.hypot(e._x-d._x,e._y-d._y);if(m<=r)out.push([e,m])})}
   return out.sort((a,b)=>a[1]-b[1])};
 }
-function stationsReady(){if(ST||!XL.d)return!!ST;ST=XL.d.tfl.st.map(s=>({...s,_x:s.lon*KX,_y:s.lat*KY}));
- TOP.forEach(d=>{let best=null,bm=1e12;for(const s of ST){const m=(s._x-d._x)**2+(s._y-d._y)**2;if(m<bm){bm=m;best=s}}d._st=best;d._sd=Math.sqrt(bm)});
- if(S.sel)select(S.sel,false);if(S.sort==='st')update();return true}
+/* nearest station for every church, worked out in slices of 400 churches so the page stays responsive (9 Dec 2026) */
+let stBusy=false;
+function stationsReady(){if(ST||!XL.d)return!!ST;if(stBusy)return false;stBusy=true;
+ const sts=XL.d.tfl.st.map(s=>({...s,_x:s.lon*KX,_y:s.lat*KY}));let i=0;
+ const step=()=>{const e=Math.min(i+400,TOP.length);for(;i<e;i++){const d=TOP[i];let best=null,bm=1e12;for(const s of sts){const m=(s._x-d._x)**2+(s._y-d._y)**2;if(m<bm){bm=m;best=s}}d._st=best;d._sd=Math.sqrt(bm)}
+  if(i<TOP.length){setTimeout(step,0);return}
+  ST=sts;if(S.sel)select(S.sel,false);if(S.sort==='st')update()};
+ step();return false}
 SORTS.st=(a,b)=>(a._sd??1e9)-(b._sd??1e9)||a.name.localeCompare(b.name);
 {const so=$1('#sort');so.insertAdjacentHTML('beforeend','<option value="st">Sort: nearest to a station</option>')}
 const stIco='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -3010,5 +3020,6 @@ window.LD6STYLE=function(){const F=t=>['Noto Sans '+t];
 <!-- ux-ld round 9: search suggestions --><script src="sg9.js"></script>
 <!-- ux-ld round 10: phone control bar under map --><script src="bar9.js"></script>
 <!-- ux-ld round 11: actuarial checks --><script src="act8.js"></script>
+<script>/* draw the markers once, now that every script has added its part */__boot=false;if(__bootRows)renderMap(__bootRows);</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e891e6416bf46d38b02eb0858897c32"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

@@ -1373,6 +1373,9 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 .b10bar[hidden]{display:none!important}
 @media (max-width:820px){.ldx .b10bar{order:2;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-left,0px));display:flex;gap:8px;align-items:center;position:relative;z-index:5;min-height:62px;box-sizing:border-box}
 .ldx .main.b10on{height:var(--b10H,60vh)!important}}</style>
+<style id="uxmain-space">/* room for the main filters box before the UI script fills it (heights measured 9 Dec 2026) */
+.ldx #uxmain:empty{min-height:236px}@media (min-width:412px){.ldx #uxmain:empty{min-height:223px}}@media (min-width:821px){.ldx #uxmain:empty{min-height:170px}}
+</style>
 </head><body>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font:16px/1.5 sans-serif"><h1>5000 London Churches and London Data</h1>
 <p>A free, open map of 5,090 churches across London’s 33 boroughs and 684 wards. Each church shows its denomination, location, Sunday attendance (reported or estimated), finances from the Charity Commission and nearby churches. Ward colours show the Church Presence Gap Index alongside Census 2011 and 2021, GLA population projections, transport and planned new homes.</p>
@@ -1385,9 +1388,9 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- fonts load without holding up the first paint (9 Dec 2026); text shows in the fallback font until they arrive, as display=swap already did -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<!-- fonts load without holding up the first paint (9 Dec 2026); with display=optional (9 Dec 2026): if the fonts are not there at once, this visit keeps the fallback font, so text never jumps when they arrive -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=optional"></noscript>
 <div class="shell" id="shell" data-view="map" data-ldp="c"><script>try{var p=localStorage.getItem('ldPanel');if(/^[cwx]$/.test(p))document.getElementById('shell').dataset.ldp=p}catch(e){}</script>
 <header class="topbar">
   <div class="brand"><div class="eyebrow">Census 2011 and 2021 · GLA projections 2026 · TfL · Met Police · HM Land Registry · Planning London Datahub · DfE · Charity Commission · December 2026</div><h1 class="title">5000 London Churches and <em>London Data</em></h1><div class="byline">Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a> · <a href='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&amp;entry.548406283=London+%E5%80%AB%E6%95%A6' target='_blank' rel='noopener'>Report a correction</a></div></div>
@@ -1446,6 +1449,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
       <div class="tiles" id="tiles"></div>
       <div class="hint">Tap a number to filter by type of church account</div>
       </details>
+      <section class="uxmain" id="uxmain" aria-label="Main filters and shortcuts"></section><!-- filled by the UI script; space kept so the list below does not jump -->
       <details class="filters" id="filters"><summary><span>More filters (<span id="fnum">37</span>) and map colours</span> <span class="fcount" id="fcount"></span></summary><div class="fbody">
       <div id="fgroups"></div>
       <div><div class="lbl">Colour the map by</div><div class="seg" id="colorBy"></div></div>
@@ -1739,7 +1743,7 @@ const rad=d=>wScale(rad0(d));const rad0=d=>{const k=d.rank||(d.scope==='National
 function jit(d){return d._ll}
 /* While the page starts, several steps each asked for a full redraw of the 5,090 markers (four in all).
    Until the last script has run, only the latest rows are kept; the map is then drawn once (9 Dec 2026). */
-let __boot=true,__bootRows=null,__bootUpd=false;
+let __boot=true,__bootRows=null,__bootUpd=false;const __afterBoot=[];
 /* start-up steps call bootUpdate(): it only notes that an update is due, and the full update (list, filters, ward colours, markers) runs once at the end */
 const bootUpdate=()=>{if(__boot)__bootUpd=true;else update()};
 function renderMap(rows){
@@ -2135,7 +2139,7 @@ function sideFold(f){$('#shell').classList.toggle('sidefold',f);const b=$('#side
 $('#sidetog').onclick=()=>sideFold(!$('#shell').classList.contains('sidefold'));
 {let f=false;try{f=localStorage.getItem('ldSide')==='1'}catch(e){}if(f&&innerWidth>820)sideFold(true)}
 bootUpdate();
-{const hw=location.hash.match(/^#w(E\d+)$/);if(hw)wardCard(hw[1])}
+{const hw=location.hash.match(/^#w(E\d+)$/);if(hw)__afterBoot.push(()=>wardCard(hw[1]))}/* opened after start-up, so the card is drawn once in its final form */
 
 
 // ===== v19 map layers: transport, housing, Christian education, satellite =====
@@ -2286,7 +2290,8 @@ if(fg){
   $a('#fgroups .fgroup').forEach(g=>{if(![...g.querySelectorAll('.fld')].some(f=>!f.hidden))g.hidden=true});
   const fn=$1('#fnum');if(fn)fn.textContent=$a('#fgroups .fld').filter(f=>!f.hidden).length;
 }
-const box=document.createElement('section');box.className='uxmain';box.id='uxmain';box.setAttribute('aria-label','Main filters and shortcuts');
+let box=document.getElementById('uxmain');/* written in the HTML (9 Dec 2026) */
+if(!box){box=document.createElement('section');box.className='uxmain';box.id='uxmain';box.setAttribute('aria-label','Main filters and shortcuts')}
 const lab=k=>(FILTERS.find(f=>f.k===k)||{}).l||k;
 box.innerHTML=`<div class="uxtasks" role="group" aria-label="Shortcuts">
   <button type="button" class="uxt" data-t="find">Find a church</button>
@@ -2299,7 +2304,7 @@ box.innerHTML=`<div class="uxtasks" role="group" aria-label="Shortcuts">
 <div class="uxpre" role="group" aria-label="Which churches to show"><button type="button" data-pre="" aria-pressed="true">All churches <b id="uxn-all"></b></button><button type="button" data-pre="1" aria-pressed="false">Top 1000 + national bodies <b id="uxn-pre"></b></button></div>
 <div class="uxgrid">${MAIN.map(k=>`<label class="fld" for="uxf-${k}"><span class="lbl">${escH(lab(k))}</span><select id="uxf-${k}" data-mf="${k}"></select></label>`).join('')}</div>`;
 const st=$1('.side-top');
-if(st){const ff=$1('#filters');ff?st.insertBefore(box,ff):st.appendChild(box)}
+if(st&&!box.parentNode){const ff=$1('#filters');ff?st.insertBefore(box,ff):st.appendChild(box)}
 
 const _rfo=renderFilterOptions;renderFilterOptions=function(){_rfo();
   MAIN.forEach(k=>{const src=fg&&fg.querySelector(`select[data-f="${k}"]`),dst=$1('#uxf-'+k);if(!src||!dst)return;
@@ -3025,6 +3030,6 @@ window.LD6STYLE=function(){const F=t=>['Noto Sans '+t];
 <!-- ux-ld round 9: search suggestions --><script src="sg9.js"></script>
 <!-- ux-ld round 10: phone control bar under map --><script src="bar9.js"></script>
 <!-- ux-ld round 11: actuarial checks --><script src="act8.js"></script>
-<script>/* run the start-up update and draw the markers once, now that every script has added its part */__boot=false;if(__bootUpd)update();else if(__bootRows)renderMap(__bootRows);</script>
+<script>/* run the start-up update and draw the markers once, now that every script has added its part */__boot=false;if(__bootUpd)update();else if(__bootRows)renderMap(__bootRows);__afterBoot.forEach(f=>f());</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8e891e6416bf46d38b02eb0858897c32"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

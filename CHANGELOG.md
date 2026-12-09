@@ -1,5 +1,20 @@
 # Changelog
 
+## 9 December 2026 (layout shift, round 2)
+
+- PageSpeed measured a layout shift of 0.161 once Leaflet came from this site.
+  Three causes removed:
+  - the "Main filters and shortcuts" box is now in the HTML with its space kept
+    (236/223/170 px by screen width) until it is filled, so the list below no
+    longer jumps down by about 230 px;
+  - web fonts use `display=optional`: when they are not there at once, the visit
+    keeps the fallback font instead of swapping it in and moving the text;
+  - a `#w…` ward link opens the ward card after start-up, drawn once in the same
+    form as when the ward is clicked, instead of being drawn and then rebuilt.
+- Measured locally with the real Leaflet: phone 0.025 → 0.003; desktop 0.026 →
+  0.015; desktop ward link 0.114 → 0.053. Markers, ward colours, list, legend
+  and church cards match the previous version.
+
 ## 9 December 2026 (Leaflet served from this site)
 
 - Leaflet 1.9.4 is now served from this site (`vendor/leaflet-1.9.4.js`, with its

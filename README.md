@@ -68,12 +68,33 @@ every push and pull request, and checks that every file the page loads exists.
 
 `validate.py` checks required fields and types, unique ids, that every point is
 inside Greater London, that every named borough and ward exists, and that every
-point lies inside the borough and the ward its record names. 117 points fall in a
-different borough from the one named, and 19 in a different ward; they are listed
-in `data/known_issues.json`. Most are churches whose map point is the worship
-address while the address and borough fields still give the registered office.
-Fixing one and running `python3 scripts/validate.py --update-known` takes it off
-the list.
+point lies inside the borough and the ward its record names.
+
+- 104 map points lie more than 100 m inside a different borough from the one the
+  record lists. The postcode districts show the listed borough is usually right
+  and the point is wrong (96 of the first 113 checked agreed with the listed
+  borough, 3 with the point). These records carry
+  `point_check: "outside_borough"` and `point_borough`, the page says
+  "Map point may be wrong", and their ward, which comes from the point, is
+  suspect too. Fixing the point clears the flag.
+- 13 borough, 19 ward and 19 ward-to-borough mismatches lie within 100 m of a
+  boundary: the ward and borough layers are drawn at different detail.
+
+All of them are listed in `data/known_issues.json`. A new mismatch, or a listed
+one that no longer occurs, fails the check; after a fix run
+`python3 scripts/validate.py --update-known`.
+
+Other fields set by `scripts/migrations/2026_12_09_location_fields.py`:
+
+- `location_precision`: `building` (OpenStreetMap church building), `address`
+  (geocoded address or postcode), or `ward_centroid` (address withheld; the point
+  is the centre of its ward). Ward-centre points are drawn as hollow dots, and
+  should be left out of distance measures or reported separately.
+- `uncertain_tags`: automatic keyword labels for the `uncertain` note (location,
+  denomination, match, source, contact, people, status, name, services,
+  founding, finance, language, verified, review, other). In hand checks of
+  random samples of 50 notes, 6–8% had a wrong or missing tag: use them to
+  filter, not to count precisely.
 
 ## Known limits
 

@@ -4,6 +4,8 @@
    - "Show legend" and "Show/Hide churches" move out of the map into a solid bar under it (44 px tall buttons).
    - zoom +/- moves to the top right (below "Show them now"), away from the bottom edge and the tab bar.
    - the map is sized so map, bar and the Churches / Areas / Layers tabs all fit in the first screen.
+   A 20 px strip is left clear at the bottom of the first screen (9 Dec 2026): the browser toolbar and
+   the swipe-home gesture sit there, so the tab row must not touch the screen edge.
    Desktop is unchanged. The legend panel itself still opens over the map. */
 (function(){try{
  if(typeof map==='undefined')return;
@@ -26,7 +28,7 @@
  function grabRow(){if(row)return true;const L=document.getElementById('uxleg');if(!L)return false;const r=L.querySelector(':scope>.ux8row')||L.querySelector(':scope>.uxlegt');if(!r)return false;row=r;rowHome=L;return true}
  function fit(){if(!PH()||bar.hidden){map.invalidateSize();return}
   const top=mainEl.getBoundingClientRect().top+scrollY,bh=bar.offsetHeight,tb=document.querySelector('.uxtabs'),th=tb&&tb.offsetParent?tb.offsetHeight:0;
-  document.documentElement.style.setProperty('--b10H',Math.max(300,Math.round(innerHeight-top-bh-th))+'px');map.invalidateSize()}
+  document.documentElement.style.setProperty('--b10H',Math.max(300,Math.round(innerHeight-top-bh-th-20))+'px');map.invalidateSize()}
  function place(){const p=PH();grabRow();bar.hidden=!p;mainEl.classList.toggle('b10on',p);
   if(row){if(p&&row.parentNode!==bar)bar.appendChild(row);if(!p&&row.parentNode!==rowHome)rowHome.insertBefore(row,rowHome.firstChild)}
   const mc=map.getContainer(),z=mc.querySelector('.leaflet-control-zoom'),tr=mc.querySelector('.leaflet-top.leaflet-right'),br=mc.querySelector('.leaflet-bottom.leaflet-right');

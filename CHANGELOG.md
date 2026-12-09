@@ -1,0 +1,23 @@
+# Changelog
+
+## 9 December 2026
+
+Data:
+- 1,758 `uncertain` notes wrongly said the map point was the charity's
+  register contact address. They are reworded for ward-centre points and
+  removed where the point is a church building or worship address.
+- New `location_precision` on every record; 1,689 ward-centre points are now
+  hollow dots and have their own "Map point" filter option.
+- 104 points that lie more than 100 m inside another borough are flagged
+  (`point_check`, `point_borough`), not moved: the listed borough usually
+  matches the postcode, so the point is what needs fixing.
+- New `uncertain_tags` (automatic; 6–8% error in hand checks).
+
+Checks: `validate.py` measures each mismatch's distance from the boundary,
+fails any unflagged one over 100 m, and checks `location_precision` and the
+point flags.
+
+Page:
+- On phones, a 20 px strip is left clear below the tab row, away from the
+  browser toolbar.
+- The "Freddy Law" link now goes to linktr.ee/storiusfreddy.

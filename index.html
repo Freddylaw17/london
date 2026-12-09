@@ -985,7 +985,7 @@ body{margin:0}
 
 <div class="shell" id="shell" data-view="map">
 <header class="topbar">
-  <div class="brand"><div class="eyebrow">Census 2011 and 2021 · GLA projections 2026 · TfL · Met Police · HM Land Registry · Planning London Datahub · DfE · Charity Commission · December 2026</div><h1 class="title">5000 London Churches and <em>London Data</em></h1><div class="byline">Made by <a href='https://www.linkedin.com/in/freddylaw' target='_blank' rel='noopener'>Freddy Law</a></div></div>
+  <div class="brand"><div class="eyebrow">Census 2011 and 2021 · GLA projections 2026 · TfL · Met Police · HM Land Registry · Planning London Datahub · DfE · Charity Commission · December 2026</div><h1 class="title">5000 London Churches and <em>London Data</em></h1><div class="byline">Made by <a href='https://linktr.ee/storiusfreddy' target='_blank' rel='noopener'>Freddy Law</a></div></div>
   <nav class="views" role="tablist" aria-label="View">
     <button id="vMap" role="tab" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Map</button>
     <button id="vTable" role="tab" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>Compare table</button>
@@ -1060,7 +1060,7 @@ body{margin:0}
     <div class="tablewrap" id="tableView" hidden><div class="tbar"><b id="tcount"></b><span class="xbtns"><button type="button" class="xbtn" data-x="copy" title="Copy the churches in this list (name, address, contacts) to paste into Excel or Google Sheets">Copy list</button><button type="button" class="xbtn" data-x="csv" title="Download the churches in this list as a CSV file">CSV</button></span><span>Search and filters apply here too. Tap a column heading to sort, or a row to open the church.</span></div><div class="tscroll"><table id="tbl"></table></div></div>
     <div class="legend" id="legend"></div>
         <button type="button" class="borback" id="borback" hidden>← All of London</button><button type="button" class="borback wardback" id="wardback" hidden></button><div class="wlegend" id="wlegend" hidden></div><div class="sidegrip" id="sidegrip" role="separator" aria-orientation="vertical" aria-label="Drag to change the width of the side panel" tabindex="0" title="Drag to resize the panel. Double-click to reset."></div><button type="button" class="sidetog" id="sidetog" aria-expanded="true" title="Hide or show the side panel">◀ Hide panel</button>
-    <div class="mapcredit">Made by <a href='https://www.linkedin.com/in/freddylaw' target='_blank' rel='noopener'>Freddy Law</a></div>
+    <div class="mapcredit">Made by <a href='https://linktr.ee/storiusfreddy' target='_blank' rel='noopener'>Freddy Law</a></div>
     <div class="card" id="card" hidden></div>
   </main>
 </div>
@@ -1253,7 +1253,7 @@ const FILTERS=[
  {g:'Place',k:'bor',l:'Borough',get:d=>d.borough,sort:'az'},
  {g:'Place',k:'sub',l:'Part of London',get:d=>BOR_SUB[d.borough]||'Unknown',order:['Central','North','East','South','West']},
  {g:'Place',k:'io',l:'Inner or outer London',get:d=>INNER.has(d.borough)?'Inner London':'Outer London'},
- {g:'Place',k:'loc',l:'Map point',get:d=>/^charity register/i.test(d.location_basis||'')?'Charity register contact address (may not be where it meets)':/meeting place/i.test(d.location_basis||'')?'Meeting place from a church directory':'Church building or worship address',order:['Church building or worship address','Meeting place from a church directory','Charity register contact address (may not be where it meets)']},
+ {g:'Place',k:'loc',l:'Map point',get:d=>d.point_check==='outside_borough'?'Map point may be wrong (lies outside its borough)':d.location_precision==='ward_centroid'?'Address withheld: shown at the centre of its ward (hollow dot)':/^charity register/i.test(d.location_basis||'')?'Charity register contact address (may not be where it meets)':/meeting place/i.test(d.location_basis||'')?'Meeting place from a church directory':'Church building or worship address',order:['Church building or worship address','Meeting place from a church directory','Charity register contact address (may not be where it meets)','Address withheld: shown at the centre of its ward (hollow dot)','Map point may be wrong (lies outside its borough)']},
 ];
 const CCONLY=new Set(['emp','s60','vol','tru','inc','bal','gro','fund','dtr','rtr','tf','reg','ot','fye','area']);
 TOP.forEach(d=>{d._f={};FILTERS.forEach(f=>{const v=(d.src!=='cc'&&CCONLY.has(f.k))?NOACC:f.get(d);d._f[f.k]=Array.isArray(v)?v:[v]})});
@@ -1328,6 +1328,7 @@ function renderMap(rows){
   [...rows].sort((a,b)=>(b.spend??-1)-(a.spend??-1)).forEach(d=>{
     const col=dotCol(d);const sel=S.sel===d.n;
     const opt={radius:rad(d),color:sel?cssv('--ink'):col,weight:sel?3:dotW(),fillColor:col,fillOpacity:sel?.85:dotOp()};
+    if(d.location_precision==='ward_centroid'&&!sel){opt.fillOpacity=0;opt.weight=Math.max(dotW(),1.2)}
     let m;
     if(d.scope==='Single church'){m=L.circleMarker(jit(d),{...opt,renderer:CANV})}
     else if(d.scope===NOACC){m=L.circleMarker(jit(d),{...opt,renderer:CANV,fillOpacity:sel?.6:(dMode()==='colour'?.12:dotOp()*.5),weight:sel?3:(dMode()==='colour'?1.6:dotW()),dashArray:null})}
@@ -1382,7 +1383,7 @@ function select(n,fly=true){
    <dl class="kv"><dt>Denomination</dt><dd>${esc(d.denomination||d.dg)}${d.denomination&&d.dg&&d.denomination!==d.dg?` <span class="src">(${esc(d.dg)})</span>`:''}${d.dg_basis?` <span class="src">from ${esc(d.dg_basis)}</span>`:''}</dd>${d.subt?`<dt>Sub-tradition</dt><dd>${esc(d.dg)} › ${esc(d.subt)}${d.subt_src?`<br><span class="src">${esc(d.subt_note||'')} · <a href="${esc(d.subt_src)}" target="_blank" rel="noopener">source</a></span>`:''}</dd>`:''}
    <dt>Founded</dt><dd>${esc(fy)}${d.founded_note?`<div class="src">${esc(d.founded_note)}${d.founded_src?' · '+link(d.founded_src).replace(/>[^<]+</,'>source<'):''}</div>`:''}</dd>
    ${d.heritage?`<dt>Heritage</dt><dd>${esc(d.heritage)}</dd>`:''}
-   <dt>Borough</dt><dd>${esc(d.borough)} · ${esc(d.postcode)}<div class="src">${esc(d.address)}</div><div class="src">${esc(d.location_basis)}</div>${d.ps?`<div class="src">Point check: ${esc(d.ps)}</div>`:''}${d.wn?`<div class="src">Ward: <a href="#" onclick="wardCard('${d.wc}');return false">${esc(d.wn)}</a></div>`:''}</dd>
+   <dt>Borough</dt><dd>${esc(d.borough)} · ${esc(d.postcode)}<div class="src">${esc(d.address)}</div><div class="src">${esc(d.location_basis)}</div>${d.point_check==='outside_borough'?`<div class="src"><b>Map point may be wrong:</b> it lies in ${esc(d.point_borough)}, but the record lists ${esc(d.borough)}. The ward shown comes from the point.</div>`:''}${d.ps?`<div class="src">Point check: ${esc(d.ps)}</div>`:''}${d.wn?`<div class="src">Ward: <a href="#" onclick="wardCard('${d.wc}');return false">${esc(d.wn)}</a></div>`:''}</dd>
    ${d.sites&&d.sites.length?`<dt>Other sites</dt><dd>${d.sites.map(esc).join('; ')}</dd>`:''}
    </dl>
    <div class="sec"><h3>Sunday</h3><dl class="kv"><dt>Services</dt><dd>${d.services?esc(d.services):'<span class="empty">Not found online yet</span>'}</dd>${d.languages&&d.languages.length?`<dt>Languages</dt><dd>${d.languages.map(esc).join(', ')}</dd>`:''}

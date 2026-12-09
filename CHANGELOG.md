@@ -1,5 +1,12 @@
 # Changelog
 
+## 9 December 2026 (label)
+
+- Church card: attendance estimates outside the Church of England now show
+  "roughly 50–149" with one "Rough estimate" tag, replacing the two tags
+  "Estimated" and "Low confidence". The note under it says in plain words why
+  the figure is rough, instead of a credibility score.
+
 ## 9 December 2026 (later)
 
 - New monthly GitHub Actions job looks up every postcode in the ONS Postcode

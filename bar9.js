@@ -22,8 +22,9 @@
  '.ldx .main.b10on .leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;font-size:20px!important}'+
  '}';
  document.head.appendChild(st);
- const bar=document.createElement('div');bar.className='b10bar';bar.id='b10bar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Map controls');
- mainEl.insertAdjacentElement('afterend',bar);
+ let bar=document.getElementById('b10bar');/* written in index.html since 9 Dec 2026 */
+ if(!bar){bar=document.createElement('div');bar.className='b10bar';bar.id='b10bar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Map controls');
+ mainEl.insertAdjacentElement('afterend',bar)}
  let row=null,rowHome=null;
  function grabRow(){if(row)return true;const L=document.getElementById('uxleg');if(!L)return false;const r=L.querySelector(':scope>.ux8row')||L.querySelector(':scope>.uxlegt');if(!r)return false;row=r;rowHome=L;return true}
  function fit(){if(!PH()||bar.hidden){map.invalidateSize();return}

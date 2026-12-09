@@ -1,5 +1,14 @@
 # Changelog
 
+## 9 December 2026 (layout shift)
+
+- The page no longer jumps while the data loads (PageSpeed reported Cumulative
+  Layout Shift 1.25 on mobile). All style blocks now sit in `<head>`; the header
+  row with "Copy link", the Churches / Wards / Layers tabs and the phone control
+  bar are written in the HTML; the saved panel and the folded phone legend are set
+  before first paint. Measured locally: phone 0.55 → 0.03, desktop 0.51 → 0.04.
+  The finished layout is unchanged (same positions, pixel-identical screenshots).
+
 ## 9 December 2026 (key facts)
 
 - New page `/london/facts/`: eleven questions and answers (counts, the boroughs

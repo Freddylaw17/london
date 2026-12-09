@@ -28,7 +28,7 @@
  function grabRow(){if(row)return true;const L=document.getElementById('uxleg');if(!L)return false;const r=L.querySelector(':scope>.ux8row')||L.querySelector(':scope>.uxlegt');if(!r)return false;row=r;rowHome=L;return true}
  function fit(){if(!PH()||bar.hidden){map.invalidateSize();return}
   const top=mainEl.getBoundingClientRect().top+scrollY,bh=bar.offsetHeight,tb=document.querySelector('.uxtabs'),th=tb&&tb.offsetParent?tb.offsetHeight:0;
-  document.documentElement.style.setProperty('--b10H',Math.max(300,Math.round(innerHeight-top-bh-th-20))+'px');map.invalidateSize()}
+  document.documentElement.style.setProperty('--b10H',Math.max(260,Math.round(Math.min(innerHeight,(window.visualViewport||{}).height||innerHeight)-top-bh-th-150))+'px');map.invalidateSize()}
  function place(){const p=PH();grabRow();bar.hidden=!p;mainEl.classList.toggle('b10on',p);
   if(row){if(p&&row.parentNode!==bar)bar.appendChild(row);if(!p&&row.parentNode!==rowHome)rowHome.insertBefore(row,rowHome.firstChild)}
   const mc=map.getContainer(),z=mc.querySelector('.leaflet-control-zoom'),tr=mc.querySelector('.leaflet-top.leaflet-right'),br=mc.querySelector('.leaflet-bottom.leaflet-right');

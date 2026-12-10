@@ -130,6 +130,18 @@ const SCAN = () => {
     check(!EST.test(att.opts) && /Income/i.test(att.main) && !/Attendance/i.test(att.main), 'filters offer no estimated sizes; the main row shows income');
     await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
 
+    console.log(`${name}: a church card starts with what a visitor needs`);
+    const cardOf = async pick => { await page.evaluate(pick); await page.waitForTimeout(700);
+      return page.evaluate(() => { const ci = document.querySelector('#card .card-in'), k = [...ci.children], ix = q => k.findIndex(x => x.matches(q)), go = ci.querySelector('.uxgo');
+        return {go: ix('.uxgo'), att: ix('.att'), big: ix('.big'), money: k.findIndex(x => x.matches('details') && /^Money/.test(x.querySelector('summary').textContent)), text: go ? go.innerText : '', links: go ? [...go.querySelectorAll('a')].map(a => a.textContent.trim() + '|' + a.href) : [], attH: (ci.querySelector('.att') || {offsetHeight: 0}).offsetHeight}; }); };
+    const cA = await cardOf(() => select(TOP.find(d => !d.att && d.website && d.services && /^Worship place/.test(d.ps)).n));
+    check(cA.go === 1 && cA.go < cA.att && cA.att < cA.big && cA.big < cA.money, 'order: name, then where/when/website, then attendance, with money near the end');
+    check(/Where/.test(cA.text) && /Sunday/.test(cA.text) && cA.links.some(l => /^Church website/.test(l)) && cA.links.some(l => /^Directions.*google\.com\/maps/.test(l)), 'the first block gives the place, Sunday times, the church website and directions');
+    check(cA.attH > 0 && cA.attH < 90, `"attendance not published" is a short line, not a large block (${cA.attH}px)`);
+    const cB = await cardOf(() => select(TOP.find(d => /^Not confirmed/.test(d.ps)).n));
+    check(/Meeting place not confirmed/.test(cB.text) && !cB.links.some(l => /^Directions/.test(l)), 'a church with no confirmed meeting place says so and offers no directions');
+    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+
     console.log(`${name}: the legend says what dark means`);
     const lg = await page.evaluate(async () => { const r = {}; for (const k of ['chr', 'idx']) { S.wm = k; update(); await new Promise(f => setTimeout(f, 150)); r[k] = (document.getElementById('uxmean') || {}).textContent || ''; } return r; });
     check(/Darker areas have a higher Church Presence Gap Index/.test(lg.idx), 'the index legend opens with "Darker areas have a higher Church Presence Gap Index"');

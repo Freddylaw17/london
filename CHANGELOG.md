@@ -1,5 +1,17 @@
 # Changelog
 
+## 10 December 2026 (church card: what a visitor needs comes first)
+
+- A church card now opens with one block: where the church meets, its Sunday
+  times, its languages, and buttons for the church's own website and directions.
+- Where the meeting place is not confirmed, the block says so, gives only the
+  borough and postcode district, and offers no directions.
+- "Sunday attendance: not published" is now one short line instead of a large box.
+- The three money figures moved down, to sit just above "Money and accounts".
+- `tests/page_check.js` checks the order, the contents of the first block, and
+  the unconfirmed case. The dark-mode check caught the new button's text colour
+  before release; it is fixed.
+
 ## 10 December 2026 (the legend says what dark means; a ward card gives the London reference)
 
 - The area legend now opens with a line saying which way the colours run, for

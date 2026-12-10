@@ -732,6 +732,11 @@ h1 em{font-style:normal;color:var(--accent)}
 .tile span{font-size:var(--fs-1);color:var(--muted);display:flex;align-items:center;gap:6px}
 .tile[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .dh{margin-top:10px}.dht{width:100%!important;min-width:0!important;border-collapse:collapse;font-size:var(--fs-1)}.dht th,.dht td{text-align:right;padding:3px 4px!important;white-space:normal!important;position:static!important;border-bottom:1px solid var(--line)}.dht th:first-child,.dht td:first-child{text-align:left}.pby{font-weight:400;font-size:var(--fs-1);color:var(--muted,#555)}.dhn{font-size:var(--fs-1);color:var(--muted,#555);margin:6px 0 0}
+.att.attnp{padding:6px 10px;background:none}.att.attnp .ats{margin:0}
+.uxgo{margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.uxgo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}.uxgo dt{font-size:var(--fs-1);color:var(--muted);padding-top:2px}.uxgo dd{margin:0;font-size:var(--fs-2);line-height:1.35;overflow-wrap:anywhere}.uxgo small{color:var(--muted);font-size:var(--fs-1)}
+.uxgo-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.uxgo-b{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:var(--fs-2);text-decoration:none;color:var(--ink)}.uxgo-b.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+.uxgo-n{font-size:var(--fs-1);color:var(--muted);margin-top:6px}
 .att{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--soft)}.atn{font-size:var(--fs-2)}.atn b{font-family:var(--f-display);font-size:var(--fs-4)}.ats{font-size:var(--fs-1);color:var(--muted);margin-top:3px}.atg{font-size:var(--fs-1);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}.atg.rep{background:var(--pos);color:#fff}.atg.est{border:1px solid var(--muted);color:var(--muted)}
 .shape{width:10px;height:10px;display:inline-block;border:2px solid currentColor;border-radius:50%}
 .shape.m{border-radius:2px}
@@ -1787,7 +1792,17 @@ function attBand(d){const a=d.att;if(!a||a.t!=='Reported')return 'Not published'
 function attType(d){const a=d.att;return a&&a.t==='Reported'?'Published by the church':'Not published'}
 function attline(d){const a=d.att,N=x=>Number(x).toLocaleString('en-GB'),M=`<a href="#" onclick="setView('about');setTimeout(()=>{const e=document.getElementById('attmethod');e&&e.scrollIntoView()},80);return false">About these figures</a>`;
  if(a&&a.t==='Reported')return `<div class="att"><div class="atn">Sunday attendance: <b>${a.lo?N(a.lo)+'–'+N(a.hi):N(a.mid)}</b> <span class="atg rep">Reported</span></div><div class="ats">${esc(a.def)}${a.yr?', '+esc(a.yr):''} · ${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.src)}</a>`:esc(a.src)}${/multi/.test(a.fl||'')?' · covers more than one site':''}${/scope|other/.test(a.fl||'')?' · may include online or other services':''}${/2016/.test(a.fl||'')?' · from a 2016 report':''}</div></div>`;
- return `<div class="att"><div class="atn">Sunday attendance: <b>not published</b></div><div class="ats">We found no attendance figure published by this church. The map shows published figures only. From this church? <a href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Send us your figure</a>. ${M}</div></div>`}
+ return `<div class="att attnp"><div class="ats">Sunday attendance: not published by this church. From this church? <a href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Send us your figure</a>. ${M}</div></div>`}
+/* the first thing on a church card: where it meets, when, in what language, and its own site */
+function goBlock(d){const ok=/^(Worship place|Probably|Ministry)/.test(d.ps||''),unc=/^Not confirmed/.test(d.ps||'')||!d.ps,hq=/^Ministry/.test(d.ps||''),r=[];
+  const place=[d.address,d.postcode&&!(d.address||'').includes(d.postcode)?d.postcode:''].filter(Boolean).join(', ');
+  if(ok&&place)r.push(['Where',`${esc(place)}${hq?' <small>(ministry office, not a Sunday venue)</small>':/^Probably a hired/.test(d.ps)?' <small>(probably a hired venue; check before you go)</small>':/^Probably/.test(d.ps)?' <small>(probably the church building)</small>':''}`]);
+  else r.push(['Where',`Meeting place not confirmed. <small>${esc([d.borough,d.postcode].filter(Boolean).join(' · '))}. Check with the church before you go.</small>`]);
+  if(d.services)r.push(['Sunday',esc(d.services)]);
+  if(d.languages&&d.languages.length)r.push(['Language',d.languages.map(esc).join(', ')]);
+  const w=d.website?(d.website.startsWith('http')?d.website:'https://'+d.website):'';
+  const acts=[w?`<a class="uxgo-b pri" href="${esc(w)}" target="_blank" rel="noopener">Church website ↗</a>`:'',ok&&!hq&&place?`<a class="uxgo-b" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}" target="_blank" rel="noopener">Directions ↗</a>`:''].filter(Boolean).join('');
+  return `<div class="uxgo" id="uxgo"><dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${acts?`<div class="uxgo-a">${acts}</div>`:''}${!w&&!d.services?`<div class="uxgo-n">No website or service time found online yet. <a href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Tell us</a>.</div>`:''}</div>`}
 function stack(parts){const tot=parts.reduce((s,p)=>s+(p[1]||0),0);if(!tot)return '<p class="empty">No breakdown filed.</p>';
   return `<div class="stack">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/tot*100}%;background:var(${p[2]})" title="${esc(p[0])}"></i>`).join('')}</div><div class="keys">${parts.filter(p=>p[1]>0).map(p=>`<span><i class="dot" style="background:var(${p[2]})"></i>${esc(p[0])} ${Math.round(p[1]/tot*100)}%</span>`).join('')}</div>`}
 function copyBtn(v){return v?`<button class="copy" data-copy="${esc(v)}">Copy</button>`:''}
@@ -2531,6 +2546,7 @@ function wrapAs(nodes,title,open){if(!nodes.length)return null;const d=document.
 function tidyBig(ci){ci.querySelectorAll('.big').forEach(bg=>{let left=0;bg.querySelectorAll(':scope>div').forEach(x=>{const v=(x.querySelector('b')||{}).textContent||'';if(/^[–-]?$/.test(v.trim())){x.remove()}else left++});
   if(!left)bg.remove();else bg.style.gridTemplateColumns=`repeat(${left},1fr)`})}
 function tidyChurch(){const ci=$1('#card .card-in');if(!ci)return;tidyBig(ci);
+  {const d=DATA.find(x=>x.n===S.sel);if(d&&!ci.querySelector('.uxgo'))ci.firstElementChild.insertAdjacentHTML('afterend',goBlock(d))}
   const kids=[...ci.children];const top=kids[0];
   const notes=kids.filter(x=>x.matches('.note')&&!x.matches('.hxnote'));
   const kv=kids.filter(x=>x.matches('dl.kv'));
@@ -2545,6 +2561,8 @@ function tidyChurch(){const ci=$1('#card .card-in');if(!ci)return;tidyBig(ci);
   /* financial health block, if not already a section */
   [...ci.children].forEach(x=>{if(x.matches('.sec')&&!x.matches('details'))fold(x,false)});
   group(ci,[['About the church',/^(Denomination, founding|Verification|On the register)/,false],['Money and accounts',/^(Financial health|Five years|Where the money|Where it goes|People and assets)/,false]]);
+  /* money comes after the things a visitor needs */
+  {const bg=ci.querySelector(':scope>.big'),mo=[...ci.querySelectorAll(':scope>details.uxsec')].find(d=>/^Money/.test(d.querySelector('summary').textContent));if(bg&&mo)mo.before(bg)}
   /* on short screens only Contact stays open */
   if(innerHeight<1000){const su=[...ci.querySelectorAll(':scope>details.uxsec')].find(d=>/^Sunday/.test(d.querySelector('summary').textContent));if(su)su.open=false}
   finishCard()}
@@ -2661,7 +2679,7 @@ function nearBlock(d){const nb=LD3near(d,500);NEAR.set(d.n,nb);
  const ch=`<div class="uxnr">${chIco}<span><b>${nb.length}</b> other church${nb.length===1?'':'es'} within 500 m${same?`, ${same} at the same address`:''}${nb.length?` · <button type="button" class="lnk" data-near="${escH(d.n)}">Show them</button>`:''}</span></div>`;
  return `<div class="uxnear" title="Straight-line distances. Walking times allow for streets: distance × 1.3 at 80 m a minute.">${st}${ch}</div>`}
 {const _s=select;select=function(n,fly){const r=_s.apply(this,arguments);const d=DATA.find(x=>x.n===n);const ci=$1('#card .card-in');
-  if(d&&ci&&!ci.querySelector('.uxnear')){const top=ci.firstElementChild;top.insertAdjacentHTML('afterend',nearBlock(d))}
+  if(d&&ci&&!ci.querySelector('.uxnear')){const top=ci.querySelector(':scope>.uxgo')||ci.firstElementChild;top.insertAdjacentHTML('afterend',nearBlock(d))}
   /* attendance more than five years old */
   const a=d&&d.att;if(a&&a.t==='Reported'&&ci){const y=parseInt(a.yr);const g=ci.querySelector('.atg.rep');
     if(g&&!(y>=2021))g.insertAdjacentHTML('afterend',` <span class="atg old">${y?y+': over 5 years old':'Year not stated'}</span>`)}

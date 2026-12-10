@@ -1,5 +1,15 @@
 # Changelog
 
+## 10 December 2026 (list rows: what the number and the £ figure mean)
+
+- A reader saw "118" and "£727k" on a church's row with no label, next to an
+  Income filter, and could not tell that £727k was average yearly spend
+  (2023 to 2025), not income (£621k) or the latest year's spend (£682k).
+- Each row now says "rank" above the number and "avg spend/yr" under the £
+  figure. A line above the list says what both mean and that they are not income
+  or attendance.
+- `tests/page_check.js` checks that the labels are there.
+
 ## 10 December 2026 (Copy link copied the old address)
 
 - "Copy link" put a `claude.ai/artifact/…` address on the clipboard, the place

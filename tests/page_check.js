@@ -139,6 +139,10 @@ const SCAN = () => {
     await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
 
     console.log(`${name}: controls`);
+    const row = await page.evaluate(() => { const d = TOP.find(x => x.rank && x.spend3 != null); const e = document.querySelector(`#list .item[data-n="${d.n}"]`) || document.querySelector('#list .item');
+      return {rk: e.querySelector('.rk').innerText, mn: e.querySelector('.mn').innerText, key: (document.getElementById('listkey') || {}).innerText || ''}; });
+    check(/rank/i.test(row.rk) && /avg spend\/yr/i.test(row.mn) && /not income or attendance/i.test(row.key), `a list row labels its rank and its £ figure (${row.rk.replace(/\s+/g, ' ')}; ${row.mn.replace(/\s+/g, ' ')})`);
+
     await page.evaluate(() => { window.__copied = null; navigator.clipboard.writeText = t => { window.__copied = t; return Promise.resolve(); }; });
     await page.click('#uxcopy'); await page.waitForTimeout(400);
     const copied = await page.evaluate(() => window.__copied);

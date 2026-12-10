@@ -781,6 +781,7 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .lbl{font-size:var(--fs-1);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
 .listhead{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 8px;gap:8px;flex-wrap:wrap}
 .listhead .count{font-size:var(--fs-2);font-weight:600;color:var(--ink)}
+.listhead .listkey{flex-basis:100%;font-size:var(--fs-1);line-height:1.35;color:var(--muted)}
 .xbtns{display:inline-flex;gap:6px;margin-left:auto}.listhead .xbtns+select{margin-left:0}
 .xbtn{font:inherit;font-size:var(--fs-1);font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.xbtn:hover{border-color:var(--accent)}
 .xtoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:var(--fs-2);z-index:9999;box-shadow:0 4px 18px rgba(0,0,0,.25)}
@@ -788,6 +789,7 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .item{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--soft);cursor:pointer;width:100%;background:none;border-left:3px solid transparent;text-align:left;border-right:0;border-bottom:0}
 .item:hover{background:var(--soft)}
 .item.sel{background:var(--accent-soft);border-left-color:var(--accent)}
+.item .ilb{display:block;font:500 11px/1.25 var(--f-body);letter-spacing:0;white-space:nowrap;opacity:.8}
 .item .rk{font-family:var(--f-mono);font-size:var(--fs-2);font-weight:600;color:var(--ink);opacity:.7;text-align:right}
 .item .nm{font-weight:600;font-size:var(--fs-2);line-height:1.3;display:flex;gap:7px;align-items:center}
 .item .sub{font-size:var(--fs-2);color:var(--ink);opacity:.78;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1463,7 +1465,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
       <div class="listhead"><span class="count" id="count"></span><span class="xbtns"><button type="button" class="xbtn" data-x="copy" title="Copy the churches in this list (name, address, contacts) to paste into Excel or Google Sheets">Copy list</button><button type="button" class="xbtn" data-x="csv" title="Download the churches in this list as a CSV file">CSV</button></span>
         <select id="sort" style="width:auto" aria-label="Sort list">
           <option value="spend">Sort: rank (3-year average spend)</option><option value="income">Sort: income</option><option value="growth">Sort: 5-year spend growth</option><option value="founded">Sort: oldest first</option><option value="newest">Sort: newest first</option><option value="staff">Sort: employees</option><option value="vols">Sort: volunteers</option><option value="funds">Sort: total funds</option><option value="name">Sort: name A–Z</option>
-        </select></div>
+        </select><span class="listkey" id="listkey">On each row: <b>rank</b> among London churches by average yearly spend, and that <b>average spend per year</b> (up to 3 years of Charity Commission accounts). It is not income or attendance.</span></div>
       <div class="list" id="list" role="list"></div>
     </div>
   </aside>
@@ -1725,7 +1727,7 @@ function renderList(rows){
   const ac=activeCount();$('#fcount').textContent=ac?ac+' on':'';$('#reset').hidden=!(ac||S.q);$('#qclear').hidden=!S.q;
   const shown=rows.slice(0,S.lim);
   $('#list').innerHTML=shown.map(d=>{const col=colorOf(S.color,COLORS[S.color].key(d));const w=d.spend?Math.max(2,Math.sqrt(d.spend/maxSpend)*100):0;
-  return `<button class="item${S.sel===d.n?' sel':''}" data-n="${d.n}" role="listitem"><span class="rk">${d.rank??'–'}</span><span style="min-width:0"><span class="nm${d.hx?' hx':''}"><i class="dot" style="background:${col}"></i>${d.hx?HXF:''}${hl(d.name)}</span><span class="sub" style="display:block">${hl([d.dg==='Not stated in sources checked'?'':(d.denomination||d.dg),d.borough,d.founded?('est. '+(d.founded<1000?'c. ':'')+d.founded):''].filter(Boolean).concat(S.q&&d.pastor&&norm(d.pastor).includes(S.q.split(/\s+/)[0])?['Minister: '+d.pastor]:[]).join(' · '))}</span><span class="bar" style="display:block"><i style="width:${w}%;background:${col}"></i></span></span>${d.spend?`<span class="mn" title="Average yearly spend, ${d.spend3_yrs||''}">${fmtM(d.spend3??d.spend)}</span>`:`<span class="mn na">${d.scope===NOACC?'no accounts':'£0'}</span>`}</button>`}).join('')+(rows.length>shown.length?`<button type="button" class="more" id="more">Show ${Math.min(400,rows.length-shown.length)} more (${(rows.length-shown.length).toLocaleString()} not shown)</button>`:'')||'<p class="empty" style="padding:8px 18px">No churches match. Try fewer words, or clear the filters.</p>';
+  return `<button class="item${S.sel===d.n?' sel':''}" data-n="${d.n}" role="listitem"><span class="rk" title="Rank among London churches by average yearly spend">${d.rank!=null?'<small class="ilb">rank</small>':''}${d.rank??'–'}</span><span style="min-width:0"><span class="nm${d.hx?' hx':''}"><i class="dot" style="background:${col}"></i>${d.hx?HXF:''}${hl(d.name)}</span><span class="sub" style="display:block">${hl([d.dg==='Not stated in sources checked'?'':(d.denomination||d.dg),d.borough,d.founded?('est. '+(d.founded<1000?'c. ':'')+d.founded):''].filter(Boolean).concat(S.q&&d.pastor&&norm(d.pastor).includes(S.q.split(/\s+/)[0])?['Minister: '+d.pastor]:[]).join(' · '))}</span><span class="bar" style="display:block"><i style="width:${w}%;background:${col}"></i></span></span>${d.spend?`<span class="mn" title="Average yearly spend, ${d.spend3_yrs||''}">${fmtM(d.spend3??d.spend)}<small class="ilb">${d.spend3!=null?'avg spend/yr':'spend/yr'}</small></span>`:`<span class="mn na">${d.scope===NOACC?'no accounts':'£0'}</span>`}</button>`}).join('')+(rows.length>shown.length?`<button type="button" class="more" id="more">Show ${Math.min(400,rows.length-shown.length)} more (${(rows.length-shown.length).toLocaleString()} not shown)</button>`:'')||'<p class="empty" style="padding:8px 18px">No churches match. Try fewer words, or clear the filters.</p>';
 }
 // map
 const map=L.map('map',{zoomControl:true,attributionControl:false,zoomSnap:.25,minZoom:9,maxZoom:17,preferCanvas:false}).setView([51.505,-0.11],10.25);

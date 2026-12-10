@@ -1,5 +1,13 @@
 # Changelog
 
+## 10 December 2026 (dark-mode check)
+
+- `tests/page_check.js` now opens the page in dark mode on a phone and a desktop
+  screen, goes through church cards, a ward card, Findings, Compare and Method,
+  and fails if any text has contrast under 3 to 1 against its background. No
+  fault was found on this map. Borough names on the map and text over pictures
+  are not checked.
+
 ## 10 December 2026 (churches the ward counts leave out)
 
 - The ward figures and the index count confirmed worship places only. The 1,689

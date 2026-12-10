@@ -11,7 +11,7 @@ Checks:
   2. Every point lies inside Greater London (data/boroughs.geojson).
   3. Every borough and ward a church names exists; wards.json and
      ward_boundaries.geojson describe the same 684 wards; every key in
-     attendance_estimates.json is a church id.
+     attendance_reported.json is a church id.
   4. Every point lies inside the borough (`borough`) and the ward (`wc`) its
      record names, and the ward belongs to that borough (wards.json).
      A mismatch is a boundary case if the point lies within BOUNDARY_M metres
@@ -188,9 +188,9 @@ def main():
             }
     print(f"churches.json: {len(churches)} records checked")
 
-    extra = set(load("attendance_estimates.json")) - ids
+    extra = set(load("attendance_reported.json")) - ids
     if extra:
-        fail(f"attendance_estimates.json: {len(extra)} key(s) are not church ids, e.g. {sorted(extra)[:5]}")
+        fail(f"attendance_reported.json: {len(extra)} key(s) are not church ids, e.g. {sorted(extra)[:5]}")
 
     if update:
         doc = {

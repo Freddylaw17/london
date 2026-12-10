@@ -4,6 +4,7 @@
    - the markers or ward areas on the map do not match the data;
    - the markers are drawn more than once while the page starts (start-up speed);
    - the page jumps while loading (Cumulative Layout Shift above the budget);
+   - an attendance estimate appears in the data or on a church card;
    - the main controls (tabs, search, church card, compare table) stop working.
    Requests to other sites are blocked, so the result does not depend on the network.
    Run:  node tests/page_check.js   (needs: npm i playwright && npx playwright install chromium) */
@@ -78,6 +79,18 @@ async function open(browser, base, opt, hash) {
     check(s.cls <= CLS_BUDGET, `layout shift ${s.cls.toFixed(3)} within ${CLS_BUDGET}`);
 
     // 2. controls
+    console.log(`${name}: no attendance estimates`);
+    const att = await page.evaluate(() => { const none = TOP.find(d => !d.att), rep = TOP.find(d => d.att);
+      const card = d => { select(d.n); return document.getElementById('card').innerText; };
+      return {notRep: Object.values(AT).filter(a => a.t !== 'Reported').length, n: Object.keys(AT).length, none: card(none), rep: card(rep),
+        opts: FILTERS.filter(f => f.g === 'Sunday attendance').flatMap(f => f.order).join('|'), main: document.getElementById('uxmain').innerText}; });
+    const EST = /estimat|likely range|rough|about \d/i, line = t => (t.match(/Sunday attendance:[^\n]*\n?[^\n]*/i) || [''])[0];
+    check(att.notRep === 0 && att.n > 0, `the data holds published figures only (${att.n})`);
+    check(/not published/i.test(line(att.none)) && !EST.test(line(att.none)), 'a church with no published figure shows "not published" and no estimate');
+    check(/Reported/i.test(line(att.rep)) && !EST.test(line(att.rep)), 'a church with a published figure shows it as reported');
+    check(!EST.test(att.opts) && /Income/i.test(att.main) && !/Attendance/i.test(att.main), 'filters offer no estimated sizes; the main row shows income');
+    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+
     console.log(`${name}: controls`);
     const panel = async k => { await page.click(`.uxtab[data-p="${k}"]`); return page.$eval('#shell', e => e.dataset.ldp); };
     check(await panel('w') === 'w' && await panel('x') === 'x' && await panel('c') === 'c', 'Churches / Wards / Layers tabs switch the panel');

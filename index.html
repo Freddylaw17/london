@@ -1378,7 +1378,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 </style>
 </head><body>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font:16px/1.5 sans-serif"><h1>5000 London Churches and London Data</h1>
-<p>A free, open map of 5,090 churches across London’s 33 boroughs and 684 wards. Each church shows its denomination, location, Sunday attendance (reported or estimated), finances from the Charity Commission and nearby churches. Ward colours show the Church Presence Gap Index alongside Census 2011 and 2021, GLA population projections, transport and planned new homes.</p>
+<p>A free, open map of 5,090 churches across London’s 33 boroughs and 684 wards. Each church shows its denomination, location, Sunday attendance where the church has published it, finances from the Charity Commission and nearby churches. Ward colours show the Church Presence Gap Index alongside Census 2011 and 2021, GLA population projections, transport and planned new homes.</p>
 <p>For churches, mission agencies and researchers to plan with. The interactive map needs JavaScript.</p>
 <p>Download the data (ODbL licence): <a href="data/churches.csv">churches (CSV)</a> · <a href="data/churches_points.geojson">church points (GeoJSON)</a> · <a href="data/wards.csv">ward indicators (CSV)</a> · <a href="data/ward_boundaries.geojson">ward boundaries (GeoJSON)</a> · <a href="https://github.com/Freddylaw17/london">source code and method on GitHub</a>.</p>
 <p><a href="https://churchmaps.org/london/borough/">Churches in each of the 33 boroughs, ranked</a> · <a href="https://churchmaps.org/london/facts/">Key facts and figures</a></p>
@@ -1486,7 +1486,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 
 <script src="vendor/leaflet-1.9.4.js"></script><!-- Leaflet 1.9.4, unchanged; sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo= as published by leafletjs.com. Served from this site since 9 Dec 2026 so the map does not wait for a second server -->
 <script src="data/js/churches.js"></script>
-<script src="data/js/attendance_estimates.js"></script>
+<script src="data/js/attendance_reported.js"></script>
 <script src="data/js/donation_history.js"></script>
 <script src="data/js/boroughs.js"></script>
 <script src="data/js/about.js"></script>
@@ -1655,8 +1655,8 @@ const FILTERS=[
  {g:'Money',k:'inc',l:'Annual income',get:d=>d.income?band(d.income,BANDS,ZERO):ZERO,order:[...BANDS.map(b=>b[0]),ZERO]},
  {g:'Money',k:'bal',l:'Latest year result',get:d=>{if(!d.spend)return ZERO;const r=d.income/d.spend-1;return r>=.1?'Surplus (10%+ over spend)':r>-.1?'Roughly break-even (±10%)':'Deficit (spent 10%+ more)'},order:['Surplus (10%+ over spend)','Roughly break-even (±10%)','Deficit (spent 10%+ more)']},
  {g:'Money',k:'gro',l:'5-year spending trend',get:d=>COLORS.growth.key(d),order:COLORS.growth.cats},
- {g:'Sunday attendance',k:'att',l:'Sunday attendance',get:attBand,order:[...ABANDS.map(b=>b[0]),'No figure']},
- {g:'Sunday attendance',k:'atb',l:'Reported or estimated',get:attType,order:['Reported by the church','Estimated from giving','No figure']},
+ {g:'Sunday attendance',k:'att',l:'Published Sunday attendance',get:attBand,order:[...ABANDS.map(b=>b[0]),'Not published']},
+ {g:'Sunday attendance',k:'atb',l:'Has the church published a figure?',get:attType,order:['Published by the church','Not published']},
  {g:'Money',k:'fund',l:'Share of income from donations',get:d=>d.fund==='Unknown'?NRD:d.fund,order:[...FUNDS.map(f=>f[0]),NRD]},
  {g:'Money',k:'dtr',l:'Donations trend (up to 5 years)',get:d=>d.don_trend||(d.don_hist?'Fewer than 3 years':NRD),order:['Rising (over +15%)','Steady (within ±15%)','Falling (over −15%)','Fewer than 3 years',NRD]},
  {g:'Money',k:'rtr',l:'Reserves trend (up to 5 years)',get:d=>d.res_trend||(d.don_hist?'Fewer than 3 years':NRD),order:['Rising (over +15%)','Steady (within ±15%)','Falling (over −15%)','Fewer than 3 years',NRD]},
@@ -1780,12 +1780,11 @@ function spark(h){
 }
 function dhist(d){if(!d.don_hist)return '';const f=x=>x==null?'–':'£'+Math.round(x).toLocaleString('en-GB');const rows=d.don_hist.map(h=>`<tr><td>${h[0].slice(0,4)}</td><td>${f(h[1])}</td><td>${h[2]>0?Math.round(h[1]/h[2]*100)+'%':'–'}</td><td>${f(h[3])}</td></tr>`).join('');return `<div class="dh"><div class="lbl">Donations and reserves by year (Charity Commission annual returns)</div><table class="dht"><tr><th>Year</th><th>Donations &amp; legacies</th><th>Share of income</th><th>Reserves</th></tr>${rows}</table><p class="dhn">Donations trend: ${d.don_trend||'fewer than 3 years'}. Reserves trend: ${d.res_trend||'fewer than 3 years'}. Figures are not adjusted for inflation. A low share from donations is a prompt to look closer, not a judgement: endowed parishes, churches with property income and those running nurseries or community contracts naturally rely less on giving.</p></div>`}
 
-function attBand(d){const a=d.att;if(!a||a.t==='None')return 'No figure';return (ABANDS.find(b=>a.mid>=b[1]&&a.mid<b[2])||['No figure'])[0]}
-function attType(d){const a=d.att;return !a||a.t==='None'?'No figure':a.t==='Reported'?'Reported by the church':'Estimated from giving'}
-function attline(d){const a=d.att,N=x=>Number(x).toLocaleString('en-GB'),M=`<a href="#" onclick="setView('about');setTimeout(()=>{const e=document.getElementById('attmethod');e&&e.scrollIntoView()},80);return false">How this is estimated</a>`;
+function attBand(d){const a=d.att;if(!a||a.t!=='Reported')return 'Not published';return (ABANDS.find(b=>a.mid>=b[1]&&a.mid<b[2])||['Not published'])[0]}
+function attType(d){const a=d.att;return a&&a.t==='Reported'?'Published by the church':'Not published'}
+function attline(d){const a=d.att,N=x=>Number(x).toLocaleString('en-GB'),M=`<a href="#" onclick="setView('about');setTimeout(()=>{const e=document.getElementById('attmethod');e&&e.scrollIntoView()},80);return false">About these figures</a>`;
  if(a&&a.t==='Reported')return `<div class="att"><div class="atn">Sunday attendance: <b>${a.lo?N(a.lo)+'–'+N(a.hi):N(a.mid)}</b> <span class="atg rep">Reported</span></div><div class="ats">${esc(a.def)}${a.yr?', '+esc(a.yr):''} · ${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.src)}</a>`:esc(a.src)}${/multi/.test(a.fl||'')?' · covers more than one site':''}${/scope|other/.test(a.fl||'')?' · may include online or other services':''}${/2016/.test(a.fl||'')?' · from a 2016 report':''}</div></div>`;
- if(a&&a.t==='Estimated')return `<div class="att"><div class="atn">Sunday attendance: <b>about ${N(a.mid)}</b> <span class="atg est">Estimated</span></div><div class="ats">Likely range ${N(a.lo)}–${N(a.hi)}. Estimated from this church's ${a.basis} using the ${a.basis==='total income'?'224':'165'} London churches whose own reports give both${a.ms?'; covers all its sites':''}. A guide, not a count. ${M}</div></div>`;
- return `<div class="att"><div class="atn">Sunday attendance: <b>no figure</b></div><div class="ats">${a&&a.why?esc(a.why):'No accounts of its own to estimate from'}. ${M}</div></div>`}
+ return `<div class="att"><div class="atn">Sunday attendance: <b>not published</b></div><div class="ats">We found no attendance figure published by this church. The map shows published figures only. From this church? <a href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Send us your figure</a>. ${M}</div></div>`}
 function stack(parts){const tot=parts.reduce((s,p)=>s+(p[1]||0),0);if(!tot)return '<p class="empty">No breakdown filed.</p>';
   return `<div class="stack">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${p[1]/tot*100}%;background:var(${p[2]})" title="${esc(p[0])}"></i>`).join('')}</div><div class="keys">${parts.filter(p=>p[1]>0).map(p=>`<span><i class="dot" style="background:var(${p[2]})"></i>${esc(p[0])} ${Math.round(p[1]/tot*100)}%</span>`).join('')}</div>`}
 function copyBtn(v){return v?`<button class="copy" data-copy="${esc(v)}">Copy</button>`:''}
@@ -1864,23 +1863,15 @@ $('#about')&&0;
 $('#aboutIn').innerHTML=(META.about||'')+`<h3 id="rankmethod">How churches are ranked (changed 26 Nov 2026)</h3>
 <p>Churches are now ranked by their <b>average yearly spending over their last three years of filed accounts</b>, not by one year alone. A single year can be pushed up by one-off costs such as a building project or major repairs, which says little about the size of a church. For example, St George's Tufnell Park spent about £1.04m in 2025 but £140k–£210k a year before that; its rank now reflects the three-year average.</p>
 <p>The average uses the last three years the church has filed with the Charity Commission, ending with its latest filed year. Years with nothing filed are left out. Churches registered for less than three years are averaged over the years they have. Each church's details show the average, the years it covers and the latest year's spending. "Annual spend" filters and bands still use the latest year.</p>
-<h3 id="attmethod">Sunday attendance: reported and estimated (added 26 Nov 2026)</h3>
-<p>Each church's details now start with a Sunday attendance figure, and two filters group churches into five sizes: under 50, 50–149, 150–299, 300–599 and 600 or more.</p>
+<h3 id="attmethod">Sunday attendance: published figures only (changed 10 Dec 2026)</h3>
+<p>A church's details show a Sunday attendance figure only where the church itself has published one. All other churches show "not published".</p>
 <ul>
-<li><b>Reported</b> (224 churches): the number the church itself gave, word for word, almost always in the trustees' report filed with its accounts. The year, the definition (for example Sunday all ages, or weekly) and a link to the source are shown. Four figures come from a 2016 study of London megachurches and are marked as such.</li>
-<li><b>Estimated</b> (about 1,970 churches): a guide worked out from the church's own accounts. Where the accounts break down income (income over £500k), the estimate uses donations and legacies; otherwise it uses total income. The figure is the middle of a likely range, shown alongside it.</li>
-<li><b>No figure</b>: churches with no accounts of their own (including Catholic parishes and churches found on OpenStreetMap), national bodies whose accounts cover many churches, and churches with income under £25,000, where accounts say too little to estimate from.</li>
+<li><b>Published</b> (224 churches): the number the church itself gave, word for word, almost always in the trustees' report filed with its accounts. The year, the definition (for example Sunday all ages, or weekly) and a link to the source are shown. Four figures come from a 2016 study of London megachurches and are marked as such.</li>
+<li><b>Not published</b> (all other churches): we found no figure from the church. No estimate is shown.</li>
 </ul>
-<p><b>How the estimate works.</b> We collected every London church in this index that states its attendance in its own report (409 reports read; 224 usable attendance figures). For these churches we fitted a simple line on a log scale: log(attendance) against log(income), with one starting level for Church of England parishes and one for all other churches. Attendance rises more slowly than income: a church with twice the income has on average about 1.5 times the attendance. The likely range is the middle 80% of how far real churches sat from that line.</p>
-<p><b>How accurate it is.</b> We tested the method on churches it had not seen, in two ways: splitting the churches into five groups and predicting each group from the other four (repeated 10 times), and holding back 30% of churches (repeated 20 times).</p>
-<table class="dht"><tr><th>Based on</th><th>Typical error</th><th>Real figure inside the range</th></tr>
-<tr><td>Total income, 5-fold test</td><td>36%</td><td>80%</td></tr>
-<tr><td>Total income, 30% held back</td><td>35%</td><td>80%</td></tr>
-<tr><td>Donations and legacies, 5-fold test</td><td>32%</td><td>78%</td></tr>
-<tr><td>Donations and legacies, 30% held back</td><td>33%</td><td>74%</td></tr></table>
-<p>"Typical error" is the median gap between estimate and reported figure. So for a church estimated at about 100, the real figure is typically somewhere between about 65 and 135, and about one church in five falls outside the range shown.</p>
-<p><b>Checks against outside figures.</b> In the Church of England churches used, the median giving per attender is £1,287, close to £1,306 for the Diocese of London (2024 parish finance statistics divided by usual Sunday attendance). The Church of England churches in this index add up to about 73,900, against 74,100 usual Sunday attendance for the Dioceses of London and Southwark in 2024 (Statistics for Mission). The dioceses do not match Greater London exactly, so this is a rough check only.</p>
-<p><b>Limits.</b> Most reports that state attendance are Church of England (148 of 224). Pentecostal, Charismatic and Black-majority churches rarely publish attendance, so their estimates rest on few examples; in the 12 Pentecostal churches we could check, the method came out about a quarter too low. Income also depends on things other than people: endowments, property and nurseries raise it, and churches whose members give generously raise it too. Treat an estimate as a size band, not a count. If you know a church's real attendance, that always wins.</p>
+<p><b>Why the estimates were taken down.</b> From 26 November to 10 December 2026 this map also showed an estimate for about 1,960 churches, worked out from each church's income or donations. We removed them, from the map and from the data files, for three reasons. First, an estimate is our guess about a named church, shown next to facts the church or a public body has published; a reader cannot easily tell them apart. Second, about one church in five had a real figure outside the range we showed. Third, the error was not even: in the Pentecostal churches we could check the estimate came out about a quarter too low, and most of the churches the method learned from were Church of England (148 of 224). A wrong figure for a named church is unfair to that church and its leaders.</p>
+<p><b>To compare churches by size,</b> use the Annual income and Annual spend filters. These come from the accounts each church files with the Charity Commission. Income is not attendance: endowments, property and nurseries raise it.</p>
+<p><b>From a church?</b> Use "Send us your figure" on your church's card, or "Suggest a correction". Please say what is counted (for example Sunday, all ages) and the year. A figure from the church always replaces what is shown.</p>
 `;
 document.addEventListener('click',e=>{
   if(e.target.closest('#more')){S.lim+=400;S.keepLim=true;renderList(S.rows);return}
@@ -2278,7 +2269,7 @@ let storedColor=null;try{storedColor=localStorage.getItem('clColor')}catch(e){}
 if(CFG.quiet&&!storedColor)S.color='one';
 
 /* ---------- 4. Main filters, task shortcuts and the Data quality group ---------- */
-const MAIN=['bor','den','lang','att','rk'].filter(k=>FILTERS.some(f=>f.k===k));
+const MAIN=['bor','den','lang','inc','rk'].filter(k=>FILTERS.some(f=>f.k===k));
 const QA=['note','accby','ver','src','loc'];
 const fg=$1('#fgroups');
 if(fg){
@@ -2425,7 +2416,7 @@ setPanel(ls.get('ldPanel')||'c',true);
 /* links elsewhere that open the ward options */
 window.uxPanel=setPanel;
 /* shorter field labels so three fit in a row */
-{const SL={'Denomination group':'Denomination','Worship language':'Language','Sunday attendance':'Attendance'};$a('#uxmain .uxgrid .lbl').forEach(l=>{const s=SL[l.textContent.trim()];if(s){l.title=l.textContent.trim();l.textContent=s}})}
+{const SL={'Denomination group':'Denomination','Worship language':'Language','Annual income':'Income'};$a('#uxmain .uxgrid .lbl').forEach(l=>{const s=SL[l.textContent.trim()];if(s){l.title=l.textContent.trim();l.textContent=s}})}
 
 function tidyLabels(){$a('.blabel').forEach(e=>{e.removeAttribute('role');e.removeAttribute('tabindex');e.setAttribute('aria-hidden','true')})}
 tidyLabels();map.on('zoomend moveend',tidyLabels);

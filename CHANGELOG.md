@@ -1,5 +1,25 @@
 # Changelog
 
+## 10 December 2026 (attendance estimates removed)
+
+- The map no longer estimates Sunday attendance for any church. A church card
+  shows a figure only where the church has published one (224 churches); all
+  others show "not published" with a "Send us your figure" link.
+- Why: an estimate is our guess about a named church, shown beside published
+  facts; about one church in five had a real figure outside the range shown; and
+  in the Pentecostal churches we could check the estimate was about a quarter
+  too low. A wrong figure can be unfair and offensive to a church and its leaders.
+- Data: `data/attendance_estimates.json` is replaced by
+  `data/attendance_reported.json`, which holds the 224 published figures only.
+  The 1,960 estimates are no longer in the data files.
+- Filters: the main filter row shows Annual income (from Charity Commission
+  accounts) in place of Sunday attendance. The attendance filters remain under
+  "All filters" and now group published figures only.
+- Method, Key facts, README and the Zenodo description say the same. The "London
+  total" of estimated attendance and the "Rough estimate" label are removed.
+- `tests/page_check.js` fails if an attendance estimate appears in the data or
+  on a church card.
+
 ## 9 December 2026 (page check in a real browser)
 
 - New `tests/page_check.js`, run by GitHub Actions on every push next to the data

@@ -19,7 +19,7 @@ and used on its own.
 | File | Contents |
 |---|---|
 | `churches.json` | 5,090 churches, 91 fields: name, denomination, borough, ward, address, coordinates and how they were found (`location_basis`), contacts, service times, languages, finances and five-year history (for registered charities), sources. `n` is the id: the charity number for registered charities, `OS…` for OpenStreetMap, `RC…` for Catholic parishes. |
-| `attendance_estimates.json` | Estimated Sunday attendance with a low–high range and its basis, keyed by `n`. |
+| `attendance_reported.json` | Sunday attendance for the 224 churches that publish a figure, with what is counted, the year and the source, keyed by `n`. No estimates. |
 | `donation_history.json` | Donation and reserves trends, keyed by `n`. |
 | `wards.json` | 684 wards with all ward statistics shown on the map. |
 | `ward_boundaries.geojson` | Ward boundaries (2024 wards, `ward24_code`). |
@@ -141,6 +141,6 @@ Other fields set by `scripts/migrations/2026_12_09_location_fields.py`:
   accounts for all its parishes.
 - National bodies report UK-wide figures, not London-only ones; the `scope` field
   says so.
-- Attendance figures are estimates with ranges, not counts.
+- Attendance is shown only where the church has published a figure (224 churches). Estimates for other churches were removed on 10 December 2026: a wrong figure for a named church is unfair to it, and the error was larger for Pentecostal churches.
 - Contact details and service times were correct when collected and will drift.
   Corrections are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md).

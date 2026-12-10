@@ -189,9 +189,8 @@ def facts(B, W, C, by_den, by_idx):
     nb, pop = len(B), sum(w["pop"] for w in W)
     chr21 = sum(w["chr"] * w["pop"] for w in W) / pop
     chr01 = sum(w["chr01"] * w["pop"] for w in W) / pop
-    AT = json.loads((ROOT / "data/attendance_estimates.json").read_text(encoding="utf-8"))
+    AT = json.loads((ROOT / "data/attendance_reported.json").read_text(encoding="utf-8"))
     rep = sum(1 for v in AT.values() if v["t"] == "Reported")
-    est = sum(1 for v in AT.values() if v["t"] == "Estimated")
     tw = max(W, key=lambda w: w["widx"])
     lo = by_den[:3]
     hi, hi2 = by_den[-1], by_den[-2]
@@ -227,8 +226,9 @@ def facts(B, W, C, by_den, by_idx):
         ("How many London wards have no confirmed church building?",
          f"{nochc} of {len(W)}, by the map's count of confirmed church buildings in each ward."),
         ("How many London churches publish their Sunday attendance?",
-         f"{num(rep)} churches on the map have a reported attendance figure. For {num(est)} more, attendance is "
-         f"estimated from the church's income or donations and shown as a likely range, not a count."),
+         f"{num(rep)} of the {num(len(C))} churches on the map publish a Sunday attendance figure, almost always in the "
+         f"trustees' report filed with their accounts. The map shows only these published figures, each with "
+         f"its year and source. It does not estimate attendance for the other churches."),
         ("Where does the data come from?",
          "The Charity Commission register and accounts, A Church Near You (Church of England), OpenStreetMap, "
          "church websites, the Census 2001, 2011 and 2021 (ONS), GLA population projections and the English Indices "

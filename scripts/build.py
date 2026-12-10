@@ -27,7 +27,7 @@ DATA = ROOT / "data"
 # source file -> the JavaScript constant name the page expects
 SOURCES = {
     "churches.json": "DATA",
-    "attendance_estimates.json": "AT",
+    "attendance_reported.json": "AT",
     "donation_history.json": "DH",
     "boroughs.geojson": "GEO",
     "about.json": "META",

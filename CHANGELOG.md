@@ -1,5 +1,14 @@
 # Changelog
 
+## 10 December 2026 ("Show them" seemed to do nothing)
+
+- On a church card, "5 other churches within 500 m · Show them" kept any filter
+  already on (for example "Rank: Top 100"), so most of the nearby churches
+  stayed hidden and nothing appeared to change. Reported by a reader on a phone.
+- "Show them" now clears the other filters so that every nearby church shows,
+  and a short message says how many are shown and that filters were cleared.
+- `tests/page_check.js` checks this with a filter switched on first.
+
 ## 10 December 2026 (church card: what a visitor needs comes first)
 
 - A church card now opens with one block: where the church meets, its Sunday

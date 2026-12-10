@@ -142,6 +142,15 @@ const SCAN = () => {
     check(/Meeting place not confirmed/.test(cB.text) && !cB.links.some(l => /^Directions/.test(l)), 'a church with no confirmed meeting place says so and offers no directions');
     await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
 
+    console.log(`${name}: "Show them" shows every nearby church`);
+    await page.evaluate(() => { S.f = {rk: 'Top 100'}; update(); select(DATA.find(d => /^Southwark Cathedral/.test(d.name)).n); }); await page.waitForTimeout(800);
+    const nearN = await page.evaluate(() => { const a = document.querySelector('#card [data-near]'); const n = +(a.closest('.uxnear').innerText.match(/(\d+) other church/) || [])[1]; a.click(); return n; });
+    await page.waitForTimeout(900);
+    const nearS = await page.evaluate(() => ({list: document.querySelectorAll('#list .item').length, chips: document.getElementById('chips').innerText, toast: (document.querySelector('.xtoast') || {}).innerText || ''}));
+    check(nearN > 0 && nearS.list === nearN + 1, `with another filter on, the list still holds the church and all ${nearN} nearby ones (${nearS.list})`);
+    check(/Within 500 m of/.test(nearS.chips) && !/Rank/.test(nearS.chips) && /filters were cleared/.test(nearS.toast), 'the other filter is cleared and a message says so');
+    await page.evaluate(() => { S.near = null; S.f = {}; update(); const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+
     console.log(`${name}: the legend says what dark means`);
     const lg = await page.evaluate(async () => { const r = {}; for (const k of ['chr', 'idx']) { S.wm = k; update(); await new Promise(f => setTimeout(f, 150)); r[k] = (document.getElementById('uxmean') || {}).textContent || ''; } return r; });
     check(/Darker areas have a higher Church Presence Gap Index/.test(lg.idx), 'the index legend opens with "Darker areas have a higher Church Presence Gap Index"');

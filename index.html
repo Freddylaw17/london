@@ -2690,7 +2690,9 @@ function fitCard(){const c=$1('#card');if(!c||c.hidden)return;let k=0;while(c.sc
 S.near=null;
 {const _m=match;match=function(d,s){if(S.near&&!S.near.ids.has(d.n))return false;return _m(d,s)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-near]');if(b){const n=b.dataset.near,d=DATA.find(x=>x.n===n);const nb=NEAR.get(n)||LD3near(d,500);
-  S.near={n,name:d.name,ids:new Set([n,...nb.map(x=>x[0].n)])};S.q='';$1('#q').value='';S.ward='';update();const g=L.latLngBounds(nb.map(x=>[x[0].lat,x[0].lon]).concat([[d.lat,d.lon]]));map.fitBounds(g.pad(.25),{maxZoom:16});
+  const had=Object.keys(S.f||{}).length+S.scopes.size+S.hidden.size>0;S.f={};S.scopes.clear();S.hidden.clear();
+  S.near={n,name:d.name,ids:new Set([n,...nb.map(x=>x[0].n)])};S.q='';$1('#q').value='';S.ward='';update();
+  if(typeof xtoast==='function')xtoast(`Showing ${nb.length} other church${nb.length===1?'':'es'} within 500 m of ${d.name}`+(had?'. Your other filters were cleared so that all of them show.':''));const g=L.latLngBounds(nb.map(x=>[x[0].lat,x[0].lon]).concat([[d.lat,d.lon]]));map.fitBounds(g.pad(.25),{maxZoom:16});
   if(phone())$1('#card').hidden=true;return}
   if(e.target.closest('[data-nearx]')){S.near=null;update()}});
 {const _rl=renderList;renderList=function(rows){const r=_rl.apply(this,arguments);

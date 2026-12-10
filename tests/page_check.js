@@ -139,6 +139,11 @@ const SCAN = () => {
     await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
 
     console.log(`${name}: controls`);
+    await page.evaluate(() => { window.__copied = null; navigator.clipboard.writeText = t => { window.__copied = t; return Promise.resolve(); }; });
+    await page.click('#uxcopy'); await page.waitForTimeout(400);
+    const copied = await page.evaluate(() => window.__copied);
+    check(typeof copied === 'string' && copied.startsWith(base + '/') && copied === await page.evaluate(() => location.href), `Copy link copies this page's own address (${String(copied).slice(0, 60)})`);
+
     const panel = async k => { await page.click(`.uxtab[data-p="${k}"]`); return page.$eval('#shell', e => e.dataset.ldp); };
     check(await panel('w') === 'w' && await panel('x') === 'x' && await panel('c') === 'c', 'Churches / Wards / Layers tabs switch the panel');
     await page.click('#vTable'); await page.waitForTimeout(400);

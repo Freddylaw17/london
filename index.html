@@ -2234,7 +2234,7 @@ if(window.LDW){const DW=window.LDW;const N=x=>Number(x).toLocaleString('en-GB');
   ['wkr','wkpr','dpc','wchr','wnone'].forEach(k=>{if(!s2.querySelector('option[value="'+k+'"]')){const o=document.createElement('option');o.value=k;o.textContent=WM[k].label;og.appendChild(o)}})}}
 }
 </script>
-<script>window.UXCFG={"id": "ld", "url": "https://claude.ai/artifact/CGnZJddMwBP1JmqYe1ykGp", "ld": true};</script>
+<script>window.UXCFG={"id": "ld", "url": "https://churchmaps.org/london/", "ld": true};</script>
 <script>
 /* UX add-on for the London church maps (Index 5000, Top 1000, London Data). 2 Dec 2026.
    Runs after the page's own script. Adds: shareable view links, accessible names, main filters,
@@ -2321,7 +2321,7 @@ box.addEventListener('click',e=>{
   if(a==='share'){copyLink(t)}
 });
 function toast(m){if(typeof xtoast==='function')xtoast(m)}
-async function copyLink(btn){save(true);const u=(CFG.url||location.href.split('#')[0])+(location.hash||'');let ok=false;
+async function copyLink(btn){save(true);const u=(/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://churchmaps.org/london/')+(location.hash||'');let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
   if(!ok){try{const ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
   toast(ok?'Link copied. It opens this map with the same filters, colours and place.':'Copy was blocked. The link is: '+u)}

@@ -1,5 +1,23 @@
 # Changelog
 
+## 10 December 2026 (churches the ward counts leave out)
+
+- The ward figures and the index count confirmed worship places only. The 1,689
+  churches without a confirmed place are not spread evenly: 70% of African
+  Initiated and 50% of Pentecostal churches, against 2% of Church of England and
+  Catholic parishes. A ward can therefore look emptier than it is.
+- Each ward card now says how many more churches are registered in the ward at a
+  place we could not confirm, and says so plainly where they outnumber the
+  confirmed ones (106 of 684 wards).
+- Key facts: "wards with no confirmed church building" (15) is now split into 8
+  wards with no church on record and 7 with only unconfirmed churches.
+- Method: new table by denomination group, and a test of how far the index could
+  move. Counting every unconfirmed church at its ward centre keeps the ward
+  order almost the same (rank correlation 0.97) and 41 of the top 50; 24 of the
+  25 "robust top 50" wards stay. The test is approximate (ward centres, not
+  small-area populations).
+- The index itself is unchanged.
+
 ## 10 December 2026 (attendance estimates removed)
 
 - The map no longer estimates Sunday attendance for any church. A church card

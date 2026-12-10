@@ -5,6 +5,7 @@
    - the markers are drawn more than once while the page starts (start-up speed);
    - the page jumps while loading (Cumulative Layout Shift above the budget);
    - an attendance estimate appears in the data or on a church card;
+   - a ward card stops saying how many churches have no confirmed meeting place;
    - the main controls (tabs, search, church card, compare table) stop working.
    Requests to other sites are blocked, so the result does not depend on the network.
    Run:  node tests/page_check.js   (needs: npm i playwright && npx playwright install chromium) */
@@ -89,6 +90,14 @@ async function open(browser, base, opt, hash) {
     check(/not published/i.test(line(att.none)) && !EST.test(line(att.none)), 'a church with no published figure shows "not published" and no estimate');
     check(/Reported/i.test(line(att.rep)) && !EST.test(line(att.rep)), 'a church with a published figure shows it as reported');
     check(!EST.test(att.opts) && /Income/i.test(att.main) && !/Attendance/i.test(att.main), 'filters offer no estimated sizes; the main row shows income');
+    await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
+
+    console.log(`${name}: unconfirmed churches are shown`);
+    const unc = await page.evaluate(() => { const w = WD.filter(x => x.ch - x.chc > x.chc).sort((a, b) => b.ch - a.ch)[0], v = WD.find(x => x.ch === x.chc && x.chc > 0);
+      const card = x => { wardCard(x.c); return document.getElementById('card').innerText; };
+      return {n: w.ch - w.chc, more: card(w), none: card(v), sum: WD.reduce((t, x) => t + x.ch - x.chc, 0)}; });
+    check(new RegExp(unc.n + ' more churches are registered in this ward').test(unc.more) && /more than the confirmed ones/.test(unc.more), `a ward card says how many churches have no confirmed place (${unc.n})`);
+    check(!/registered in this ward/.test(unc.none), 'a ward where every church is confirmed has no such note');
     await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
 
     console.log(`${name}: controls`);

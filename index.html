@@ -2057,6 +2057,7 @@ function wardCard(c){const w=WBY[c];if(!w)return;S.sel=null;S.wsel=c;
   $('#card').innerHTML=`<button class="close" aria-label="Close details">✕</button><div class="card-in">
   <div><span class="tag">Ward · ${esc(w.b)}</span><h2>${esc(w.n)}</h2><div class="legal">2024 ward boundaries · ${fmtN(w.pop)} residents (Census 2021)</div></div>
   <div class="big"><div><b>${w.widx.toFixed(1)}</b><span>Church Presence Gap Index · ${rkTxt(w)}</span></div><div><b>${w.chr.toFixed(0)}%</b><span>Christian in 2021 (${pt(w.dchr)} since 2011)</span></div><div><b>${fmtN(w.chc)}</b><span>Confirmed church buildings (${fmtN(w.ch)} points in all)</span></div></div>
+  ${w.ch>w.chc?`<div class="note wunc"><b>Not all counted:</b> ${w.ch-w.chc} more church${w.ch-w.chc===1?' is':'es are'} registered in this ward at a place we could not confirm (often a hired hall or a home). ${w.ch-w.chc>w.chc?'That is more than the confirmed ones, so this ward may have more church presence than the index shows.':'They are not counted in the index.'}</div>`:''}
   ${biv()?`<div class="note"><b>Compared:</b> ${esc(WM[S.wm].label)}: ${WM[S.wm].key(w)==null?'–':WM[S.wm].f(WM[S.wm].key(w))}; ${esc(WM[S.wm2].label)}: ${WM[S.wm2].key(w)==null?'–':WM[S.wm2].f(WM[S.wm2].key(w))}. This ward is ${esc(bdesc(w))}.</div>`:''}
   <div class="note why"><b>Why:</b> ${esc(explain(w))}</div>
   ${w.rob?'<div class="note"><b>Robust:</b> in the top 50 wards under all five weightings tested.</div>':''}${w.lisa&&w.lisa!=='ns'?`<div class="note"><b>Cluster:</b> ${esc(lisaT)}.</div>`:''}

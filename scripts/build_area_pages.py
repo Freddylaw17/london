@@ -197,6 +197,7 @@ def facts(B, W, C, by_den, by_idx):
     big = sorted(B, key=lambda b: -B[b]["pts"])[:3]
     g = by_idx[:3]
     nochc = sum(1 for w in W if not w["chc"])
+    nochc_unc = sum(1 for w in W if not w["chc"] and w["ch"])
     upd = updated()
     f1 = lambda b: f"{B[b]['per10k']:.1f}"
     qa = [
@@ -223,8 +224,11 @@ def facts(B, W, C, by_den, by_idx):
          f"A score from 0 to 100 for each of London's {len(W)} wards that combines four measures with equal weight: "
          f"residents who are not Christian, deprivation (English Indices of Deprivation 2025), people per nearby church, "
          f"and projected population growth. Higher means a bigger gap."),
-        ("How many London wards have no confirmed church building?",
-         f"{nochc} of {len(W)}, by the map's count of confirmed church buildings in each ward."),
+        ("How many London wards have no church?",
+         f"{nochc - nochc_unc} of {len(W)} wards have no church on record. A further {nochc_unc} have no confirmed worship "
+         f"place but do have at least one registered church whose meeting place could not be confirmed, often "
+         f"a hired hall or a home. The map counts confirmed worship places, so it can undercount churches "
+         f"without a building of their own."),
         ("How many London churches publish their Sunday attendance?",
          f"{num(rep)} of the {num(len(C))} churches on the map publish a Sunday attendance figure, almost always in the "
          f"trustees' report filed with their accounts. The map shows only these published figures, each with "

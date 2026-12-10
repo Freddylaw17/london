@@ -1,5 +1,18 @@
 # Changelog
 
+## 10 December 2026 (the legend says what dark means; a ward card gives the London reference)
+
+- The area legend now opens with a line saying which way the colours run, for
+  example "Darker areas have a higher Church Presence Gap Index." It is worked
+  out from the colours drawn, so a measure drawn the other way says "lower".
+- A ward card now has a line, just under the three headline figures, with this
+  ward's value for the measure on the map, the middle ward in London, and the
+  source.
+- The "Not all counted" note about unconfirmed churches was being squeezed into a
+  small chip after the card opened. It now stays as a full note.
+- `tests/page_check.js` checks all three, and reads the ward card after the page
+  has settled, as a reader sees it.
+
 ## 10 December 2026 (list rows: what the number and the £ figure mean)
 
 - A reader saw "118" and "£727k" on a church's row with no label, next to an

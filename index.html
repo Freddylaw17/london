@@ -781,6 +781,7 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .lbl{font-size:var(--fs-1);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
 .listhead{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 8px;gap:8px;flex-wrap:wrap}
 .listhead .count{font-size:var(--fs-2);font-weight:600;color:var(--ink)}
+.uxmean{font-size:var(--fs-2);line-height:1.3;margin:2px 0 6px;color:var(--ink)}
 .listhead .listkey{flex-basis:100%;font-size:var(--fs-1);line-height:1.35;color:var(--muted)}
 .xbtns{display:inline-flex;gap:6px;margin-left:auto}.listhead .xbtns+select{margin-left:0}
 .xbtn{font:inherit;font-size:var(--fs-1);font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.xbtn:hover{border-color:var(--accent)}
@@ -2060,6 +2061,8 @@ function wardCard(c){const w=WBY[c];if(!w)return;S.sel=null;S.wsel=c;
   <div><span class="tag">Ward · ${esc(w.b)}</span><h2>${esc(w.n)}</h2><div class="legal">2024 ward boundaries · ${fmtN(w.pop)} residents (Census 2021)</div></div>
   <div class="big"><div><b>${w.widx.toFixed(1)}</b><span>Church Presence Gap Index · ${rkTxt(w)}</span></div><div><b>${w.chr.toFixed(0)}%</b><span>Christian in 2021 (${pt(w.dchr)} since 2011)</span></div><div><b>${fmtN(w.chc)}</b><span>Confirmed church buildings (${fmtN(w.ch)} points in all)</span></div></div>
   ${w.ch>w.chc?`<div class="note wunc"><b>Not all counted:</b> ${w.ch-w.chc} more church${w.ch-w.chc===1?' is':'es are'} registered in this ward at a place we could not confirm (often a hired hall or a home). ${w.ch-w.chc>w.chc?'That is more than the confirmed ones, so this ward may have more church presence than the index shows.':'They are not counted in the index.'}</div>`:''}
+  ${(()=>{const m=WM[S.wm];if(!m||m.cat||biv())return '';const v=m.key(w);const xs=WD.map(x=>m.key(x)).filter(x=>x!=null&&isFinite(x)).sort((p,q)=>p-q);if(v==null||!xs.length)return '';const md=xs.length%2?xs[(xs.length-1)/2]:(xs[xs.length/2-1]+xs[xs.length/2])/2;
+   return `<div class="note wref" id="wref"><b>${esc(m.label)}:</b> this ward <b>${m.f(v)}</b> · middle ward in London <b>${m.f(md)}</b>.${m.src?` <span class="src">${esc(m.src)}</span>`:''}</div>`})()}
   ${biv()?`<div class="note"><b>Compared:</b> ${esc(WM[S.wm].label)}: ${WM[S.wm].key(w)==null?'–':WM[S.wm].f(WM[S.wm].key(w))}; ${esc(WM[S.wm2].label)}: ${WM[S.wm2].key(w)==null?'–':WM[S.wm2].f(WM[S.wm2].key(w))}. This ward is ${esc(bdesc(w))}.</div>`:''}
   <div class="note why"><b>Why:</b> ${esc(explain(w))}</div>
   ${w.rob?'<div class="note"><b>Robust:</b> in the top 50 wards under all five weightings tested.</div>':''}${w.lisa&&w.lisa!=='ns'?`<div class="note"><b>Cluster:</b> ${esc(lisaT)}.</div>`:''}
@@ -2474,6 +2477,9 @@ const _wl=wLegend;wLegend=function(on){_wl.apply(this,arguments);
     if(!lowFirst)wis.classList.add('rev');
     const lo=lowFirst?btns[0]:btns[btns.length-1],hi=lowFirst?btns[btns.length-1]:btns[0];
     wis.insertAdjacentHTML('afterend',`<div class="uxends"><span><b>Lowest</b> · ${escH(lo.title.split(' · ')[0])}</span><span>${escH(hi.title.split(' · ')[0])} · <b>Highest</b></span></div>`);
+    {const lum=e=>{const i=e&&(e.querySelector('i')||e);const c=(getComputedStyle(i).backgroundColor.match(/[\d.]+/g)||[]).map(Number);return c.length>=3?.2126*c[0]+.7152*c[1]+.0722*c[2]:null};
+     const a=lum(lo),z=lum(hi);if(a!=null&&z!=null&&Math.abs(a-z)>8){const name=String(m.label).replace(/\s*\([^)]*\)\s*$/,'');
+      wis.insertAdjacentHTML('beforebegin',`<div class="uxmean" id="uxmean">${S.wm==='idx'?`Darker areas have a <b>higher</b> Church Presence Gap Index.`:`Darker areas are <b>${z<a?'higher':'lower'}</b> on this measure.`}</div>`)}}
   }
   const hint=S.wm==='idx'?'Click a colour to highlight wards. <a href="#" data-uxm="1">How the index is built</a>':'Click a colour to highlight wards.';
   const nh=document.createElement('div');nh.className='nh uxnh';nh.innerHTML=hint;(el.querySelector('.wbody')||el).appendChild(nh);
@@ -2542,8 +2548,8 @@ function tidyChurch(){const ci=$1('#card .card-in');if(!ci)return;tidyBig(ci);
   /* on short screens only Contact stays open */
   if(innerHeight<1000){const su=[...ci.querySelectorAll(':scope>details.uxsec')].find(d=>/^Sunday/.test(d.querySelector('summary').textContent));if(su)su.open=false}
   finishCard()}
-function tidyWard(){const ci=$1('#card .card-in');if(!ci)return;tidyBig(ci);
-  const notes=[...ci.querySelectorAll(':scope>.note:not(.why)')];
+function tidyWard(){const ci=$1('#card .card-in');if(!ci)return;tidyBig(ci);{const wr=ci.querySelector(':scope>.wref'),bg=ci.querySelector(':scope>.big');if(wr&&bg)bg.after(wr)}
+  const notes=[...ci.querySelectorAll(':scope>.note:not(.why):not(.wref):not(.wunc)')];
   if(notes.length){const c=document.createElement('div');c.className='uxchips';notes.forEach(n=>{const t=n.textContent.replace(/\s+/g,' ').trim();if(/^Compared:/.test(t)){return}
     const s=document.createElement('span');s.textContent=t.replace(/^(Robust|Cluster):\s*/,(m,a)=>a+': ').replace(/\.$/,'');c.appendChild(s);n.remove()});if(c.children.length){const why=ci.querySelector('.note.why');(why||ci.firstElementChild).after(c)}}
   const acts=[...ci.children].find(x=>x.querySelector&&x.querySelector('.reset')&&!x.matches('.sec'));

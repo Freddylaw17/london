@@ -130,10 +130,19 @@ const SCAN = () => {
     check(!EST.test(att.opts) && /Income/i.test(att.main) && !/Attendance/i.test(att.main), 'filters offer no estimated sizes; the main row shows income');
     await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
 
+    console.log(`${name}: the legend says what dark means`);
+    const lg = await page.evaluate(async () => { const r = {}; for (const k of ['chr', 'idx']) { S.wm = k; update(); await new Promise(f => setTimeout(f, 150)); r[k] = (document.getElementById('uxmean') || {}).textContent || ''; } return r; });
+    check(/Darker areas have a higher Church Presence Gap Index/.test(lg.idx), 'the index legend opens with "Darker areas have a higher Church Presence Gap Index"');
+    check(/Darker areas are lower on this measure/.test(lg.chr), 'a measure drawn the other way round says darker is lower');
+
     console.log(`${name}: unconfirmed churches are shown`);
-    const unc = await page.evaluate(() => { const w = WD.filter(x => x.ch - x.chc > x.chc).sort((a, b) => b.ch - a.ch)[0], v = WD.find(x => x.ch === x.chc && x.chc > 0);
-      const card = x => { wardCard(x.c); return document.getElementById('card').innerText; };
-      return {n: w.ch - w.chc, more: card(w), none: card(v), sum: WD.reduce((t, x) => t + x.ch - x.chc, 0)}; });
+    const settle = async f => { await page.evaluate(f); await page.waitForTimeout(700);
+      return page.evaluate(() => { const t = q => { const e = document.querySelector(q); return e && e.getBoundingClientRect().height > 0 ? e.innerText : ''; }; return {unc: t('#card .wunc'), ref: t('#card .wref')}; }); };
+    const uw = await page.evaluate(() => { const w = WD.filter(x => x.ch - x.chc > x.chc).sort((a, b) => b.ch - a.ch)[0]; return {n: w.ch - w.chc, sum: WD.reduce((t, x) => t + x.ch - x.chc, 0)}; });
+    const c1 = await settle(() => wardCard(WD.filter(x => x.ch - x.chc > x.chc).sort((a, b) => b.ch - a.ch)[0].c));
+    const c2 = await settle(() => wardCard(WD.find(x => x.ch === x.chc && x.chc > 0).c));
+    const unc = {n: uw.n, sum: uw.sum, more: c1.unc, none: c2.unc};
+    check(/this ward .+ · middle ward in London .+/.test(c1.ref) && /this ward/.test(c2.ref), 'a ward card gives this ward\'s value beside the London middle value, after the page has settled');
     check(new RegExp(unc.n + ' more churches are registered in this ward').test(unc.more) && /more than the confirmed ones/.test(unc.more), `a ward card says how many churches have no confirmed place (${unc.n})`);
     check(!/registered in this ward/.test(unc.none), 'a ward where every church is confirmed has no such note');
     await page.evaluate(() => { const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });

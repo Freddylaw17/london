@@ -149,7 +149,7 @@ Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/l
                 {"@type": "ListItem", "position": 2, "name": "London", "item": BASE},
                 {"@type": "ListItem", "position": 3, "name": "Boroughs", "item": f"{BASE}borough/"},
                 {"@type": "ListItem", "position": 4, "name": b, "item": url}]}]}
-        out[f"borough/{s}/index.html"] = page(title, fact[:300], url, body, ld)
+        out[f"borough/{s}/index.html"] = page(title, short(fact), url, body, ld)
 
     lo, hi = by_den[0], by_den[-1]
     g1 = by_idx[0]
@@ -172,7 +172,7 @@ Christian share and the Gap Index are ward figures averaged, weighted by residen
 <p class="note">Sources and method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": fact,
           "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"}}
-    out["borough/index.html"] = page(title, fact[:300], url, body, ld)
+    out["borough/index.html"] = page(title, short(fact), url, body, ld)
     out["facts/index.html"] = facts(B, W, C, by_den, by_idx)
     return out
 
@@ -261,6 +261,18 @@ Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps
 def iso(d):
     from datetime import datetime
     return datetime.strptime(d, "%d %B %Y").date().isoformat()
+
+
+def short(text, n=160):
+    """A meta description: whole sentences only, as many as fit in n characters (always the first)."""
+    import re
+    parts = re.split(r"(?<=\.)\s+|(?<=。)\s*", text.strip())
+    out = ""
+    for p in parts:
+        if out and len(out) + 1 + len(p) > n:
+            break
+        out = (out + " " + p).strip()
+    return out
 
 
 def home_page(root, date):

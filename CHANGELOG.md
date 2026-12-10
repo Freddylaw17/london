@@ -1,5 +1,14 @@
 # Changelog
 
+## 10 December 2026 (search results: title and descriptions)
+
+- The map page's browser title is now "Map of 5,000 London churches, by borough
+  and ward | Church Maps", so that it carries the words people search for. The
+  name shown on the page is unchanged.
+- Descriptions for search results are shorter. The map page's is 149 characters;
+  borough pages now end at a full sentence (141 to 158 characters) instead of
+  being cut at 300.
+
 ## 10 December 2026 (dates that search engines and AI assistants read)
 
 - The data date is now 10 December 2026: the attendance estimates were removed

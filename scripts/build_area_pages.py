@@ -263,8 +263,21 @@ def iso(d):
     return datetime.strptime(d, "%d %B %Y").date().isoformat()
 
 
+def home_page(root, date):
+    """The map page itself, with the revision date written into its structured data."""
+    import os, re
+    t = open(os.path.join(str(root), "index.html"), encoding="utf-8").read()
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)
+    ld = re.sub(r'"dateModified": "[^"]*", ', "", m.group(1))
+    ld = ld.replace('"isPartOf": {"@type": "WebSite"', '"dateModified": "%s", "isPartOf": {"@type": "WebSite"' % date, 1)
+    ld = ld.replace('"license": "', '"dateModified": "%s", "license": "' % date, 1)
+    assert ld.count('"dateModified"') == 2, "index.html structured data not as expected"
+    return t[:m.start(1)] + ld + t[m.end(1):]
+
+
 def main():
     pages = build()
+    pages["index.html"] = home_page(ROOT, iso(updated()))
     check = "--check" in sys.argv
     bad = []
     for rel, txt in pages.items():

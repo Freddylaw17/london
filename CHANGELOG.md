@@ -1,5 +1,13 @@
 # Changelog
 
+## 10 December 2026 (dates that search engines and AI assistants read)
+
+- The data date is now 10 December 2026: the attendance estimates were removed
+  and the note on unconfirmed churches was added today. Key facts, the 33
+  borough pages and the map's own About text all take the date from one place.
+- The map page's structured data now carries `dateModified`, written by
+  `scripts/build_area_pages.py`, which also checks it.
+
 ## 10 December 2026 ("Show them" seemed to do nothing)
 
 - On a church card, "5 other churches within 500 m · Show them" kept any filter

@@ -1,5 +1,14 @@
 # Changelog
 
+## 10 December 2026 (dark mode: search suggestions could not be read)
+
+- In dark mode the search suggestions showed pale text on a white box (contrast
+  1.16 to 1). The box took its text colour from the theme but not its
+  background, and its dark rule looked for a class the page never sets. The box
+  and its labels now follow the theme.
+- The dark-mode test now also types in the search box and checks the
+  suggestions, which is the case the first version of the test missed.
+
 ## 10 December 2026 (dark-mode check)
 
 - `tests/page_check.js` now opens the page in dark mode on a phone and a desktop

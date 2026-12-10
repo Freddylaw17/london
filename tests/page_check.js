@@ -174,6 +174,10 @@ const SCAN = () => {
     const bad = {}, add = o => Object.assign(bad, o);
     add(await page.evaluate(SCAN));
     try {
+      for (const q of ['st mary', 'zzzzqq']) { await page.fill('#q', ''); await page.click('#q'); await page.keyboard.type(q, {delay: 30}); await page.waitForTimeout(500); add(await page.evaluate(SCAN)); }
+      const sg = await page.evaluate(() => { const e = document.getElementById('sg9'); return !!e && !e.hidden; });
+      if (!sg) errs.push('the search suggestions did not open');
+      await page.fill('#q', ''); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
       for (const f of [() => select(TOP[0].n), () => select(TOP.find(d => d.att).n), () => select(TOP.find(d => !d.att).n), () => wardCard(WD.filter(x => x.ch - x.chc > x.chc)[0].c)]) { await page.evaluate(f); await page.waitForTimeout(400); add(await page.evaluate(SCAN)); }
       for (const v of ['#vFind', '#vTable', '#vAbout']) { await page.click(v); await page.waitForTimeout(500); add(await page.evaluate(SCAN)); }
     } catch (e) { errs.push(String(e.message).split('\n')[0]); }

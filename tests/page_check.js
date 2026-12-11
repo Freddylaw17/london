@@ -151,6 +151,14 @@ const SCAN = () => {
     check(/Within 500 m of/.test(nearS.chips) && !/Rank/.test(nearS.chips) && /filters were cleared/.test(nearS.toast), 'the other filter is cleared and a message says so');
     await page.evaluate(() => { S.near = null; S.f = {}; update(); const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); });
 
+    console.log(`${name}: with a filter on, the legend says what the colours count`);
+    const sc = await page.evaluate(async () => { const g = () => (document.getElementById('uxscope') || {}).textContent || '', w = () => new Promise(f => setTimeout(f, 250)), col = () => JSON.stringify(WD.slice(0, 40).map(wcol)); const r = {none: g(), c0: col()};
+      S.f = {lang: 'Cantonese'}; update(); await w(); r.idx = g(); r.n = S.rows.length; r.c1 = col(); S.wm = 'chr'; update(); await w(); r.chr = g(); S.f = {}; S.wm = 'idx'; update(); await w(); r.after = g(); return r; });
+    check(sc.none === '' && sc.after === '', 'no such line when no filter is on');
+    check(sc.n > 0 && sc.n < 5090 && new RegExp('still use all 5,090 churches, not only the ' + sc.n + ' in your list').test(sc.idx), `with Language: Cantonese the legend says colours still use all 5,090 churches, not the ${sc.n} listed`);
+    check(sc.c0 === sc.c1, 'and the ward colours really are unchanged by the filter');
+    check(/not affected by your filters/.test(sc.chr), 'a census measure says colours are not affected by filters');
+
     console.log(`${name}: the legend says what dark means`);
     const lg = await page.evaluate(async () => { const r = {}; for (const k of ['chr', 'idx']) { S.wm = k; update(); await new Promise(f => setTimeout(f, 150)); r[k] = (document.getElementById('uxmean') || {}).textContent || ''; } return r; });
     check(/Darker areas have a higher Church Presence Gap Index/.test(lg.idx), 'the index legend opens with "Darker areas have a higher Church Presence Gap Index"');

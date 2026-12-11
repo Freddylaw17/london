@@ -1,5 +1,15 @@
 # Changelog
 
+## 11 December 2026 (with a filter on, the legend says what the colours count)
+
+- Choosing, say, Language: Cantonese cuts the list to 28 churches, but the ward
+  colours still describe all 5,090. Nothing on screen said so, and a reader
+  could take the dark red for a map of Cantonese churches.
+- While any filter or search is on, the legend now says "Area colours still use
+  all 5,090 churches, not only the 28 in your list. Filters change the list and
+  the dots only." For census measures it says colours are not affected.
+- `tests/page_check.js` checks the wording and that the colours do not change.
+
 ## 10 December 2026 (search results: title and descriptions)
 
 - The map page's browser title is now "Map of 5,000 London churches, by borough

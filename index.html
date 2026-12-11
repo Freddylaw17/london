@@ -786,6 +786,7 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .lbl{font-size:var(--fs-1);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
 .listhead{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 8px;gap:8px;flex-wrap:wrap}
 .listhead .count{font-size:var(--fs-2);font-weight:600;color:var(--ink)}
+.uxscope{margin:6px 0 2px;padding:6px 9px;border:1px dashed var(--line);border-radius:8px;font-size:var(--fs-1);line-height:1.35;color:var(--ink)}
 .uxmean{font-size:var(--fs-2);line-height:1.3;margin:2px 0 6px;color:var(--ink)}
 .listhead .listkey{flex-basis:100%;font-size:var(--fs-1);line-height:1.35;color:var(--muted)}
 .xbtns{display:inline-flex;gap:6px;margin-left:auto}.listhead .xbtns+select{margin-left:0}
@@ -2695,6 +2696,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-near]');if
   if(typeof xtoast==='function')xtoast(`Showing ${nb.length} other church${nb.length===1?'':'es'} within 500 m of ${d.name}`+(had?'. Your other filters were cleared so that all of them show.':''));const g=L.latLngBounds(nb.map(x=>[x[0].lat,x[0].lon]).concat([[d.lat,d.lon]]));map.fitBounds(g.pad(.25),{maxZoom:16});
   if(phone())$1('#card').hidden=true;return}
   if(e.target.closest('[data-nearx]')){S.near=null;update()}});
+/* while a filter or search is on, the legend says what the area colours still count */
+function scopeText(){const n=(S.rows||[]).length,N=DATA.length;if(!(n<N)||!WM[S.wm])return '';const g=WM[S.wm].g;
+  return /^(Index|Churches)$/.test(g||'')?`Area colours still use all ${N.toLocaleString('en-GB')} churches, not only the ${n.toLocaleString('en-GB')} in your list. Filters change the list and the dots only.`:'Area colours are not affected by your filters. Filters change the list and the dots only.'}
+function scopeLine(){const el=$1('#wlegend');if(!el)return;const old=el.querySelector('#uxscope');if(old)old.remove();const t=scopeText();if(!t)return;
+  const at=el.querySelector('.uxends')||el.querySelector('.wis');if(at)at.insertAdjacentHTML('afterend',`<div class="uxscope" id="uxscope">${escH(t)}</div>`)}
+{const _rl2=renderList;renderList=function(rows){const r=_rl2.apply(this,arguments);try{scopeLine()}catch(e){}return r}}
+{const _wl2=wLegend;wLegend=function(){const r=_wl2.apply(this,arguments);try{scopeLine()}catch(e){}return r}}
 {const _rl=renderList;renderList=function(rows){const r=_rl.apply(this,arguments);
   if(S.near){const c=$1('#chips');c.hidden=false;c.insertAdjacentHTML('afterbegin',`<button class="chip" data-nearx="1" type="button" title="Remove filter">Within 500 m of ${escH(S.near.name)} ×</button>`)}
   if(S.sort==='st'||ATT_OLD.size)$a('#list .item').forEach(it=>{const d=DBY[it.dataset.n];if(!d)return;const sub=it.querySelector('.sub');if(!sub)return;

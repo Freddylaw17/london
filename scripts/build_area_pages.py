@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://churchmaps.org/london/"
 FORM = ("https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/"
         "viewform?usp=pp_url&entry.548406283=London+%E5%80%AB%E6%95%A6")
-GT = '<!-- Google tag --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W2WCWZ67"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());</script>'
+GT = '<!-- Google tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-SY36GE11P8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-SY36GE11P8\');</script>'
 CF = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
       "data-cf-beacon='{\"token\": \"8e891e6416bf46d38b02eb0858897c32\"}'></script>")
 e = html.escape

@@ -159,6 +159,16 @@ const SCAN = () => {
     check(sc.c0 === sc.c1, 'and the ward colours really are unchanged by the filter');
     check(/not affected by your filters/.test(sc.chr), 'a census measure says colours are not affected by filters');
 
+    console.log(`${name}: "Export image" makes a picture that reads on its own`);
+    const ex = await page.evaluate(async () => { S.f = {lang: 'Cantonese'}; update(); wardCard(WD.find(x => x.n === 'Old Kent Road').c); await new Promise(f => setTimeout(f, 500));
+      const r = await window.LDexport(); const cx = r.canvas.getContext('2d'), d = cx.getImageData(0, 104, 1600, 704).data, seen = new Set(); for (let i = 0; i < d.length; i += 4 * 97) seen.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]);
+      const o = {w: r.canvas.width, h: r.canvas.height, text: r.text, colours: seen.size, n: S.rows.length, hash: location.hash, size: r.blob.size, btn: !!document.getElementById('ux12exp'), theme: document.documentElement.dataset.theme || ''};
+      S.f = {}; S.wsel = null; update(); const c = document.querySelector('#card .cx, #card [aria-label="Close"]'); c && c.click(); return o; });
+    check(ex.btn && ex.w === 1600 && ex.h === 900 && ex.size > 20000 && ex.colours > 8, `the button is there and the picture is 1600 x 900 with a drawn map (${ex.colours} colours sampled)`);
+    check(/^Old Kent Road, Southwark ｜ Showing \d+ churches: .*Cantonese ｜ Colour: Church Presence Gap Index.*\(all 5,090 churches\)/.test(ex.text), 'its title names the area, the filter, and that the colours count all 5,090 churches');
+    check(/Darker areas have a higher/.test(ex.text) && /Data updated \d+ \w+ \d{4}/.test(ex.text) && /ODbL/.test(ex.text), 'it carries the legend meaning, the data date and the licence');
+    check(ex.text.includes(base + '/' + ex.hash) && /^#v-/.test(ex.hash), 'it carries the link back to this view');
+
     console.log(`${name}: the legend says what dark means`);
     const lg = await page.evaluate(async () => { const r = {}; for (const k of ['chr', 'idx']) { S.wm = k; update(); await new Promise(f => setTimeout(f, 150)); r[k] = (document.getElementById('uxmean') || {}).textContent || ''; } return r; });
     check(/Darker areas have a higher Church Presence Gap Index/.test(lg.idx), 'the index legend opens with "Darker areas have a higher Church Presence Gap Index"');

@@ -1,5 +1,22 @@
 # Changelog
 
+## 11 December 2026 ("Export image": a map you can take into a meeting)
+
+- A new button beside "Hide churches" saves the current map as one 1600 x 900
+  picture that can be read on its own. Its title line gives the area, which
+  churches are shown and what the colours count, for example "Old Kent Road,
+  Southwark | Showing 28 churches: Worship language: Cantonese | Colour: Church
+  Presence Gap Index (0-100) (all 5,090 churches)".
+- The picture also carries the legend with its "darker means" line, the data
+  date and source, the licence, the export date and the link back to the view.
+- It is always drawn in the light theme. The satellite layer comes from another
+  server and cannot be exported; the button says so if it is on.
+- No QR code yet: nothing in the build environment could check that a generated
+  code scans correctly, so the full link is printed instead.
+- `mapexport.js` draws the picture from the map layers; `exp12.js` supplies the
+  wording. `tests/page_check.js` checks the picture's size, title, legend line,
+  date, licence and link.
+
 ## 11 December 2026 (with a filter on, the legend says what the colours count)
 
 - Choosing, say, Language: Cantonese cuts the list to 28 churches, but the ward

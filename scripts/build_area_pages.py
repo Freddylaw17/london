@@ -54,7 +54,7 @@ def wavg(ws, k):
 
 CSS = """*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,-apple-system,"Segoe UI",sans-serif;color:#17192a;background:#f7f7fb}
 main{max-width:860px;margin:0 auto;padding:20px 16px 48px}a{color:#3b2a8f}nav.crumbs{font-size:14px;color:#5d6278}
-h1{font-size:28px;line-height:1.25;margin:8px 0 4px}h2{font-size:20px;margin:28px 0 8px}.lead{font-size:18px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 4px}h2{font-size:20px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}.lead{font-size:18px}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.kpi div{background:#fff;border:1px solid #d9dce6;border-radius:12px;padding:10px 12px}
 .kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:#5d6278}.btn{display:inline-block;background:#3b2a8f;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;margin:6px 8px 6px 0}
 .btn.alt{background:#fff;color:#3b2a8f;border:1px solid #3b2a8f}
@@ -105,6 +105,8 @@ def build():
         B[b]["rk_den"] = by_den.index(b) + 1
     nb = len(B)
     out = {}
+    import findings_page
+    PROF = findings_page.profiles(e, BASE)
     for b, v in B.items():
         s = slug(b)
         url = f"{BASE}borough/{s}/"
@@ -136,6 +138,7 @@ deprivation, people per nearby church and population growth. Borough figures are
 Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>
 <h2>Wards in {e(b)} with the biggest gaps</h2>
 <ol>{tops}</ol>
+{PROF[b][0]}
 <p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>
 <h2>Churches in {e(b)} ({num(v['pts'])})</h2>
 <p class="note">Each church is listed in the borough given in the data, as in the map's borough list. Names link to the church on the map.</p>
@@ -150,6 +153,8 @@ Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/l
                 {"@type": "ListItem", "position": 2, "name": "London", "item": BASE},
                 {"@type": "ListItem", "position": 3, "name": "Boroughs", "item": f"{BASE}borough/"},
                 {"@type": "ListItem", "position": 4, "name": b, "item": url}]}]}
+        ld["@graph"].append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in PROF[b][1]]})
         out[f"borough/{s}/index.html"] = page(title, short(fact), url, body, ld)
 
     lo, hi = by_den[0], by_den[-1]
@@ -175,7 +180,6 @@ Christian share and the Gap Index are ward figures averaged, weighted by residen
           "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"}}
     out["borough/index.html"] = page(title, short(fact), url, body, ld)
     out["facts/index.html"] = facts(B, W, C, by_den, by_idx)
-    import findings_page
     out["findings/index.html"] = findings_page.build(page, e, BASE, iso(updated()))
     return out
 

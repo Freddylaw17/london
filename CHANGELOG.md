@@ -2,6 +2,8 @@
 
 ## 11 December 2026 ("Export image": a map you can take into a meeting)
 
+- Each of the 33 borough pages gains a section "in the London findings": how many churches the borough is short today and by 2041, its religious make-up, its three main languages after English with the number of churches tagged, its largest traditions, any wards on the 35-ward watch list, and a table against London. All figures are computed from the open data by the briefing's method; the build stops if they stop matching the briefing's printed figures for eleven boroughs or the London totals (978, 1,292, 1 per 2,639). Each page also carries these four questions as FAQ structured data.
+
 - New page `/london/findings/`: the December 2026 missiological briefing (89 slides) written out as fourteen questions, each with a one-sentence answer, tables, sources and limits, so that search engines and AI assistants can read and quote it. It carries Report, Dataset and FAQ structured data. `scripts/findings_page.py` recomputes 25 of its figures from the data on every build and stops the build if any has drifted. Linked from the Facts page, the map's no-script text, `llms.txt` and the sitemap.
 
 - Google Analytics tag (G-SY36GE11P8) added to the map and every area page, so visits can be counted in Google Analytics. New `track.js` records four actions without identifying anyone: a search, a church card opened, a map image exported, a link copied.

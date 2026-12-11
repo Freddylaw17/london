@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://churchmaps.org/london/"
 FORM = ("https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/"
         "viewform?usp=pp_url&entry.548406283=London+%E5%80%AB%E6%95%A6")
+GT = '<!-- Google tag --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W2WCWZ67"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());</script>'
 CF = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
       "data-cf-beacon='{\"token\": \"8e891e6416bf46d38b02eb0858897c32\"}'></script>")
 e = html.escape
@@ -63,7 +64,7 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{t
 
 def page(title, desc, url, body, ld):
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{GT}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">

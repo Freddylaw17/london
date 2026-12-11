@@ -59,7 +59,7 @@ h1{font-size:28px;line-height:1.25;margin:8px 0 4px}h2{font-size:20px;margin:28p
 .kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:#5d6278}.btn{display:inline-block;background:#3b2a8f;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;margin:6px 8px 6px 0}
 .btn.alt{background:#fff;color:#3b2a8f;border:1px solid #3b2a8f}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e8f0;vertical-align:top}th{background:#eef0f4}
-.note{font-size:14px;color:#5d6278}footer{margin-top:32px;font-size:14px;color:#5d6278}.tw{overflow-x:auto}"""
+.note{font-size:14px;color:#5d6278}footer{margin-top:32px;font-size:14px;color:#5d6278}.tw{overflow-x:auto}.toc{font-size:15px;padding-left:22px}.toc li{margin:2px 0}"""
 
 
 def page(title, desc, url, body, ld):
@@ -175,6 +175,8 @@ Christian share and the Gap Index are ward figures averaged, weighted by residen
           "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"}}
     out["borough/index.html"] = page(title, short(fact), url, body, ld)
     out["facts/index.html"] = facts(B, W, C, by_den, by_idx)
+    import findings_page
+    out["findings/index.html"] = findings_page.build(page, e, BASE, iso(updated()))
     return out
 
 
@@ -249,7 +251,7 @@ def facts(B, W, C, by_den, by_idx):
 <p class="note">Data updated {e(upd)}. Every figure on this page is computed from the map's open data.
 Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps.org/london.</p>
 {items}
-<p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>"""
+<p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}findings/">Findings: where the gaps are</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "url": url, "name": title, "description": desc, "inLanguage": "en",
          "dateModified": iso(upd), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"},

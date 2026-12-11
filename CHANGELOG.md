@@ -2,6 +2,8 @@
 
 ## 11 December 2026 ("Export image": a map you can take into a meeting)
 
+- New page `/london/findings/`: the December 2026 missiological briefing (89 slides) written out as fourteen questions, each with a one-sentence answer, tables, sources and limits, so that search engines and AI assistants can read and quote it. It carries Report, Dataset and FAQ structured data. `scripts/findings_page.py` recomputes 25 of its figures from the data on every build and stops the build if any has drifted. Linked from the Facts page, the map's no-script text, `llms.txt` and the sitemap.
+
 - Google Analytics tag (G-SY36GE11P8) added to the map and every area page, so visits can be counted in Google Analytics. New `track.js` records four actions without identifying anyone: a search, a church card opened, a map image exported, a link copied.
 
 - A new button beside "Hide churches" saves the current map as one 1600 x 900

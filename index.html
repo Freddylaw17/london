@@ -1389,6 +1389,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font:16px/1.5 sans-serif"><h1>5000 London Churches and London Data</h1>
 <p>A free, open map of 5,090 churches across London’s 33 boroughs and 684 wards. Each church shows its denomination, location, Sunday attendance where the church has published it, finances from the Charity Commission and nearby churches. Ward colours show the Church Presence Gap Index alongside Census 2011 and 2021, GLA population projections, transport and planned new homes.</p>
 <p>For churches, mission agencies and researchers to plan with. The interactive map needs JavaScript.</p>
+<p><a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></p>
 <p>Download the data (ODbL licence): <a href="data/churches.csv">churches (CSV)</a> · <a href="data/churches_points.geojson">church points (GeoJSON)</a> · <a href="data/wards.csv">ward indicators (CSV)</a> · <a href="data/ward_boundaries.geojson">ward boundaries (GeoJSON)</a> · <a href="https://github.com/Freddylaw17/london">source code and method on GitHub</a>.</p>
 <p><a href="https://churchmaps.org/london/borough/">Churches in each of the 33 boroughs, ranked</a> · <a href="https://churchmaps.org/london/facts/">Key facts and figures</a> · <a href="https://churchmaps.org/london/findings/">Findings: where London's church is and is not</a></p>
 <p>Also: <a href="https://churchmaps.org/hk/">Hong Kong church map</a> · <a href="https://churchmaps.org/">Church Maps home</a>. Made by <a href="https://linktr.ee/freddylaw">Freddy Law</a>.</p></div></noscript>
@@ -1454,7 +1455,7 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 </div></details>
 <details class="intro" id="intro"><summary>About this index: 5,090 London churches</summary>
       <p class="lede">Every Christian church we could find in Greater London: 5,090 in all. The 3,148 that file their own accounts are ranked by their average yearly spending over their last three years of accounts. Another 1,504, including Catholic parishes, small Church of England parishes and churches found on OpenStreetMap, have no accounts of their own and are shown without a rank.</p>
-      <div class="ednote lede-note">Editor's note: churches without accounts are drawn as rings on the map. Some details for them, and denominations guessed from a name, are not yet checked. <a href="#" onclick="setView('about');return false">Method and gaps</a></div>
+      <div class="ednote lede-note">Editor's note: churches without accounts are drawn as rings on the map. Some details for them, and denominations guessed from a name, are not yet checked. <a href="#" onclick="setView('about');return false">Method and gaps</a> · <a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></div>
       <div class="tiles" id="tiles"></div>
       <div class="hint">Tap a number to filter by type of church account</div>
       </details>
@@ -1879,7 +1880,7 @@ function update(redrawMap=true){
 }
 $('#borback').onclick=()=>{S.f.bor='';update();setTimeout(()=>{map.invalidateSize();map.fitBounds(bLayer.getBounds(),{padding:[10,10]})},60)};
 $('#about')&&0;
-$('#aboutIn').innerHTML=(META.about||'')+`<h3 id="rankmethod">How churches are ranked (changed 26 Nov 2026)</h3>
+$('#aboutIn').innerHTML='<p><a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></p>'+(META.about||'')+`<h3 id="rankmethod">How churches are ranked (changed 26 Nov 2026)</h3>
 <p>Churches are now ranked by their <b>average yearly spending over their last three years of filed accounts</b>, not by one year alone. A single year can be pushed up by one-off costs such as a building project or major repairs, which says little about the size of a church. For example, St George's Tufnell Park spent about £1.04m in 2025 but £140k–£210k a year before that; its rank now reflects the three-year average.</p>
 <p>The average uses the last three years the church has filed with the Charity Commission, ending with its latest filed year. Years with nothing filed are left out. Churches registered for less than three years are averaged over the years they have. Each church's details show the average, the years it covers and the latest year's spending. "Annual spend" filters and bands still use the latest year.</p>
 <h3 id="attmethod">Sunday attendance: published figures only (changed 10 Dec 2026)</h3>

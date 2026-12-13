@@ -11,6 +11,16 @@ far church presence falls short of local need.
 The page's About view ("How this ran") explains the method, every source and its
 date, and the caveats.
 
+## Research and citations
+
+[Copy a citation, download the area table or report a correction](https://churchmaps.org/research/#london).
+For a live map, include the access date and the settings you used. For an area
+table, cite the matching revision and edition. Check the rights on each file before archiving. The borough-count archive excludes contact details and ward-level indicators.
+
+The map and an aggregate-only deposit are separate research outputs.
+Do not use a whole-repository release to publish an area table.
+See the [archive checklist](https://github.com/Freddylaw17/freddylaw17.github.io/tree/main/research).
+
 ## The data
 
 The source of truth is the JSON in [`data/`](data/). Each file can be downloaded

@@ -8,7 +8,8 @@ authors:
 repository-code: "https://github.com/Freddylaw17/london"
 url: "https://churchmaps.org/london/"
 license: ODbL-1.0
-date-released: "2026-12-01"
+version: "1.0.0"
+date-released: "2026-12-15"
 keywords:
   - London
   - churches

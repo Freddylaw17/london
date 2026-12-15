@@ -228,7 +228,7 @@ where it is not: a missiological briefing</i> ({EDITION}), churchmaps.org/london
 <ol class="toc">{toc}</ol>
 {items}
 <h2 id="sources">Sources and method</h2>
-<p>Church data: The London Church Index (<a href="{BASE}data/churches.csv">churches.csv</a>,
+<p>Church data: The London Church Index (<a href="https://doi.org/10.5281/zenodo.25258058">doi:10.5281/zenodo.25258058</a>; <a href="{BASE}data/churches.csv">churches.csv</a>,
 <a href="{BASE}data/wards.csv">wards.csv</a>; Open Database License), built from the Charity Commission register,
 Catholic diocesan directories, OpenStreetMap, A Church Near You and the UK Chinese church directory.
 Population: ONS Census 2001, 2011 and 2021; GLA 2024-based housing-led projections; English Indices of Deprivation 2025.
@@ -251,7 +251,7 @@ ordinary least squares at ward level with each borough left out in turn. The mod
          "description": "Every church found in Greater London with denomination, location, languages and Charity "
                         "Commission finances, and for each of 684 wards the Census 2001, 2011 and 2021 religion "
                         "figures, deprivation, population projections and the Church Presence Gap Index.",
-         "url": BASE, "license": "https://opendatacommons.org/licenses/odbl/1-0/", "isAccessibleForFree": True,
+         "url": BASE, "identifier": "https://doi.org/10.5281/zenodo.25258058", "license": "https://opendatacommons.org/licenses/odbl/1-0/", "isAccessibleForFree": True,
          "creator": person, "dateModified": upd_iso, "temporalCoverage": "2001/2026",
          "spatialCoverage": {"@type": "Place", "name": "Greater London, United Kingdom"},
          "keywords": ["churches", "London", "Census 2021", "religion", "wards", "denominations", "missiology"],

@@ -7,6 +7,7 @@ authors:
     given-names: Freddy
 repository-code: "https://github.com/Freddylaw17/london"
 url: "https://churchmaps.org/london/"
+doi: 10.5281/zenodo.25258058
 license: ODbL-1.0
 version: "1.0.1"
 date-released: "2026-12-15"

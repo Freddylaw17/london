@@ -1,5 +1,7 @@
 # 5000 London Churches and London Data
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25258058.svg)](https://doi.org/10.5281/zenodo.25258058)
+
 An interactive map of 5,090 churches in Greater London, set on top of public data
 about the people who live around them: faith, deprivation, language, population
 growth, transport, schools, house prices and crime, ward by ward (684 wards in

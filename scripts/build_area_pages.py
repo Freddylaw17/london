@@ -253,7 +253,7 @@ def facts(B, W, C, by_den, by_idx):
     body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">Church Maps</a> › <a href="{BASE}">London</a> › Key facts</nav>
 <h1>London churches: key facts and figures</h1>
 <p class="note">Data updated {e(upd)}. Every figure on this page is computed from the map's open data.
-Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps.org/london.</p>
+Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps.org/london, <a href="https://doi.org/10.5281/zenodo.25258058">doi:10.5281/zenodo.25258058</a>.</p>
 {items}
 <p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}findings/">Findings: where the gaps are</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>"""
     ld = {"@context": "https://schema.org", "@graph": [

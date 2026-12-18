@@ -1117,10 +1117,17 @@ body{margin:0}
 .ldx .uxleg .wlegend,.ldx .uxleg .legend{position:static!important;max-width:none!important;width:100%;box-shadow:var(--shadow)}
 .ldx .uxleg .legend{max-height:30vh}
 .ldx .shell.sidefold .uxleg{left:40px}
-.uxwmb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:0 0 6px;margin:0;font:600 var(--fs-2) var(--f-body);color:var(--ink);cursor:pointer;min-height:32px}
+.uxwmh{display:flex;align-items:flex-start;gap:6px;padding:0 0 6px}
+.uxwmb{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:left;border:0;background:none;padding:0;margin:0;font:600 var(--fs-2) var(--f-body);color:var(--ink);cursor:pointer;min-height:32px}
 .uxwmb span{flex:1;min-width:0}
 .uxwmb small{display:block;font:600 var(--fs-1) var(--f-body);color:var(--muted)}
 .uxwmb i{font-style:normal;color:var(--accent);font-size:var(--fs-1);border:1px solid var(--accent);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.uxwmoff{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font-size:var(--fs-2);line-height:1;cursor:pointer}
+.uxwmoff:hover,.uxwmoff:focus-visible{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.uxwm2row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0 6px;border-top:1px solid var(--line);font-size:var(--fs-1);color:var(--muted)}
+.uxwm2row span{flex:1;min-width:0}
+.uxwm2row b{color:var(--ink);font-weight:600}
+.uxwm2row .uxwmoff{width:24px;height:24px;margin-top:0;font-size:var(--fs-1)}
 .ldx .wlegend .wlt{display:none!important}
 .ldx .wlegend .wbody{display:block!important}
 .ldx .wlegend .wbody[hidden]{display:block!important}
@@ -1418,8 +1425,8 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
     <div class="side-top">
       <details class="filters ldata" id="ldata" open><summary><span>London data: colour the wards</span></summary><div class="fbody">
 <div><label class="lbl" for="wm">Colour the 684 wards by</label><select id="wm"></select></div>
-<div><label class="lbl" for="wsch">Colour scale</label><select id="wsch"><option value="cb" selected>Colour-blind friendly: dark red (highest) to pale yellow</option><option value="rb">Eight colours: red (highest) to black</option><option value="mono">One colour, light to dark</option></select></div>
 <div><label class="lbl" for="wm2">Compare with a second measure (optional)</label><select id="wm2"></select><div class="hint" id="wbivn" hidden style="margin:4px 0 0">Pick a different measure from the first, and not the cluster map.</div></div>
+<div><label class="lbl" for="wsch">Colour scale</label><select id="wsch"><option value="cb" selected>Colour-blind friendly: dark red (highest) to pale yellow</option><option value="rb">Eight colours: red (highest) to black</option><option value="mono">One colour, light to dark</option></select></div>
 <div id="wts"><div class="lbl">Weights for the index (rescaled to add up to 100%)</div>
 <div class="wrow"><label for="w0">Not Christian, %</label><input type="range" id="w0" min="0" max="100" step="5" value="25"><output id="o0">25%</output></div>
 <div class="wrow"><label for="w1">Deprivation</label><input type="range" id="w1" min="0" max="100" step="5" value="25"><output id="o1">25%</output></div>
@@ -2043,17 +2050,19 @@ function wRender(){
   else{wLayer.remove();bLines.remove()}
   if(S.pts==='none')mk.remove();else if(!map.hasLayer(mk))mk.addTo(map);
   wLegend(on);
+  if($('#wm')&&$('#wm').value!==S.wm)$('#wm').value=S.wm;
+  if($('#wm2')&&$('#wm2').value!==S.wm2)$('#wm2').value=S.wm2;
   $('#wts').hidden=S.wm!=='idx';$('#wlang').hidden=S.wm!=='lang'&&S.wm2!=='lang';$('#wbivn').hidden=!(S.wm2&&!biv());
   const wb=$('#wardback');wb.hidden=!S.ward||S.view!=='map';if(S.ward)wb.textContent=`Churches in ${WBY[S.ward].n} only · ✕ Show all`;
 }
 function wLegend(on){const el=$('#wlegend');el.hidden=!on;if(!on)return;const m=WM[S.wm];let items;
   if(biv()){const m2=WM[S.wm2],pal=BIV[dark()?'d':'l'],cnt=new Array(9).fill(0);WD.forEach(w=>{const c=bcell(w);if(c>=0)cnt[c]++});const r=spear();
-   const grid=[2,1,0].map(a=>[0,1,2].map(b=>`<button type="button" class="${hlKey('b',a*3+b)?'on':''}" data-hl="b:${a*3+b}" style="background:${pal[a*3+b]}" title="${LV[a]} first, ${LV[b]} second: ${cnt[a*3+b]} wards. Click to highlight.">${cnt[a*3+b]}</button>`).join('')).join('');
+   const grid=[2,1,0].map(a=>[0,1,2].map(b=>`<button type="button" class="${hlKey('b',a*3+b)?'on':''}" aria-pressed="${!!hlKey('b',a*3+b)}" data-hl="b:${a*3+b}" style="background:${pal[a*3+b]}" title="${LV[a]} first, ${LV[b]} second: ${cnt[a*3+b]} wards. Click to highlight or clear.">${cnt[a*3+b]}</button>`).join('')).join('');
    const rt=Math.abs(r)<.1?'almost unrelated':Math.abs(r)<.3?'weakly related':Math.abs(r)<.5?'moderately related':'strongly related';
-   const op=S.wlegOpen;el.classList.toggle('wshut',!op);el.innerHTML=`<button type="button" class="wlt" id="wlt" aria-expanded="${op}"><span>Two measures compared</span><span class="chev">${op?'▲ Hide':'▼ Show'}</span></button><div class="wbody"${op?'':' hidden'}><div class="bivw"><div class="bivy">↑ ${esc(m.leg||m.label)}</div><div class="bivg">${grid}</div><div class="bivx">${esc(m2.label)} →</div></div><div class="nh">Each measure is split into three equal groups of wards (low, middle, high). Numbers are wards in each box. <b>Top right</b> (dark): high on both. <b>Top left</b>: high on the first only. <b>Bottom right</b>: high on the second only.</div><div class="nh"><b>Click a box</b> to highlight those wards.</div>${hlList()}<div class="nh">The two are ${rt} across London (Spearman ${r.toFixed(2)}).${Math.abs(r)>=.5?' Much of the map will fall on the diagonal.':''}</div></div>`;$('#wlt').onclick=()=>{S.wlegOpen=!S.wlegOpen;try{localStorage.setItem('ldLeg',S.wlegOpen?'1':'0')}catch(e){}wLegend(true)};return}
-  if(m.cat)items=Object.entries(LISA).map(([k,[t,c]])=>`<button type="button" class="wi${hlKey('l',k)?' on':''}" data-hl="l:${k}"><i style="background:var(${c})"></i>${esc(t)} <span class="nh">${WD.filter(w=>w.lisa===k).length}</span></button>`).join('');
-  else if(rbm(m)){const b=WB,n=b.length;const lab=i=>i===0?`under ${m.f(b[0])}`:i===n?`${m.f(b[n-1])} or more`:`${m.f(b[i-1])} to ${m.f(b[i])}`;const pal=(S.scheme==='cb'?CBP:RB)[dark()?'d':'l'];items=pal.map((c,k)=>{const i=m.hi?7-k:k;return `<button type="button" class="wi${hlKey('q',i)?' on':''}" data-hl="q:${i}"><i style="background:${c}"></i>${S.scheme==='cb'?'':`<span class="rbn">${RBN[k]}</span>`} ${esc(lab(i))} <span class="nh">${WD.filter(w=>wq(w)===i).length}</span></button>`}).join('')}
-  else{const pal=(m.pal||(m.div?DIV:SEQ))[dark()?'d':'l'];const b=WB;const lab=i=>i===0?`under ${m.f(b[0])}`:i===4?`${m.f(b[3])} or more`:`${m.f(b[i-1])} to ${m.f(b[i])}`;items=pal.map((c,i)=>`<button type="button" class="wi${hlKey('q',i)?' on':''}" data-hl="q:${i}"><i style="background:${c}"></i>${esc(lab(i))} <span class="nh">${WD.filter(w=>wq(w)===i).length}</span></button>`).join('')}
+   const op=S.wlegOpen;el.classList.toggle('wshut',!op);el.innerHTML=`<button type="button" class="wlt" id="wlt" aria-expanded="${op}"><span>Two measures compared</span><span class="chev">${op?'▲ Hide':'▼ Show'}</span></button><div class="wbody"${op?'':' hidden'}><div class="bivw"><div class="bivy">↑ ${esc(m.leg||m.label)}</div><div class="bivg">${grid}</div><div class="bivx">${esc(m2.label)} →</div></div><div class="nh">Each measure is split into three equal groups of wards (low, middle, high). Numbers are wards in each box. <b>Top right</b> (dark): high on both. <b>Top left</b>: high on the first only. <b>Bottom right</b>: high on the second only.</div><div class="nh"><b>Click a box</b> to highlight those wards; click again to clear.</div>${hlList()}<div class="nh">The two are ${rt} across London (Spearman ${r.toFixed(2)}).${Math.abs(r)>=.5?' Much of the map will fall on the diagonal.':''}</div></div>`;$('#wlt').onclick=()=>{S.wlegOpen=!S.wlegOpen;try{localStorage.setItem('ldLeg',S.wlegOpen?'1':'0')}catch(e){}wLegend(true)};return}
+  if(m.cat)items=Object.entries(LISA).map(([k,[t,c]])=>`<button type="button" class="wi${hlKey('l',k)?' on':''}" aria-pressed="${!!hlKey('l',k)}" data-hl="l:${k}"><i style="background:var(${c})"></i>${esc(t)} <span class="nh">${WD.filter(w=>w.lisa===k).length}</span></button>`).join('');
+  else if(rbm(m)){const b=WB,n=b.length;const lab=i=>i===0?`under ${m.f(b[0])}`:i===n?`${m.f(b[n-1])} or more`:`${m.f(b[i-1])} to ${m.f(b[i])}`;const pal=(S.scheme==='cb'?CBP:RB)[dark()?'d':'l'];items=pal.map((c,k)=>{const i=m.hi?7-k:k;return `<button type="button" class="wi${hlKey('q',i)?' on':''}" aria-pressed="${!!hlKey('q',i)}" data-hl="q:${i}"><i style="background:${c}"></i>${S.scheme==='cb'?'':`<span class="rbn">${RBN[k]}</span>`} ${esc(lab(i))} <span class="nh">${WD.filter(w=>wq(w)===i).length}</span></button>`}).join('')}
+  else{const pal=(m.pal||(m.div?DIV:SEQ))[dark()?'d':'l'];const b=WB;const lab=i=>i===0?`under ${m.f(b[0])}`:i===4?`${m.f(b[3])} or more`:`${m.f(b[i-1])} to ${m.f(b[i])}`;items=pal.map((c,i)=>`<button type="button" class="wi${hlKey('q',i)?' on':''}" aria-pressed="${!!hlKey('q',i)}" data-hl="q:${i}"><i style="background:${c}"></i>${esc(lab(i))} <span class="nh">${WD.filter(w=>wq(w)===i).length}</span></button>`).join('')}
   const op=S.wlegOpen;el.classList.toggle('wshut',!op);el.innerHTML=`<button type="button" class="wlt" id="wlt" aria-expanded="${op}"><span>${esc(m.leg||m.label)}</span><span class="chev">${op?'▲ Hide':'▼ Show'}</span></button><div class="wbody"${op?'':' hidden'}><div class="wis">${items}</div><div class="nh">${rbm(m)?(S.scheme==='cb'?'<b>Dark red = highest</b>, pale yellow = lowest. Colour-blind friendly (ColorBrewer YlOrRd). ':'<b>Red = highest</b>, black = lowest. ')+(m.brk8?'Fixed breaks, the same for every year, so maps can be compared.':'Eight equal groups of wards (about 85 each).')+' ':''}${rbm(m)?'':m.div?(m.brk?'Darker red = bigger fall; blue = rose. Breaks: '+m.brk.join(', ').replace(/-/g,'−')+' points.':'Red = Christian share fell; blue = rose.'):m.cat?'':m.brk?'Fixed breaks (30, 40, 50, 60%) shared by 2001, 2011 and 2021, so the three years can be compared directly.':'Five equal groups of wards (quintiles), light to dark.'} ${esc(m.src)}</div><div class="nh"><b>Click a colour</b> to highlight those wards.</div>${hlList()}${S.wrob?'<div class="nh"><i class="robk"></i>Thick outline: robust wards, top 50 under all five weightings</div>':''}</div>`;$('#wlt').onclick=()=>{S.wlegOpen=!S.wlegOpen;try{localStorage.setItem('ldLeg',S.wlegOpen?'1':'0')}catch(e){}wLegend(true)}}
 document.addEventListener('click',e=>{const t=e.target.closest('#wlegend [data-hl]');if(t){const [k,v]=t.dataset.hl.split(':');hlSet(k,k==='l'?v:+v);return}const w=e.target.closest('#wlegend [data-w]');if(w){wardCard(w.dataset.w);const l=wLayer.getLayers().find(x=>x.feature.properties.ward24_code===w.dataset.w);if(l)map.fitBounds(l.getBounds(),{padding:[60,60],maxZoom:14});return}if(e.target.closest('#hlx')){S.whl=null;wRender()}});
 // ward filter and points filter
@@ -2103,7 +2112,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#card .close')){S.wse
 {const sel=$('#wm');const groups={};Object.entries(WM).forEach(([k,m])=>(groups[m.g]=groups[m.g]||[]).push([k,m]));
  sel.innerHTML=Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">${a.map(([k,m])=>`<option value="${k}">${esc(m.label)}</option>`).join('')}</optgroup>`).join('')+'<option value="off">No ward colours</option>';
  sel.value=S.wm;
- const s2=$('#wm2');s2.innerHTML='<option value="">None: one measure only</option>'+Object.entries(groups).map(([g,a])=>{a=a.filter(([k,m])=>!m.cat);return a.length?`<optgroup label="${g}">${a.map(([k,m])=>`<option value="${k}">${esc(m.label)}</option>`).join('')}</optgroup>`:''}).join('');s2.onchange=()=>{S.wm2=s2.value;S.whl=null;wRender();if(S.wsel)wardCard(S.wsel)};sel.onchange=()=>{S.wm=sel.value;S.whl=null;update()};
+ const s2=$('#wm2');s2.innerHTML='<option value="">None: one measure only</option>'+Object.entries(groups).map(([g,a])=>{a=a.filter(([k,m])=>!m.cat);return a.length?`<optgroup label="${g}">${a.map(([k,m])=>`<option value="${k}">${esc(m.label)}</option>`).join('')}</optgroup>`:''}).join('');s2.onchange=()=>{S.wm2=s2.value;S.whl=null;wRender();if(S.wsel)wardCard(S.wsel)};sel.onchange=()=>{S.wm=sel.value;if(S.wm==='off'){S.wm2='';s2.value=''}S.whl=null;update()};
  [0,1,2,3].forEach(i=>{const r=$('#w'+i);r.oninput=()=>{S.wt[i]=+r.value;wtUpd()}});
  $('#wreset').onclick=()=>{S.wt=[25,25,25,25];[0,1,2,3].forEach(i=>$('#w'+i).value=25);wtUpd()};
  $('#wrob').onchange=e=>{S.wrob=e.target.checked;wRender()};
@@ -2429,10 +2438,8 @@ const phone=()=>innerWidth<=820;
 /* ---------- 2. Side panel in three steps ---------- */
 const tabs=$1('.side>.uxtabs');/* written in the HTML so the panel does not jump when this runs */
 {const ld=$1('#ldata'),xl=$1('#xlay');if(ld)ld.open=true;if(xl)xl.open=true;
- ld.insertAdjacentHTML('beforebegin','<div class="uxpw"><p class="uxph">Ward colours and the index</p><p class="uxpd">Pick what the 684 wards are coloured by in the legend on the map. Fine-tune the index and church points here.</p></div>');
- xl.insertAdjacentHTML('beforebegin','<div class="uxpx"><p class="uxph">Map layers</p><p class="uxpd">Add transport, housing, Christian education or a satellite photo. Each layer you turn on is explained in the legend on the map.</p></div>');
- /* the measure is picked from the legend; keep the select for state but out of sight */
- const wm=$1('#wm');if(wm)wm.closest('div').hidden=true;}
+ ld.insertAdjacentHTML('beforebegin','<div class="uxpw"><p class="uxph">Ward colours and the index</p><p class="uxpd">Choose up to two measures to colour the 684 wards, or change them from the map legend. Fine-tune the index and church points here.</p></div>');
+ xl.insertAdjacentHTML('beforebegin','<div class="uxpx"><p class="uxph">Map layers</p><p class="uxpd">Add transport, housing, Christian education or a satellite photo. Each layer you turn on is explained in the legend on the map.</p></div>');}
 function setPanel(p,keep){shell.dataset.ldp=p;$a('.uxtab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));if(!keep)ls.set('ldPanel',p);if(!phone())side.scrollTop=0}
 tabs.addEventListener('click',e=>{const b=e.target.closest('.uxtab');if(b)setPanel(b.dataset.p)});
 setPanel(ls.get('ldPanel')||'c',true);
@@ -2475,7 +2482,8 @@ const wl=$1('#wlegend'),cl=$1('#legend');
 const head=document.createElement('div');head.className='wlegend uxhead';head.style.display='none';
 leg.appendChild(wl);leg.appendChild(cl);
 const xlBox=document.createElement('div');xlBox.className='uxxl';xlBox.id='uxxl';xlBox.hidden=true;leg.appendChild(xlBox);
-function pickBtn(){const m=WM[S.wm]||{};const name=S.wm==='off'?'No ward colours':(m.leg||m.label||'');return `<button type="button" class="uxwmb" id="uxwmb" aria-haspopup="dialog"><span>${escH(name)}<small>Ward colours</small></span><i>Change</i></button>`}
+function pickBtn(){const m=WM[S.wm]||{};const on=S.wm&&S.wm!=='off';const name=on?(m.leg||m.label||''):'No ward colours';const m2=biv()?WM[S.wm2]:null;
+  return `<div class="uxwmh"><button type="button" class="uxwmb" id="uxwmb" aria-haspopup="dialog"><span>${escH(name)}<small>Ward colours</small></span><i>${on?'Change':'Choose'}</i></button>${on?`<button type="button" class="uxwmoff" id="uxwmoff" title="Turn off ward colours" aria-label="Turn off ward colours">×</button>`:''}</div>${m2?`<div class="uxwm2row"><span>Comparing with <b>${escH(m2.leg||m2.label)}</b></span><button type="button" class="uxwmoff" id="uxwm2off" title="Remove second measure" aria-label="Remove second measure">×</button></div>`:''}`}
 const _wl=wLegend;wLegend=function(on){_wl.apply(this,arguments);
   const el=$1('#wlegend');if(!el)return;el.hidden=S.view!=='map';
   if(!on){el.className='wlegend';el.innerHTML=pickBtn();return}
@@ -2498,7 +2506,7 @@ const _wl=wLegend;wLegend=function(on){_wl.apply(this,arguments);
      const a=lum(lo),z=lum(hi);if(a!=null&&z!=null&&Math.abs(a-z)>8){const name=String(m.label).replace(/\s*\([^)]*\)\s*$/,'');
       wis.insertAdjacentHTML('beforebegin',`<div class="uxmean" id="uxmean">${S.wm==='idx'?`Darker areas have a <b>higher</b> Church Presence Gap Index.`:`Darker areas are <b>${z<a?'higher':'lower'}</b> on this measure.`}</div>`)}}
   }
-  const hint=S.wm==='idx'?'Click a colour to highlight wards. <a href="#" data-uxm="1">How the index is built</a>':'Click a colour to highlight wards.';
+  const hint=S.wm==='idx'?'Click a colour to highlight wards; click again to clear. <a href="#" data-uxm="1">How the index is built</a>':'Click a colour to highlight wards; click again to clear.';
   const nh=document.createElement('div');nh.className='nh uxnh';nh.innerHTML=hint;(el.querySelector('.wbody')||el).appendChild(nh);
   legendExtras()};
 function legendExtras(){const el=$1('#wlegend');if(!el)return;let dk=el.querySelector('.uxdk');
@@ -2507,7 +2515,9 @@ function legendExtras(){const el=$1('#wlegend');if(!el)return;let dk=el.querySel
   if(!show&&dk)dk.remove();
   /* the church colour legend only matters when dots are coloured */
   const cl=$1('#legend');if(cl)cl.style.display=(S.view==='map'&&map.hasLayer(mk)&&dMode()==='colour')?'':'none'}
-document.addEventListener('click',e=>{if(e.target.closest('#uxwmb')){openPick();return}
+document.addEventListener('click',e=>{if(e.target.closest('#uxwmoff')){const s=$1('#wm');if(s){s.value='off';s.dispatchEvent(new Event('change',{bubbles:true}))}return}
+  if(e.target.closest('#uxwm2off')){const s2=$1('#wm2');if(s2){s2.value='';s2.dispatchEvent(new Event('change',{bubbles:true}))}return}
+  if(e.target.closest('#uxwmb')){openPick();return}
   if(e.target.closest('[data-uxm]')){e.preventDefault();setView('about');setTimeout(()=>{const h=[...document.querySelectorAll('#aboutIn h3')].find(x=>/Gap Index works/.test(x.textContent));h&&h.scrollIntoView()},80)}});
 /* layer legend mirrored onto the map */
 const xleg=$1('#xleg');function mirrorX(){if(!xleg)return;const h=xleg.innerHTML.trim();xlBox.innerHTML=h;xlBox.hidden=!h||S.view!=='map'}
@@ -2523,7 +2533,7 @@ function openPick(){if(pick){closePick();return}
   pick.innerHTML=`<header><input type="search" id="uxpq" placeholder="Search ${Object.keys(WM).length} measures, e.g. house prices" aria-label="Search measures" autocomplete="off"><button type="button" class="x" aria-label="Close">✕</button></header><div class="lst" id="uxpl"></div>`;
   main.appendChild(pick);renderPick('');const q=$1('#uxpq');q.addEventListener('input',()=>renderPick(q.value));
   q.addEventListener('keydown',e=>{if(e.key==='Escape')closePick();if(e.key==='Enter'){e.preventDefault();const f=pick.querySelector('.lst .opt');if(f)f.click()}});
-  pick.querySelector('.x').onclick=closePick;pick.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const s=$1('#wm');s.value=o.dataset.k;s.dispatchEvent(new Event('change',{bubbles:true}));closePick()});
+  pick.querySelector('.x').onclick=closePick;pick.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const s=$1('#wm');const next=(o.dataset.k===S.wm&&S.wm!=='off')?'off':o.dataset.k;s.value=next;s.dispatchEvent(new Event('change',{bubbles:true}));closePick()});
   if(!phone())q.focus()}
 function closePick(){if(pick){pick.remove();pick=null;const b=$1('#uxwmb');if(b)b.focus()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pick)closePick()});
@@ -2531,12 +2541,13 @@ document.addEventListener('pointerdown',e=>{if(pick&&!e.target.closest('.uxpick,
 function renderPick(q){const n=s=>String(s).toLowerCase();const qq=n(q.trim());
   const ent=Object.entries(WM).map(([k,m])=>({k,m,lab:m.label,d:DESC[k]||m.src||'',s:srcShort(m.src||'')}));
   const hit=e=>!qq||qq.split(/\s+/).every(w=>n(e.lab+' '+e.d+' '+e.m.g+' '+(e.m.short||'')).includes(w));
-  const opt=e=>`<button type="button" class="opt" data-k="${e.k}" aria-current="${S.wm===e.k}">${escH(e.lab)}<small>${escH(e.d.length>110?e.d.slice(0,107)+'…':e.d)}</small>${e.s&&e.d!==e.m.src?`<small class="uxps">Source: ${escH(e.s)}</small>`:''}</button>`;
+  const opt=e=>`<button type="button" class="opt" data-k="${e.k}" aria-current="${S.wm===e.k}">${escH(e.lab)}${S.wm===e.k?' <span class="nh">· active (click to turn off)</span>':''}<small>${escH(e.d.length>110?e.d.slice(0,107)+'…':e.d)}</small>${e.s&&e.d!==e.m.src?`<small class="uxps">Source: ${escH(e.s)}</small>`:''}</button>`;
   let h='';
+  if(!qq&&S.wm!=='off'){h+='<button type="button" class="opt" data-k="off" aria-current="false">No ward colours<small>Turn off area colours and show churches on a plain map.</small></button>'}
   if(!qq){h+='<h4>Good places to start</h4>'+START.map(k=>ent.find(e=>e.k===k)).filter(Boolean).map(opt).join('')}
   const groups={};const sc=e=>qq&&n(e.lab).includes(qq)?0:1;ent.filter(hit).sort((a,b)=>sc(a)-sc(b)).forEach(e=>(groups[e.m.g]=groups[e.m.g]||[]).push(e));
   h+=Object.entries(groups).map(([g,a])=>`<h4>${escH(g)}</h4>`+a.map(opt).join('')).join('');
-  if(!qq)h+='<h4>Off</h4><button type="button" class="opt" data-k="off" aria-current="'+(S.wm==='off')+'">No ward colours<small>Show churches on a plain map.</small></button>';
+  if(!qq&&S.wm==='off')h+='<h4>Off</h4><button type="button" class="opt" data-k="off" aria-current="true">No ward colours<small>Show churches on a plain map.</small></button>';
   $1('#uxpl').innerHTML=h||'<div class="none">No measure matches. Try “price”, “crime” or “Christian”.</div>'}
 
 /* ---------- 5. Cards: summary first, sections fold, dock beside the map ---------- */
@@ -2771,7 +2782,7 @@ function unitSeg(){const el=$1('#wlegend');if(!el||el.hidden)return;let sg=el.qu
  if(S.wm==='off'||biv()){if(sg)sg.remove();return}
  const dis=!borOK(S.wm);
  const h=`<div class="uxunit" role="group" aria-label="Show figures for"><button type="button" data-unit="ward" aria-pressed="${S.unit!=='bor'||dis}">684 wards</button><button type="button" data-unit="bor" aria-pressed="${S.unit==='bor'&&!dis}"${dis?' disabled title="Clusters are only worked out for wards"':''}>33 boroughs</button></div>`;
- if(sg)sg.outerHTML=h;else{const b=el.querySelector('#uxwmb');(b||el.firstChild).insertAdjacentHTML('afterend',h)}}
+ if(sg)sg.outerHTML=h;else{const b=el.querySelector('.uxwmh')||el.querySelector('#uxwmb');(b||el.firstChild).insertAdjacentHTML('afterend',h)}}
 function setUnit(u){const s=$1('#wunit');if(s&&s.value!==u){s.value=u;s.dispatchEvent(new Event('change',{bubbles:true}))}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-unit]');if(b&&!b.disabled)setUnit(b.dataset.unit)});
 {const s=$1('#wunit');if(s)s.addEventListener('change',()=>{S.unit=s.value;S.whl=null;wRender();if(S.wsel)wardCard(S.wsel)})}

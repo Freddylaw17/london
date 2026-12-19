@@ -30,7 +30,7 @@ Around 600,000 fewer residents identified as Christian while London's population
 
 **Evidence:** Strong for the citywide Census trend; ward estimates depend on boundary harmonisation. The regression has not been independently replicated.
 
-**Sources and version:** ONS Census 2001, 2011 and 2021; December 2026 briefing. [ONS religion statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Independent historical comparison](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** ONS Census 2001, 2011 and 2021; December 2026 briefing. [ONS religion statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Independent historical comparison](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Christian identification rose in a small number of wards
 
@@ -52,7 +52,7 @@ The briefing reports positive ward-level correlations with overseas birth (0.65)
 
 **Evidence:** Descriptive ward count covered by existing build checks; correlations not independently replicated.
 
-**Sources and version:** ONS Census 2011 and 2021; December 2026 briefing. [Census source tables](https://www.nomisweb.co.uk/sources/census_2021_ts) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** ONS Census 2011 and 2021; December 2026 briefing. [Census source tables](https://www.nomisweb.co.uk/sources/census_2021_ts) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Religious diversity varies across London
 
@@ -73,7 +73,7 @@ No-religion shares tend to be higher in central and inner northern areas; many e
 
 **Evidence:** Strong for citywide Census proportions; ward patterns are descriptive and index comparisons model-dependent.
 
-**Sources and version:** ONS Census 2021 TS030; December 2026 briefing. [Official religion statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** ONS Census 2021 TS030; December 2026 briefing. [Official religion statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Method](https://churchmaps.org/london/methodology/).
 
 ## Geography and accessibility
 
@@ -97,7 +97,7 @@ A few large central churches raise the spending figure in the middle group.
 
 **Evidence:** Model-dependent; group figures are reported in the briefing. An independent comparison excluding church supply from the index is needed.
 
-**Sources and version:** Census 2021, London Church Index and Charity Commission accounts; December 2026 briefing. [Original charity accounts](https://register-of-charities.charitycommission.gov.uk/) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** Census 2021, London Church Index and Charity Commission accounts; December 2026 briefing. [Original charity accounts](https://register-of-charities.charitycommission.gov.uk/) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Higher Gap Index scores cluster in parts of east and west London
 
@@ -118,7 +118,7 @@ The index equally weights non-Christian affiliation, deprivation, modelled local
 
 **Evidence:** Model-dependent; selected ranks and counts have existing build checks. Full spatial replication remains outstanding.
 
-**Sources and version:** London Church Index, Census 2021, IMD 2025 and GLA projections; December 2026 briefing. [GLA projections](https://data.london.gov.uk/dataset/housing-led-population-projections-2zp76) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** London Church Index, Census 2021, IMD 2025 and GLA projections; December 2026 briefing. [GLA projections](https://data.london.gov.uk/dataset/housing-led-population-projections-2zp76) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Some church traditions are less visible on the map
 
@@ -143,7 +143,7 @@ Around one-third of records have no established worship location and are represe
 
 **Evidence:** Descriptive with substantial coverage bias; denomination counts have existing build checks, but location classifications have not been independently sampled at scale.
 
-**Sources and version:** London Church Index, December 2026; denominational directories, Charity Commission and OpenStreetMap. [Charity register](https://register-of-charities.charitycommission.gov.uk/) · [Anglican directory](https://www.achurchnearyou.com/) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** London Church Index, December 2026; denominational directories, Charity Commission and OpenStreetMap. [Charity register](https://register-of-charities.charitycommission.gov.uk/) · [Anglican directory](https://www.achurchnearyou.com/) · [Method](https://churchmaps.org/london/methodology/).
 
 ## Language and diversity
 
@@ -170,7 +170,7 @@ Around one-third of records have no established worship location and are represe
 
 **Evidence:** Limited; language tags cover around 11% of records. Detailed counts have not been independently replicated.
 
-**Sources and version:** ONS Census 2021 TS024 (residents aged three and over), London Church Index, December 2026. [Census source tables](https://www.nomisweb.co.uk/sources/census_2021_ts) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** ONS Census 2021 TS024 (residents aged three and over), London Church Index, December 2026. [Census source tables](https://www.nomisweb.co.uk/sources/census_2021_ts) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Chinese-language churches form a visible network
 
@@ -191,7 +191,7 @@ Camden has six tagged records, Westminster five and Sutton five. Nine boroughs h
 
 **Evidence:** Limited; directory and Census dates differ, and language and location classifications require further checking.
 
-**Sources and version:** ONS TS024, London Church Index and UK Chinese church directory; December 2026. [Census source tables](https://www.nomisweb.co.uk/sources/census_2021_ts) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** ONS TS024, London Church Index and UK Chinese church directory; December 2026. [Census source tables](https://www.nomisweb.co.uk/sources/census_2021_ts) · [Method](https://churchmaps.org/london/methodology/).
 
 ## Church resources and capacity
 
@@ -214,7 +214,7 @@ The briefing attributes 42% of recorded spending to Church of England records an
 
 **Evidence:** Provisional; figures have not been independently recalculated and the financial sample requires reconciliation.
 
-**Sources and version:** Charity Commission extract, 24 November 2026; December 2026 briefing. [Original charity accounts and returns](https://register-of-charities.charitycommission.gov.uk/) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** Charity Commission extract, 24 November 2026; December 2026 briefing. [Original charity accounts and returns](https://register-of-charities.charitycommission.gov.uk/) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Recorded founding dates reflect London's church history
 
@@ -238,7 +238,7 @@ The briefing separately records 293 charity registrations in the 1990s, 940 in t
 
 **Evidence:** Limited; the existing generator checks 625 founding-year records, but the period breakdown and version difference need further checking.
 
-**Sources and version:** London Church Index and charity registrations; December 2026 briefing. [Independent historical churchgoing research](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** London Church Index and charity registrations; December 2026 briefing. [Independent historical churchgoing research](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Published attendance figures describe a small, selective sample
 
@@ -258,7 +258,7 @@ The briefing rejected a model yielding around 388,000 attenders as a reliable Lo
 
 **Evidence:** Limited; non-random sample. The median and distribution have not been independently recalculated here.
 
-**Sources and version:** December 2026 London Church Index; Brierley, Capital Growth (2013). [Reported attendance and sources](https://github.com/Freddylaw17/london/blob/main/data/attendance_reported.json) · [Independent historical research](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** December 2026 London Church Index; Brierley, Capital Growth (2013). [Reported attendance and sources](https://github.com/Freddylaw17/london/blob/main/data/attendance_reported.json) · [Independent historical research](https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/churchgoing-in-london-the-statistical-record-1830s-to-present/4FAC9F14C72A092ABF925AD00D7E2E00) · [Method](https://churchmaps.org/london/methodology/).
 
 ## Implications for mission
 
@@ -287,7 +287,7 @@ The baseline is one mapped worship place per 2,639 Census 2021 residents. The br
 
 **Evidence:** Model-dependent. Existing borough-profile checks compare stored scenario totals with the briefing; independent reconstruction is outstanding.
 
-**Sources and version:** Census 2021, London Church Index, GLA 2024-based housing-led projections; December 2026 briefing. [GLA projections](https://data.london.gov.uk/dataset/housing-led-population-projections-2zp76) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** Census 2021, London Church Index, GLA 2024-based housing-led projections; December 2026 briefing. [GLA projections](https://data.london.gov.uk/dataset/housing-led-population-projections-2zp76) · [Method](https://churchmaps.org/london/methodology/).
 
 ### Several church traditions have a smaller share of records in higher-ranked wards
 
@@ -309,7 +309,7 @@ The briefing also identifies 35 wards for further exploration across seven lense
 
 **Evidence:** Model-dependent; shares and watch-list selection are reported in the briefing, not independently replicated.
 
-**Sources and version:** London Church Index and ward Gap Index, December 2026. [Borough profiles and watch lists](https://churchmaps.org/london/borough/) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** London Church Index and ward Gap Index, December 2026. [Borough profiles and watch lists](https://churchmaps.org/london/borough/) · [Method](https://churchmaps.org/london/methodology/).
 
 ### The findings are useful when their limits remain visible
 
@@ -329,11 +329,11 @@ The location test used approximate ward centres. The repository also documents t
 
 **Evidence:** Mixed; official statistics can be checked externally, but the directory and models have not received a full independent audit.
 
-**Sources and version:** ONS Census 2021 and ChurchMaps project checks, December 2026. [ONS statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Known issues and checks](https://github.com/Freddylaw17/london/blob/main/README.md) · [Method](https://github.com/Freddylaw17/london/blob/main/data/about.json).
+**Sources and version:** ONS Census 2021 and ChurchMaps project checks, December 2026. [ONS statistics](https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021) · [Known issues and checks](https://github.com/Freddylaw17/london/blob/main/README.md) · [Method](https://churchmaps.org/london/methodology/).
 
 ## Sources, methods and citation
 
-[Method and sources](https://github.com/Freddylaw17/london/blob/main/data/about.json) · [Existing build checks and research code](https://github.com/Freddylaw17/london/blob/main/scripts/findings_page.py) · [Data and citations](https://churchmaps.org/research/#london) · [Church data CSV](https://churchmaps.org/london/data/churches.csv) · [Ward data CSV](https://churchmaps.org/london/data/wards.csv).
+[Method and sources](https://churchmaps.org/london/methodology/) · [Existing build checks and research code](https://github.com/Freddylaw17/london/blob/main/scripts/findings_page.py) · [Data and citations](https://churchmaps.org/research/#london) · [Church data CSV](https://churchmaps.org/london/data/churches.csv) · [Ward data CSV](https://churchmaps.org/london/data/wards.csv).
 
 The [Zenodo deposit](https://doi.org/10.5281/zenodo.25258058) is a separate aggregate archive; check its version and scope before using it as evidence for an individual finding.
 

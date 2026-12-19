@@ -1880,19 +1880,7 @@ function update(redrawMap=true){
 }
 $('#borback').onclick=()=>{S.f.bor='';update();setTimeout(()=>{map.invalidateSize();map.fitBounds(bLayer.getBounds(),{padding:[10,10]})},60)};
 $('#about')&&0;
-$('#aboutIn').innerHTML='<p><a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></p>'+(META.about||'')+`<h3 id="rankmethod">How churches are ranked (changed 26 Nov 2026)</h3>
-<p>Churches are now ranked by their <b>average yearly spending over their last three years of filed accounts</b>, not by one year alone. A single year can be pushed up by one-off costs such as a building project or major repairs, which says little about the size of a church. For example, St George's Tufnell Park spent about £1.04m in 2025 but £140k–£210k a year before that; its rank now reflects the three-year average.</p>
-<p>The average uses the last three years the church has filed with the Charity Commission, ending with its latest filed year. Years with nothing filed are left out. Churches registered for less than three years are averaged over the years they have. Each church's details show the average, the years it covers and the latest year's spending. "Annual spend" filters and bands still use the latest year.</p>
-<h3 id="attmethod">Sunday attendance: published figures only (changed 10 Dec 2026)</h3>
-<p>A church's details show a Sunday attendance figure only where the church itself has published one. All other churches show "not published".</p>
-<ul>
-<li><b>Published</b> (224 churches): the number the church itself gave, word for word, almost always in the trustees' report filed with its accounts. The year, the definition (for example Sunday all ages, or weekly) and a link to the source are shown. Four figures come from a 2016 study of London megachurches and are marked as such.</li>
-<li><b>Not published</b> (all other churches): we found no figure from the church. No estimate is shown.</li>
-</ul>
-<p><b>Why the estimates were taken down.</b> From 26 November to 10 December 2026 this map also showed an estimate for about 1,960 churches, worked out from each church's income or donations. We removed them, from the map and from the data files, for three reasons. First, an estimate is our guess about a named church, shown next to facts the church or a public body has published; a reader cannot easily tell them apart. Second, about one church in five had a real figure outside the range we showed. Third, the error was not even: in the Pentecostal churches we could check the estimate came out about a quarter too low, and most of the churches the method learned from were Church of England (148 of 224). A wrong figure for a named church is unfair to that church and its leaders.</p>
-<p><b>To compare churches by size,</b> use the Annual income and Annual spend filters. These come from the accounts each church files with the Charity Commission. Income is not attendance: endowments, property and nurseries raise it.</p>
-<p><b>From a church?</b> Use "Send us your figure" on your church's card, or "Suggest a correction". Please say what is counted (for example Sunday, all ages) and the year. A figure from the church always replaces what is shown.</p>
-`;
+$('#aboutIn').innerHTML='<p><a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></p>'+(META.about||'');
 document.addEventListener('click',e=>{
   if(e.target.closest('#more')){S.lim+=400;S.keepLim=true;renderList(S.rows);return}
   const t=e.target.closest('[data-s],[data-k],[data-n],[data-c],[data-copy],.close,.lgtog');if(!t)return;

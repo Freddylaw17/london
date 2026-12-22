@@ -1799,7 +1799,7 @@ function dhist(d){if(!d.don_hist)return '';const f=x=>x==null?'–':'£'+Math.ro
 
 function attBand(d){const a=d.att;if(!a||a.t!=='Reported')return 'Not published';return (ABANDS.find(b=>a.mid>=b[1]&&a.mid<b[2])||['Not published'])[0]}
 function attType(d){const a=d.att;return a&&a.t==='Reported'?'Published by the church':'Not published'}
-function attline(d){const a=d.att,N=x=>Number(x).toLocaleString('en-GB'),M=`<a href="#" onclick="setView('about');setTimeout(()=>{const e=document.getElementById('attmethod');e&&e.scrollIntoView()},80);return false">About these figures</a>`;
+function attline(d){const a=d.att,N=x=>Number(x).toLocaleString('en-GB'),M=`<a href="#" onclick="setView('about');setTimeout(()=>{const e=document.getElementById('attmethod');if(e){const d=e.closest('details');if(d)d.open=true;e.scrollIntoView()}},80);return false">About these figures</a>`;
  if(a&&a.t==='Reported')return `<div class="att"><div class="atn">Sunday attendance: <b>${a.lo?N(a.lo)+'–'+N(a.hi):N(a.mid)}</b> <span class="atg rep">Reported</span></div><div class="ats">${esc(a.def)}${a.yr?', '+esc(a.yr):''} · ${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.src)}</a>`:esc(a.src)}${/multi/.test(a.fl||'')?' · covers more than one site':''}${/scope|other/.test(a.fl||'')?' · may include online or other services':''}${/2016/.test(a.fl||'')?' · from a 2016 report':''}</div></div>`;
  return `<div class="att attnp"><div class="ats">Sunday attendance: not published by this church. From this church? <a href="${fbUrl(d.n,d.name)}" target="_blank" rel="noopener">Send us your figure</a>. ${M}</div></div>`}
 /* the first thing on a church card: where it meets, when, in what language, and its own site */
@@ -1887,19 +1887,7 @@ function update(redrawMap=true){
 }
 $('#borback').onclick=()=>{S.f.bor='';update();setTimeout(()=>{map.invalidateSize();map.fitBounds(bLayer.getBounds(),{padding:[10,10]})},60)};
 $('#about')&&0;
-$('#aboutIn').innerHTML='<p><a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></p>'+(META.about||'')+`<h3 id="rankmethod">How churches are ranked (changed 26 Nov 2026)</h3>
-<p>Churches are now ranked by their <b>average yearly spending over their last three years of filed accounts</b>, not by one year alone. A single year can be pushed up by one-off costs such as a building project or major repairs, which says little about the size of a church. For example, St George's Tufnell Park spent about £1.04m in 2025 but £140k–£210k a year before that; its rank now reflects the three-year average.</p>
-<p>The average uses the last three years the church has filed with the Charity Commission, ending with its latest filed year. Years with nothing filed are left out. Churches registered for less than three years are averaged over the years they have. Each church's details show the average, the years it covers and the latest year's spending. "Annual spend" filters and bands still use the latest year.</p>
-<h3 id="attmethod">Sunday attendance: published figures only (changed 10 Dec 2026)</h3>
-<p>A church's details show a Sunday attendance figure only where the church itself has published one. All other churches show "not published".</p>
-<ul>
-<li><b>Published</b> (224 churches): the number the church itself gave, word for word, almost always in the trustees' report filed with its accounts. The year, the definition (for example Sunday all ages, or weekly) and a link to the source are shown. Four figures come from a 2016 study of London megachurches and are marked as such.</li>
-<li><b>Not published</b> (all other churches): we found no figure from the church. No estimate is shown.</li>
-</ul>
-<p><b>Why the estimates were taken down.</b> From 26 November to 10 December 2026 this map also showed an estimate for about 1,960 churches, worked out from each church's income or donations. We removed them, from the map and from the data files, for three reasons. First, an estimate is our guess about a named church, shown next to facts the church or a public body has published; a reader cannot easily tell them apart. Second, about one church in five had a real figure outside the range we showed. Third, the error was not even: in the Pentecostal churches we could check the estimate came out about a quarter too low, and most of the churches the method learned from were Church of England (148 of 224). A wrong figure for a named church is unfair to that church and its leaders.</p>
-<p><b>To compare churches by size,</b> use the Annual income and Annual spend filters. These come from the accounts each church files with the Charity Commission. Income is not attendance: endowments, property and nurseries raise it.</p>
-<p><b>From a church?</b> Use "Send us your figure" on your church's card, or "Suggest a correction". Please say what is counted (for example Sunday, all ages) and the year. A figure from the church always replaces what is shown.</p>
-`;
+$('#aboutIn').innerHTML='<p><a href="https://churchmaps.org/research/#london" target="_blank" rel="noopener">Cite this map, download data and check versions</a></p>'+(META.about||'');
 document.addEventListener('click',e=>{
   if(e.target.closest('#more')){S.lim+=400;S.keepLim=true;renderList(S.rows);return}
   const t=e.target.closest('[data-s],[data-k],[data-n],[data-c],[data-copy],.close,.lgtog');if(!t)return;
@@ -2518,7 +2506,7 @@ function legendExtras(){const el=$1('#wlegend');if(!el)return;let dk=el.querySel
 document.addEventListener('click',e=>{if(e.target.closest('#uxwmoff')){const s=$1('#wm');if(s){s.value='off';s.dispatchEvent(new Event('change',{bubbles:true}))}return}
   if(e.target.closest('#uxwm2off')){const s2=$1('#wm2');if(s2){s2.value='';s2.dispatchEvent(new Event('change',{bubbles:true}))}return}
   if(e.target.closest('#uxwmb')){openPick();return}
-  if(e.target.closest('[data-uxm]')){e.preventDefault();setView('about');setTimeout(()=>{const h=[...document.querySelectorAll('#aboutIn h3')].find(x=>/Gap Index works/.test(x.textContent));h&&h.scrollIntoView()},80)}});
+  if(e.target.closest('[data-uxm]')){e.preventDefault();setView('about');setTimeout(()=>{const h=document.getElementById('gapmethod');if(h){const d=h.closest('details');if(d)d.open=true;h.scrollIntoView()}},80)}});
 /* layer legend mirrored onto the map */
 const xleg=$1('#xleg');function mirrorX(){if(!xleg)return;const h=xleg.innerHTML.trim();xlBox.innerHTML=h;xlBox.hidden=!h||S.view!=='map'}
 if(xleg)new MutationObserver(mirrorX).observe(xleg,{childList:true,subtree:true,characterData:true});
@@ -2749,10 +2737,10 @@ function gapDraw(){const on=$1('#xgap')&&$1('#xgap').checked;if(!GAP)return;
  xLegend()}
 {const el=$1('#xgap');if(el)el.addEventListener('change',gapDraw)}
 {const _xl=xLegend;xLegend=function(){_xl.apply(this,arguments);if($1('#xgap')&&$1('#xgap').checked&&GAP){const x=$1('#xleg');const s='<span class="uxsym"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><rect x="1" y="1" width="12" height="8" fill="#17192a" fill-opacity=".55"/></svg></span>';
-  x.innerHTML=(x.innerHTML?x.innerHTML+'<br>':'')+`<b>Far from a church</b> ${s}homes more than 1 km (about 15 minutes’ walk) from a confirmed church: about ${N(GAP.res)} residents, ${GAP.pct}% of London`}}}
+  x.innerHTML=(x.innerHTML?x.innerHTML+'<br>':'')+`<b>Far from a church</b> ${s}homes more than 1 km in a straight line from a mapped worship place: about ${N(GAP.res)} residents, ${GAP.pct}% of London`}}}
 /* the same figure for each ward, as a measure */
 if(D3.wgap){WD.forEach(w=>{w.gapr=D3.wgap[w.c]??0});
- WM.gapr={hi:1,short:'far from a church',g:'Churches',label:'Residents more than 15 minutes’ walk from a confirmed church, %',key:w=>w.gapr,f:v=>v.toFixed(1)+'%',brk:[0.1,5,20,50],brk8:[0.1,2,5,10,20,35,50],src:'Share of the ward’s residents (Census 2021, by LSOA) living more than 1 km in a straight line from a confirmed church. LSOA residents are spread evenly over their area on a 100 m grid; areas with fewer than 1,500 people per km² (parks, industry) are not drawn on the map layer.'};
+ WM.gapr={hi:1,short:'far from a church',g:'Churches',label:'Residents more than 1 km straight-line from a mapped worship place, %',key:w=>w.gapr,f:v=>v.toFixed(1)+'%',brk:[0.1,5,20,50],brk8:[0.1,2,5,10,20,35,50],src:'Share of the ward’s residents (Census 2021, by LSOA) living more than 1 km in a straight line from a confirmed church. LSOA residents are spread evenly over their area on a 100 m grid; areas with fewer than 1,500 people per km² (parks, industry) are not drawn on the map layer.'};
  const og=[...$1('#wm').querySelectorAll('optgroup')].find(g=>g.label==='Churches');if(og)og.insertAdjacentHTML('beforeend','<option value="gapr">'+escH(WM.gapr.label)+'</option>')}
 
 /* ===== L4: wards or boroughs ===== */

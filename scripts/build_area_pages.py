@@ -68,7 +68,7 @@ def page(title, desc, url, body, ld):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Church Maps">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ChurchMaps">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="https://churchmaps.org/london.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -117,14 +117,14 @@ def build():
                 f"{v['per10k']:.1f} churches per 10,000 people, {den_txt} London's {nb} boroughs. "
                 f"{v['chr']:.0f}% of residents said they were Christian in 2021, down from {v['chr01']:.0f}% in 2001. "
                 f"On the Church Presence Gap Index it ranks {ordinal(v['rk_idx'])} of {nb} (1 = biggest gap).")
-        title = f"Churches in {b}, London: {num(v['pts'])} churches, {len(v['ws'])} wards | Church Maps"
+        title = f"Churches in {b}, London: {num(v['pts'])} churches, {len(v['ws'])} wards | ChurchMaps"
         top = sorted(v["ws"], key=lambda w: -w["widx"])[:5]
         tops = "".join(f"<li><a href=\"{BASE}#w{w['c']}\">{e(w['n'])}</a>: index {w['widx']:.1f}, "
                        f"rank {w['wrk']} of 684</li>" for w in top)
         trs = "".join(
             f"<tr><td><a href=\"{BASE}#c{quote(c['n'])}\">{e(c['name'])}</a></td><td>{e(c.get('denom_group') or '')}</td>"
             f"<td>{e(c.get('postcode') or '')}</td></tr>" for c in v["ch"])
-        body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">Church Maps</a> › <a href="{BASE}">London</a> › <a href="{BASE}borough/">Boroughs</a> › {e(b)}</nav>
+        body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{BASE}">London</a> › <a href="{BASE}borough/">Boroughs</a> › {e(b)}</nav>
 <h1>Churches in {e(b)}</h1>
 <p class="lead">{e(fact)}</p>
 <div class="kpi"><div><b>{num(v['pts'])}</b><span>churches on the map</span></div>
@@ -145,11 +145,11 @@ Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/l
 <div class="tw"><table><tr><th>Church</th><th>Tradition</th><th>Postcode</th></tr>{trs}</table></div>"""
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "url": url, "name": title, "description": fact, "inLanguage": "en", "dateModified": iso(updated()),
-             "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"},
+             "isPartOf": {"@type": "WebSite", "name": "ChurchMaps", "url": "https://churchmaps.org/"},
              "about": {"@type": "AdministrativeArea", "name": f"{b}, London"},
              "author": {"@type": "Person", "name": "Freddy Law", "url": "https://linktr.ee/freddylaw"}},
             {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Church Maps", "item": "https://churchmaps.org/"},
+                {"@type": "ListItem", "position": 1, "name": "ChurchMaps", "item": "https://churchmaps.org/"},
                 {"@type": "ListItem", "position": 2, "name": "London", "item": BASE},
                 {"@type": "ListItem", "position": 3, "name": "Boroughs", "item": f"{BASE}borough/"},
                 {"@type": "ListItem", "position": 4, "name": b, "item": url}]}]}
@@ -167,8 +167,8 @@ Method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/l
         f"<td>{num(B[b]['pop'])}</td><td>{B[b]['per10k']:.1f}</td><td>{B[b]['chr']:.0f}%</td>"
         f"<td>{B[b]['idx']:.1f} ({B[b]['rk_idx']})</td></tr>" for b in by_den)
     url = f"{BASE}borough/"
-    title = f"Churches in London's {nb} boroughs, ranked | Church Maps"
-    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">Church Maps</a> › <a href="{BASE}">London</a> › Boroughs</nav>
+    title = f"Churches in London's {nb} boroughs, ranked | ChurchMaps"
+    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{BASE}">London</a> › Boroughs</nav>
 <h1>Churches in London's {nb} boroughs</h1>
 <p class="lead">{e(fact)}</p>
 <p class="note">Ranked by churches per 10,000 people, fewest first: churches on the map ÷ Census 2021 residents × 10,000.
@@ -177,7 +177,7 @@ Christian share and the Gap Index are ward figures averaged, weighted by residen
 <p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}facts/">Key facts</a></p>
 <p class="note">Sources and method: <a href="https://github.com/Freddylaw17/london">github.com/Freddylaw17/london</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": fact,
-          "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"}}
+          "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "ChurchMaps", "url": "https://churchmaps.org/"}}
     out["borough/index.html"] = page(title, short(fact), url, body, ld)
     out["facts/index.html"] = facts(B, W, C, by_den, by_idx)
     out["findings/index.html"] = findings_page.build(page, e, BASE, iso(updated()))
@@ -246,11 +246,11 @@ def facts(B, W, C, by_den, by_idx):
          "of Deprivation 2025. The data is open under the ODbL; the method and code are on GitHub."),
     ]
     url = f"{BASE}facts/"
-    title = f"London churches: key facts and figures ({upd}) | Church Maps"
+    title = f"London churches: key facts and figures ({upd}) | ChurchMaps"
     desc = (f"{num(len(C))} churches in London's {nb} boroughs and {len(W)} wards. {lo[0]} has the fewest per person "
             f"({f1(lo[0])} per 10,000). {chr21:.1f}% of Londoners were Christian in 2021.")
     items = "".join(f"<h2>{e(q)}</h2><p>{e(a_)}</p>" for q, a_ in qa)
-    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">Church Maps</a> › <a href="{BASE}">London</a> › Key facts</nav>
+    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{BASE}">London</a> › Key facts</nav>
 <h1>London churches: key facts and figures</h1>
 <p class="note">Data updated {e(upd)}. Every figure on this page is computed from the map's open data.
 Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps.org/london, <a href="https://doi.org/10.5281/zenodo.25258058">doi:10.5281/zenodo.25258058</a>.</p>
@@ -258,7 +258,7 @@ Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps
 <p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}findings/">Findings: where the gaps are</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "url": url, "name": title, "description": desc, "inLanguage": "en",
-         "dateModified": iso(upd), "isPartOf": {"@type": "WebSite", "name": "Church Maps", "url": "https://churchmaps.org/"},
+         "dateModified": iso(upd), "isPartOf": {"@type": "WebSite", "name": "ChurchMaps", "url": "https://churchmaps.org/"},
          "author": {"@type": "Person", "name": "Freddy Law", "url": "https://linktr.ee/freddylaw"}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
                                              "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in qa]}]}

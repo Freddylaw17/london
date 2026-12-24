@@ -2,6 +2,7 @@
 
 ## 24 December 2026 (phone layout and accessibility)
 
+- The brand is now written as one word, "ChurchMaps", in page titles, share tags, the credit line and breadcrumbs (Freddy, 24 Dec 2026).
 - On a 360 px phone the page was 387 px wide, so it scrolled sideways and cut off the zoom control and the Export button. The control bar under the map now fits.
 - The small "rank" and "spend/yr" labels in the church list were too faint (contrast 4.0 to 1); they now pass WCAG AA.
 - A "Church Maps" link to the home page now leads the credit line, on phones and laptops.

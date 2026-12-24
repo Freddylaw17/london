@@ -29,6 +29,8 @@ GT = '<!-- Google tag --><script async src="https://www.googletagmanager.com/gta
 CF = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
       "data-cf-beacon='{\"token\": \"8e891e6416bf46d38b02eb0858897c32\"}'></script>")
 e = html.escape
+PERSON = {"@type": "Person", "@id": "https://churchmaps.org/about/#freddy-law", "name": "Freddy Law",
+          "url": "https://linktr.ee/freddylaw"}
 
 
 def slug(s):
@@ -59,7 +61,7 @@ h1{font-size:28px;line-height:1.25;margin:8px 0 4px}h2{font-size:20px;margin:28p
 .kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:#5d6278}.btn{display:inline-block;background:#3b2a8f;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;margin:6px 8px 6px 0}
 .btn.alt{background:#fff;color:#3b2a8f;border:1px solid #3b2a8f}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e8f0;vertical-align:top}th{background:#eef0f4}
-.note{font-size:14px;color:#5d6278}footer{margin-top:32px;font-size:14px;color:#5d6278}.tw{overflow-x:auto}.toc{font-size:15px;padding-left:22px}.toc li{margin:2px 0}"""
+.note{font-size:14px;color:#5d6278}footer{margin-top:32px;font-size:14px;color:#5d6278}.tw{overflow-x:auto}.toc{font-size:15px;padding-left:22px}.toc li{margin:2px 0}blockquote.quote{margin:8px 0;padding:10px 14px;background:#fff;border-left:4px solid #3b2a8f}"""
 
 
 def page(title, desc, url, body, ld):
@@ -203,6 +205,8 @@ def facts(B, W, C, by_den, by_idx):
     hi, hi2 = by_den[-1], by_den[-2]
     big = sorted(B, key=lambda b: -B[b]["pts"])[:3]
     g = by_idx[:3]
+    venues = sum(w["chc"] for w in W)   # confirmed worship locations: the basis of the home-page card rate
+    r_all, r_ven = len(C) / pop * 1e4, venues / pop * 1e4
     nochc = sum(1 for w in W if not w["chc"])
     nochc_unc = sum(1 for w in W if not w["chc"] and w["ch"])
     upd = updated()
@@ -210,7 +214,12 @@ def facts(B, W, C, by_den, by_idx):
     qa = [
         ("How many churches are there in London?",
          f"The London church map lists {num(len(C))} churches across London's {nb} boroughs and {len(W)} wards "
-         f"(data updated {upd})."),
+         f"(data updated {upd}). They meet at {num(venues)} confirmed worship locations. The difference is mostly "
+         f"churches that share a building, meet in a hired hall or a home, or whose meeting place could not be confirmed."),
+        ("How many churches per 10,000 residents does London have?",
+         f"{r_all:.2f} on all {num(len(C))} listed churches, or {r_ven:.2f} on the {num(venues)} confirmed worship "
+         f"locations (the figure on the ChurchMaps home page). Both use the Census 2021 population of {num(pop)}. "
+         f"The borough figures on this page use all listed churches."),
         ("Which London borough has the fewest churches per person?",
          f"{lo[0]}: {B[lo[0]]['pts']} churches for {num(B[lo[0]]['pop'])} residents, {f1(lo[0])} per 10,000 people. "
          f"Next are {lo[1]} ({f1(lo[1])}) and {lo[2]} ({f1(lo[2])})."),
@@ -220,7 +229,8 @@ def facts(B, W, C, by_den, by_idx):
         ("Which London borough has the most churches?",
          f"{big[0]} ({B[big[0]]['pts']}), then {big[1]} ({B[big[1]]['pts']}) and {big[2]} ({B[big[2]]['pts']})."),
         ("How many people are there for each church in London?",
-         f"About {num(round(pop / len(C), -1))}: {num(pop)} residents (Census 2021) and {num(len(C))} churches."),
+         f"About {num(round(pop / len(C), -1))}: {num(pop)} residents (Census 2021) and {num(len(C))} listed churches. "
+         f"Counting only the {num(venues)} confirmed worship locations, about {num(round(pop / venues, -1))}."),
         ("What share of Londoners are Christian?",
          f"{chr21:.1f}% said they were Christian in the 2021 Census, down from about {chr01:.0f}% in 2001 "
          f"(2001 figures re-estimated for today's ward boundaries)."),
@@ -245,6 +255,10 @@ def facts(B, W, C, by_den, by_idx):
          "church websites, the Census 2001, 2011 and 2021 (ONS), GLA population projections and the English Indices "
          "of Deprivation 2025. The data is open under the ODbL; the method and code are on GitHub."),
     ]
+    quote = (f"ChurchMaps' London map lists {num(len(C))} churches with a public source across London's {nb} boroughs "
+             f"({upd}), meeting at {num(venues)} confirmed worship locations: {r_ven:.2f} per 10,000 residents counting those locations, or "
+             f"{r_all:.2f} on all {num(len(C))} listed churches, using the Census 2021 population of {num(pop)}. "
+             f"Source: Freddy Law, 5000 London Churches and London Data, doi:10.5281/zenodo.25258058.")
     url = f"{BASE}facts/"
     title = f"London churches: key facts and figures ({upd}) | ChurchMaps"
     desc = (f"{num(len(C))} churches in London's {nb} boroughs and {len(W)} wards. {lo[0]} has the fewest per person "
@@ -254,12 +268,24 @@ def facts(B, W, C, by_den, by_idx):
 <h1>London churches: key facts and figures</h1>
 <p class="note">Data updated {e(upd)}. Every figure on this page is computed from the map's open data.
 Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps.org/london, <a href="https://doi.org/10.5281/zenodo.25258058">doi:10.5281/zenodo.25258058</a>.</p>
+<h2>How to quote these figures</h2>
+<blockquote class="quote">{e(quote)}</blockquote>
+<p class="note">Two rates, both correct: name the basis when you quote one. Why the counts differ: <a href="https://churchmaps.org/insights/counting-churches/">How many churches are there in a city?</a> · every city on one basis: <a href="https://churchmaps.org/compare/">Compare cities</a>.</p>
 {items}
 <p><a class="btn" href="{BASE}">Open the map</a><a class="btn alt" href="{BASE}findings/">Findings: where the gaps are</a><a class="btn alt" href="{BASE}borough/">All {nb} boroughs</a></p>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "url": url, "name": title, "description": desc, "inLanguage": "en",
          "dateModified": iso(upd), "isPartOf": {"@type": "WebSite", "name": "ChurchMaps", "url": "https://churchmaps.org/"},
-         "author": {"@type": "Person", "name": "Freddy Law", "url": "https://linktr.ee/freddylaw"}},
+         "author": PERSON, "mainEntity": {"@id": BASE + "#dataset"}},
+        {"@type": "Dataset", "@id": BASE + "#dataset", "name": "5000 London Churches and London Data",
+         "identifier": "https://doi.org/10.5281/zenodo.25258058", "url": BASE, "creator": PERSON,
+         "license": "https://opendatacommons.org/licenses/odbl/1-0/", "isAccessibleForFree": True,
+         "dateModified": iso(upd), "spatialCoverage": {"@type": "Place", "name": "Greater London, United Kingdom"},
+         "description": quote, "isPartOf": {"@id": "https://churchmaps.org/research/#catalog"},
+         "distribution": [{"@type": "DataDownload", "name": n, "encodingFormat": f, "contentUrl": BASE + "data/" + u}
+                          for n, f, u in (("Churches (CSV)", "text/csv", "churches.csv"),
+                                          ("Ward indicators (CSV)", "text/csv", "wards.csv"),
+                                          ("Church points (GeoJSON)", "application/geo+json", "churches_points.geojson"))]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
                                              "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in qa]}]}
     return page(title, desc, url, body, ld)

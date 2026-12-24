@@ -1,5 +1,13 @@
 # Changelog
 
+## 24 December 2026 (phone layout and accessibility)
+
+- On a 360 px phone the page was 387 px wide, so it scrolled sideways and cut off the zoom control and the Export button. The control bar under the map now fits.
+- The small "rank" and "spend/yr" labels in the church list were too faint (contrast 4.0 to 1); they now pass WCAG AA.
+- A "Church Maps" link to the home page now leads the credit line, on phones and laptops.
+- The Copy link button gives screen readers the same name that is shown on it (WCAG 2.5.3).
+- New check `tests/phone_a11y_check.js`, run on every push: page width at 360 and 390 px, cut-off button text, home link, axe-core WCAG 2.2 A and AA on phone and laptop.
+
 ## 11 December 2026 ("Export image": a map you can take into a meeting)
 
 - The dataset is archived on Zenodo with a DOI: [10.5281/zenodo.25258058](https://doi.org/10.5281/zenodo.25258058) (version 1.0.1). The DOI is in `CITATION.cff`, the README, the map's Dataset structured data and the citation line on the facts page.

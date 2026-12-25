@@ -61,7 +61,7 @@ h1{font-size:28px;line-height:1.25;margin:8px 0 4px}h2{font-size:20px;margin:28p
 .kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:#5d6278}.btn{display:inline-block;background:#3b2a8f;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;margin:6px 8px 6px 0}
 .btn.alt{background:#fff;color:#3b2a8f;border:1px solid #3b2a8f}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e8f0;vertical-align:top}th{background:#eef0f4}
-.note{font-size:14px;color:#5d6278}footer{margin-top:32px;font-size:14px;color:#5d6278}.tw{overflow-x:auto}.toc{font-size:15px;padding-left:22px}.toc li{margin:2px 0}blockquote.quote{margin:8px 0;padding:10px 14px;background:#fff;border-left:4px solid #3b2a8f}"""
+.note{font-size:14px;color:#5d6278}footer{margin-top:32px;font-size:14px;color:#5d6278}.tw{overflow-x:auto}.toc{font-size:15px;padding-left:22px}.toc li{margin:2px 0}blockquote.quote{overflow-wrap:anywhere;margin:8px 0;padding:10px 14px;background:#fff;border-left:4px solid #3b2a8f}"""
 
 
 def page(title, desc, url, body, ld):
@@ -182,6 +182,8 @@ Christian share and the Gap Index are ward figures averaged, weighted by residen
           "inLanguage": "en", "dateModified": iso(updated()), "isPartOf": {"@type": "WebSite", "name": "ChurchMaps", "url": "https://churchmaps.org/"}}
     out["borough/index.html"] = page(title, short(fact), url, body, ld)
     out["facts/index.html"] = facts(B, W, C, by_den, by_idx)
+    out["insights/boroughs/index.html"] = insight_boroughs(B, W, C)
+    out["insights/languages/index.html"] = insight_languages(C)
     out["findings/index.html"] = findings_page.build(page, e, BASE, iso(updated()))
     return out
 
@@ -289,6 +291,158 @@ Please cite: Freddy Law, <i>5000 London Churches and London Data</i>, churchmaps
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
                                              "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in qa]}]}
     return page(title, desc, url, body, ld)
+
+
+INS = "https://churchmaps.org/insights/"
+PUB = "2026-12-24"   # first publication of the London insight articles
+
+
+def ins_ld(url, headline, desc, upd, about):
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "@id": url + "#article", "headline": headline, "description": desc, "url": url,
+         "inLanguage": "en", "datePublished": PUB, "dateModified": max(PUB, iso(upd)), "author": PERSON,
+         "publisher": {"@type": "WebSite", "name": "ChurchMaps", "url": "https://churchmaps.org/"},
+         "isPartOf": {"@id": INS + "#hub"}, "isBasedOn": {"@id": BASE + "#dataset"},
+         "about": about, "license": "https://opendatacommons.org/licenses/odbl/1-0/"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ChurchMaps", "item": "https://churchmaps.org/"},
+            {"@type": "ListItem", "position": 2, "name": "Insights", "item": INS},
+            {"@type": "ListItem", "position": 3, "name": headline, "item": url}]}]}
+
+
+def ins_cite(headline, url, upd):
+    return (f"<h2>How to cite</h2><blockquote class=\"quote\">Freddy Law, \u201c{e(headline)}\u201d, ChurchMaps "
+            f"({max(PUB, iso(upd))[:4]}). {url}. Data: 5000 London Churches and London Data, "
+            f"doi:10.5281/zenodo.25258058.</blockquote>")
+
+
+def ranks(vals):
+    """1 = smallest; ties share the mean rank."""
+    order = sorted(range(len(vals)), key=lambda i: vals[i])
+    r = [0.0] * len(vals)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and vals[order[j + 1]] == vals[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return r
+
+
+def spearman(a, b):
+    ra, rb = ranks(a), ranks(b)
+    n = len(a)
+    ma, mb = sum(ra) / n, sum(rb) / n
+    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    return cov / (sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb)) ** 0.5
+
+
+def insight_boroughs(B, W, C):
+    """Boroughs on both bases: all listed churches and confirmed worship locations."""
+    upd = updated()
+    url = BASE + "insights/boroughs/"
+    rows = []
+    for b, v in B.items():
+        rows.append(dict(b=b, pop=v["pop"], pts=v["pts"], chc=v["chc"], r_all=v["pts"] / v["pop"] * 1e4,
+                         r_ven=v["chc"] / v["pop"] * 1e4))
+    nb = len(rows)
+    rest = [r for r in rows if r["b"] != "City of London"]
+    lo_a = min(rest, key=lambda r: r["r_all"]); lo_v = min(rest, key=lambda r: r["r_ven"])
+    hi_a = max(rest, key=lambda r: r["r_all"]); hi_v = max(rest, key=lambda r: r["r_ven"])
+    rho = spearman([r["r_all"] for r in rows], [r["r_ven"] for r in rows])
+    ra, rv = ranks([r["r_all"] for r in rows]), ranks([r["r_ven"] for r in rows])
+    for r, x, y in zip(rows, ra, rv):
+        r["rk_a"], r["rk_v"] = x, y
+    bottom5 = lambda k: {r["b"] for r in sorted(rest, key=lambda r: r[k])[:5]}
+    both = sorted(bottom5("r_all") & bottom5("r_ven"))
+    moved = max(rows, key=lambda r: abs(r["rk_a"] - r["rk_v"]))
+    headline = "Which London boroughs have the fewest churches per resident?"
+    desc = (f"All {nb} London boroughs on two bases: every listed church, and confirmed worship locations only. "
+            f"{lo_a['b']} has the fewest listed churches per resident; {lo_v['b']} the fewest worship locations.")
+    quote = (f"Of London's {nb} boroughs, leaving out the City of London, {lo_a['b']} has the fewest listed churches per "
+             f"resident ({lo_a['r_all']:.1f} per 10,000) and {lo_v['b']} the fewest confirmed worship locations "
+             f"({lo_v['r_ven']:.1f} per 10,000), using Census 2021 residents (ChurchMaps London map, {upd}).")
+    fmt_rk = lambda x: f"{x:g}"
+    trs = "".join(
+        f"<tr><th scope=\"row\"><a href=\"{BASE}borough/{slug(r['b'])}/\">{e(r['b'])}</a></th>"
+        f"<td class=\"n\">{num(r['pop'])}</td><td class=\"n\">{num(r['pts'])}</td><td class=\"n\">{r['r_all']:.1f}</td>"
+        f"<td class=\"n\">{fmt_rk(r['rk_a'])}</td><td class=\"n\">{num(r['chc'])}</td><td class=\"n\">{r['r_ven']:.1f}</td>"
+        f"<td class=\"n\">{fmt_rk(r['rk_v'])}</td></tr>" for r in sorted(rows, key=lambda r: r["r_all"]))
+    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{INS}">Insights</a> › London boroughs</nav>
+<h1>{e(headline)}</h1>
+<p class="lead">Every London borough on two bases: all the churches on the London list, and only the places where worship is confirmed to happen. The two answers mostly agree, and where they differ, the difference says something about how churches in that borough meet.</p>
+<h2>How to quote this page</h2>
+<blockquote class="quote">{e(quote)}</blockquote>
+<h2>What the figures show</h2>
+<ul>
+<li><strong>The two bases rank the boroughs in much the same order</strong> (Spearman rank correlation {rho:.2f} across the {nb} boroughs).</li>
+<li><strong>{e(', '.join(both[:-1]) + ' and ' + both[-1] if len(both) > 1 else (both[0] if both else 'No borough'))}</strong> {'are' if len(both) > 1 else 'is'} among the five lowest on both bases (the City of London left out).</li>
+<li><strong>The most listed churches per resident</strong>, outside the City of London: {e(hi_a['b'])} ({hi_a['r_all']:.1f} per 10,000). <strong>The most worship locations per resident</strong>: {e(hi_v['b'])} ({hi_v['r_ven']:.1f}).</li>
+<li><strong>The biggest change of rank</strong> between the two bases is {e(moved['b'])}: {fmt_rk(moved['rk_a'])} on listed churches, {fmt_rk(moved['rk_v'])} on worship locations (1 = fewest). A large gap usually means many churches without a building of their own, or many sharing one.</li>
+<li>The City of London has very few residents, so its rates ({rows[[r['b'] for r in rows].index('City of London')]['r_all']:.1f} and {rows[[r['b'] for r in rows].index('City of London')]['r_ven']:.1f}) are not comparable with the other boroughs.</li>
+</ul>
+<h2>All {nb} boroughs</h2>
+<div class="tw"><table><thead><tr><th>Borough</th><th>Residents (Census 2021)</th><th>Listed churches</th><th>Per 10,000</th><th>Rank</th><th>Confirmed worship locations</th><th>Per 10,000</th><th>Rank</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="note">Rank 1 = fewest per resident. Listed churches are placed in a borough by their address or, when no meeting place is known, by their registered address. Worship locations are counted in the ward where worship is confirmed; several churches can share one.</p>
+<h2>Limits</h2>
+<p>No list holds every congregation. Churches in homes, hired halls and other languages are the most often missed, and a borough with many of them will look thinner than it is. Use these figures to choose where to ask, then talk to the churches already there. Every figure can be checked in the <a href="{BASE}data/churches.csv">churches</a> and <a href="{BASE}data/wards.csv">wards</a> files; why the two counts differ is explained in <a href="{INS}counting-churches/">How many churches are there in a city?</a></p>
+{ins_cite(headline, url, upd)}
+<p><a class="btn" href="{BASE}">Open the London map</a><a class="btn alt" href="{BASE}borough/">Borough pages</a><a class="btn alt" href="{INS}">More insights</a></p>"""
+    return page(headline + " | ChurchMaps", short(desc), url, body,
+                ins_ld(url, headline, desc, upd, [{"@type": "Place", "name": "London"}, {"@type": "Thing", "name": "Church density"}]))
+
+
+def insight_languages(C):
+    """Census 2021 main languages against churches whose records name that language."""
+    upd = updated()
+    url = BASE + "insights/languages/"
+    LR = json.loads((ROOT / "data/ward_languages.json").read_text(encoding="utf-8"))["rows"]
+    sp, ch = {}, {}
+    for _b, lang, n, _pct, c in LR:
+        sp[lang] = sp.get(lang, 0) + n
+        ch[lang] = ch.get(lang, 0) + c
+    tagged = sum(1 for c in C if any(l != "English" for l in (c.get("languages") or [])))
+    share = tagged / len(C)
+    L = sorted(sp, key=lambda l: -sp[l])
+    none = [l for l in L if not ch[l]]
+    few = sorted([l for l in L if ch[l]], key=lambda l: -sp[l] / ch[l])[:3]
+    best = sorted([l for l in L if ch[l]], key=lambda l: sp[l] / ch[l])[:3]
+    headline = "Which languages spoken in London have the fewest churches named for them?"
+    desc = (f"{len(L)} languages most spoken at home in London (Census 2021) against the churches whose records name "
+            f"each language. Only {share:.1%} of church records name a language other than English, so read every zero as a question.")
+    quote = (f"Of the {len(L)} main languages other than English recorded for London in the 2021 Census, "
+             f"{len(none)} have no church on the ChurchMaps London list whose record names that language, among them "
+             f"{none[0]} ({num(sp[none[0]])} speakers). Only {num(tagged)} of {num(len(C))} church records name a language other than English "
+             f"(ChurchMaps London map, {upd}).")
+    trs = "".join(f"<tr><th scope=\"row\">{e(l)}</th><td class=\"n\">{num(sp[l])}</td><td class=\"n\">{ch[l]}</td>"
+                  f"<td class=\"n\">{num(round(sp[l] / ch[l])) if ch[l] else '–'}</td></tr>" for l in L)
+    body = f"""<nav class="crumbs"><a href="https://churchmaps.org/">ChurchMaps</a> › <a href="{INS}">Insights</a> › London languages</nav>
+<h1>{e(headline)}</h1>
+<p class="lead">London residents speak hundreds of languages at home. This page sets the {len(L)} most spoken after English beside the churches on the London list whose records name that language. It shows where the list is silent, which is not always where churches are missing.</p>
+<h2>How to quote this page</h2>
+<blockquote class="quote">{e(quote)}</blockquote>
+<h2>Read this first</h2>
+<ul>
+<li><strong>Most church records name no language other than English.</strong> Only {num(tagged)} of the {num(len(C))} churches ({share:.1%}) name one, taken from directories, charity registers and church websites. Many migrant congregations, and many parishes that hold services in other languages, have none in their record.</li>
+<li><strong>A zero means “no record names it”, not “no church”.</strong> Catholic and Orthodox parishes, for example, are often listed without the languages their services are held in. Treat a zero or a low count as a question to ask, not a finding to announce.</li>
+<li>Speakers are residents whose main language is that language (Census 2021, all boroughs added together).</li>
+</ul>
+<h2>What the figures show</h2>
+<ul>
+<li><strong>No church record names</strong> {e(', '.join(none[:-1]) + ' or ' + none[-1] if len(none) > 1 else ''.join(none))}.</li>
+<li><strong>Most speakers for each church that names the language:</strong> {e('; '.join(f'{l} ({num(round(sp[l] / ch[l]))} speakers per church, {ch[l]} church{"es" if ch[l] != 1 else ""})' for l in few))}.</li>
+<li><strong>Fewest speakers for each such church:</strong> {e('; '.join(f'{l} ({num(round(sp[l] / ch[l]))} per church, {ch[l]} churches)' for l in best))}. Churches serving these communities often publish the language they worship in.</li>
+</ul>
+<h2>All {len(L)} languages</h2>
+<div class="tw"><table><thead><tr><th>Main language</th><th>Speakers (Census 2021)</th><th>Churches naming it</th><th>Speakers per church</th></tr></thead><tbody>{trs}</tbody></table></div>
+<h2>What to do with this</h2>
+<p>If you serve one of these communities, ask which congregations already worship in its language and whether they appear in any public list. A church that adds its language to its website or to its denomination's directory will be found by the next update. Corrections can be sent from the <a href="{BASE}">London map</a>.</p>
+{ins_cite(headline, url, upd)}
+<p><a class="btn" href="{BASE}">Open the London map</a><a class="btn alt" href="{BASE}findings/">London findings</a><a class="btn alt" href="{INS}">More insights</a></p>"""
+    return page(headline + " | ChurchMaps", short(desc), url, body,
+                ins_ld(url, headline, desc, upd, [{"@type": "Place", "name": "London"}, {"@type": "Thing", "name": "Languages of worship"}]))
 
 
 def iso(d):

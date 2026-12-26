@@ -477,6 +477,10 @@ def home_page(root, date):
 def main():
     pages = build()
     pages["index.html"] = home_page(ROOT, iso(updated()))
+    # every page carries the ChurchMaps brand look (scripts/brand_look.py), so --check compares the branded page
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import brand_look
+    pages = {rel: brand_look.apply(txt) for rel, txt in pages.items()}
     check = "--check" in sys.argv
     bad = []
     for rel, txt in pages.items():

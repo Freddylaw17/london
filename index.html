@@ -670,19 +670,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 /* Layout: ledger sidebar on the left (counters, filters, ranked list), borough map on the right, detail card floats over the map. */
 :root{
-  --bg:#eef0f4; --panel:#fbfbfd; --ink:#17192a; --muted:#5d6278; --line:#d9dce6; --soft:#e5e8f0;
-  --accent:#3b2a8c; --accent-ink:#ffffff; --accent-soft:#e7e3f7;
+  --bg:#F7F6EF; --panel:#fbfbfd; --ink:#10263F; --muted:#455C72; --line:#D5DCE3; --soft:#e5e8f0;
+  --accent:#1D426F; --accent-ink:#ffffff; --accent-soft:#e7e3f7;
   --land:#dfe3ec; --land-line:#ffffff; --land-hover:#cfd5e3; --water:#c9d6e6;
   --pos:#1d7a4f; --neg:#b23a3a; --warn:#a86a00;
-  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display:"Lora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --shadow:0 10px 30px rgba(23,25,42,.14);
-  --c1:#3b2a8c; --c2:#0f7c86; --c3:#c0472f; --c4:#d19a00; --c5:#2f6fd1; --c6:#7d3c98; --c7:#2e8b3d; --c8:#c2448a; --c9:#7a5c3e; --c10:#5b6a7a; --c11:#111827; --c12:#d9730d; --c13:#6b8e23; --c14:#8b1e3f; --c15:#1f9e89; --c16:#9c6b00; --c17:#9aa3ad;
+  --c1:#1D426F; --c2:#0f7c86; --c3:#c0472f; --c4:#d19a00; --c5:#2f6fd1; --c6:#7d3c98; --c7:#2e8b3d; --c8:#c2448a; --c9:#7a5c3e; --c10:#5b6a7a; --c11:#111827; --c12:#d9730d; --c13:#6b8e23; --c14:#8b1e3f; --c15:#1f9e89; --c16:#9c6b00; --c17:#9aa3ad;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#12131c; --panel:#1a1c28; --ink:#eceef6; --muted:#a2a7bd; --line:#2d3042; --soft:#24273a;
-  --accent:#b9a8ff; --accent-ink:#17142e; --accent-soft:#2c2650;
+  --accent:#A9C8EC; --accent-ink:#10263F; --accent-soft:#1D3A5C;
   --land:#262a3b; --land-line:#12131c; --land-hover:#323750; --water:#1b2638;
   --pos:#5fd39a; --neg:#ff8a80; --warn:#f2c14e;
   --shadow:0 10px 30px rgba(0,0,0,.5);
@@ -690,7 +690,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12131c; --panel:#1a1c28; --ink:#eceef6; --muted:#a2a7bd; --line:#2d3042; --soft:#24273a;
-  --accent:#b9a8ff; --accent-ink:#17142e; --accent-soft:#2c2650;
+  --accent:#A9C8EC; --accent-ink:#10263F; --accent-soft:#1D3A5C;
   --land:#262a3b; --land-line:#12131c; --land-hover:#323750; --water:#1b2638;
   --pos:#5fd39a; --neg:#ff8a80; --warn:#f2c14e;
   --shadow:0 10px 30px rgba(0,0,0,.5);
@@ -980,8 +980,8 @@ body{margin:0}
 @media (min-width:821px){.shell:not(.sidefold) .tablewrap{padding-left:34px}}
 .xhe{background:none;border:0}.xhe span{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;color:#fff;font:600 var(--fs-1) var(--f-body);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .xfut{background:none;border:0}.xfut span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:3px dashed;background:#fff;font:800 var(--fs-2)/1 var(--f-body)}
-.xfut em{position:absolute;left:26px;top:2px;white-space:nowrap;font:600 var(--fs-1) var(--f-body);font-style:normal;color:#17192a;background:rgba(255,255,255,.85);padding:1px 4px;border-radius:4px}
-.xpop{font-family:var(--f-body);font-size:var(--fs-2);line-height:1.4}.xpop p{margin:6px 0}.xpop .src{font-size:var(--fs-1);color:#5d6278}.xbad{display:inline-block;background:#b23a3a;color:#fff;border-radius:999px;padding:0 8px;font-size:var(--fs-1);margin:3px 0}
+.xfut em{position:absolute;left:26px;top:2px;white-space:nowrap;font:600 var(--fs-1) var(--f-body);font-style:normal;color:#10263F;background:rgba(255,255,255,.85);padding:1px 4px;border-radius:4px}
+.xpop{font-family:var(--f-body);font-size:var(--fs-2);line-height:1.4}.xpop p{margin:6px 0}.xpop .src{font-size:var(--fs-1);color:#455C72}.xbad{display:inline-block;background:#b23a3a;color:#fff;border-radius:999px;padding:0 8px;font-size:var(--fs-1);margin:3px 0}
 .xdot{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 6px}
 #xleg{line-height:1.6}
 .shell.sat #map{background:#1b2430}
@@ -1296,7 +1296,7 @@ body{margin:0}
   .ldx .listhead .xbtn{padding:4px 8px;min-height:32px}
 }
 
-.ldx mark{background:#ffe58a;color:#17192a}
+.ldx mark{background:#ffe58a;color:#10263F}
 .ldx .uxfind .about-in h3{font-size:var(--fs-3)!important}
 .ldx .uxnear{gap:2px;padding:6px 10px;margin:8px 0 0}
 
@@ -1394,7 +1394,25 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 <style id="uxmain-space">/* room for the main filters box before the UI script fills it (heights measured 9 Dec 2026) */
 .ldx #uxmain:empty{min-height:236px}@media (min-width:412px){.ldx #uxmain:empty{min-height:223px}}@media (min-width:821px){.ldx #uxmain:empty{min-height:170px}}
 </style>
-</head><body>
+<!-- brand:map --><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Lora:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><style id="cm-map">
+.topbar{background:#1D426F!important;color:#fff!important;border-bottom:0!important}
+.topbar .brand{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important}
+.topbar .cm-home{grid-row:1/4;display:flex!important;align-items:center;justify-content:center;flex:none;min-width:40px;min-height:44px;color:#fff!important;margin:0 8px 0 -4px}
+.topbar .cm-mark{height:26px;width:auto;display:block}
+.topbar .title{font-weight:500!important;letter-spacing:-.005em!important;color:#fff!important}
+.topbar .title em{color:#fff!important;font-weight:400!important}
+.topbar .eyebrow,.topbar .byline{color:#E4EDF7!important}
+.topbar a{color:#fff!important}
+.topbar :focus-visible{outline-color:#FFBD58!important}
+.topbar .views{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.28)!important;border-radius:6px!important}
+.topbar .views button{color:#fff!important;border-radius:4px!important}
+.topbar .views button[aria-pressed=true]{background:#F7F6EF!important;color:#10263F!important}
+.topbar .views button[aria-pressed=true] *{color:#10263F!important}
+.topbar .uxcopy,.topbar .ibtn,.topbar .tbact>button,.topbar .xbtn{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:6px!important}
+.topbar .tbact>button *,.topbar .xbtn *{color:#fff!important}
+.topbar .uxcopy::before{background:#fff!important}
+@media (min-width:1100px){.topbar .title{white-space:nowrap!important}}
+</style><!-- /brand:map --></head><body>
 <noscript><div style="max-width:760px;margin:24px auto;padding:0 16px;font:16px/1.5 sans-serif"><h1>5000 London Churches and London Data</h1>
 <p>A free, open map of 5,090 churches across London’s 33 boroughs and 684 wards. Each church shows its denomination, location, Sunday attendance where the church has published it, finances from the Charity Commission and nearby churches. Ward colours show the Church Presence Gap Index alongside Census 2011 and 2021, GLA population projections, transport and planned new homes.</p>
 <p>For churches, mission agencies and researchers to plan with. The interactive map needs JavaScript.</p>
@@ -1408,11 +1426,10 @@ b,strong,th,h1,h2,h3,h4,h5,h6,summary{font-weight:600}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without holding up the first paint (9 Dec 2026); with display=optional (9 Dec 2026): if the fonts are not there at once, this visit keeps the fallback font, so text never jumps when they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=optional"></noscript>
+<noscript></noscript>
 <div class="shell" id="shell" data-view="map" data-ldp="c"><script>try{var p=localStorage.getItem('ldPanel');if(/^[cwx]$/.test(p))document.getElementById('shell').dataset.ldp=p}catch(e){}</script>
 <header class="topbar">
-  <div class="brand"><div class="eyebrow">Census 2011 and 2021 · GLA projections 2026 · TfL · Met Police · HM Land Registry · Planning London Datahub · DfE · Charity Commission · December 2026</div><h1 class="title">5000 London Churches and <em>London Data</em></h1><div class="byline"><a href="/" class="cmhome">ChurchMaps</a> · Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a> · <a href='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&amp;entry.548406283=London+%E5%80%AB%E6%95%A6' target='_blank' rel='noopener'>Report a correction</a></div></div>
+  <div class="brand"><a class="cm-home" href="/" aria-label="ChurchMaps home"><svg class="cm-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 78" fill="currentColor"><path fill-rule="evenodd" d="M0 1L22 11L22 78L0 68ZM25 11L50 0L75 11L75 78L50 68L25 78ZM78 11L100 1L100 68L78 78ZM45 13L55 13L55 27L70 27L70 37L55 37L55 64L45 64L45 37L30 37L30 27L45 27Z"/></svg></a><div class="eyebrow">Census 2011 and 2021 · GLA projections 2026 · TfL · Met Police · HM Land Registry · Planning London Datahub · DfE · Charity Commission · December 2026</div><h1 class="title">5000 London Churches and <em>London Data</em></h1><div class="byline"><a href="/" class="cmhome">ChurchMaps</a> · Made by <a href='https://linktr.ee/freddylaw' target='_blank' rel='noopener'>Freddy Law</a> · <a href='https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&amp;entry.548406283=London+%E5%80%AB%E6%95%A6' target='_blank' rel='noopener'>Report a correction</a></div></div>
   <div class="uxhdr">
   <nav class="views" role="tablist" aria-label="View">
     <button id="vMap" role="tab" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Map</button>
@@ -2163,14 +2180,14 @@ const XCANV=L.canvas({pane:'xpts',padding:.3,tolerance:5});
 const XG={sat:L.layerGroup(),lines:L.layerGroup(),st:L.layerGroup(),fut:L.layerGroup(),soc:L.layerGroup(),est:L.layerGroup(),oa:L.layerGroup(),he:L.layerGroup(),sch:L.layerGroup()};
 const X$=id=>document.getElementById(id);
 function xpop(h){return `<div class="xpop">${h}</div>`}
-const HECOL={'Catholic':'#7d3c98','Catholic (Jesuit)':'#7d3c98','Church of England':'#3b2a8c','Church of England (evangelical)':'#3b2a8c','Methodist':'#c0472f','Salvation Army':'#b23a3a','Baptist':'#0f7c86'};
+const HECOL={'Catholic':'#7d3c98','Catholic (Jesuit)':'#7d3c98','Church of England':'#1D426F','Church of England (evangelical)':'#1D426F','Methodist':'#c0472f','Salvation Army':'#b23a3a','Baptist':'#0f7c86'};
 const heCol=h=>h.st!=='Open'?'#8a8f9c':HECOL[h.tr]||(/Pentecostal/.test(h.tr)?'#d9730d':'#1f6f43');
 const HEL={'University with a Christian foundation':'U','Church-founded college in a university':'U','Theological college or seminary':'S','Church-run Bible college':'B','Christian training centre':'T','Closed':'×'};
 function xHE(){const g=XG.he;g.clearLayers();const v=X$('xhe').value;if(v==='none'||!XL.d)return;
  XL.d.he.filter(h=>v==='all'||(v==='open'?h.st==='Open':h.t===v)).forEach(h=>{
   const ic=L.divIcon({className:'xhe',html:`<span style="background:${heCol(h)}">${HEL[h.t]||'C'}</span>`,iconSize:[20,20],iconAnchor:[10,10]});
   L.marker([h.lat,h.lon],{icon:ic,keyboard:false,title:h.n}).bindPopup(xpop(`<b>${esc(h.n)}</b><div>${esc(h.t)} · ${esc(h.tr)}</div>${h.st!=='Open'?`<div class="xbad">${esc(h.st)}</div>`:''}<div class="src">${esc(h.a)}, ${esc(h.pc)} · ${esc(h.b)}</div><p>${esc(h.note)}</p><div>${link(h.u)}</div><div class="src">${esc(h.chk)}</div>`),{maxWidth:300}).addTo(g)})}
-const SCHC={cofe:'#3b2a8c',rc:'#7d3c98',oth:'#1f9e89'};
+const SCHC={cofe:'#1D426F',rc:'#7d3c98',oth:'#1f9e89'};
 const schK=s=>/Church of England|Anglican/.test(s.f)?'cofe':/Catholic/.test(s.f)?'rc':'oth';
 function xSCH(){const g=XG.sch;g.clearLayers();const v=X$('xsch').value;if(v==='none'||!XL.d)return;
  XL.d.sch.filter(s=>v==='all'||(v==='ind'?s.ind:v==='state'?!s.ind:v==='Primary'||v==='Secondary'?s.ph===v:schK(s)===v)).forEach(s=>{
@@ -2179,7 +2196,7 @@ function xLINES(){const g=XG.lines;g.clearLayers();if(!X$('xlines').checked||!XL
  XL.d.tfl.lines.forEach(l=>{L.geoJSON(l.g,{pane:'xline',style:{color:l.c,weight:l.m==='Underground'?3:2.4,opacity:.9,dashArray:l.m==='London Overground'?'1 0':null}}).bindTooltip(`${esc(l.n)} (${esc(l.m)})`,{sticky:true}).addTo(g)})}
 function xST(){const g=XG.st;g.clearLayers();const v=X$('xst').value;if(v==='none'||!XL.d)return;
  XL.d.tfl.st.filter(s=>v==='all'||(v==='new'?s.new:s.m.includes(v))).forEach(s=>{
-  L.circleMarker([s.lat,s.lon],{renderer:XCANV,radius:s.new?6:3.4,color:s.new?'#d9730d':'#17192a',weight:s.new?2.4:1.3,fillColor:'#fff',fillOpacity:1}).bindTooltip(`<b>${esc(s.n)}</b><br>${esc(s.m.join(' · '))}${s.l.length?'<br><span class="src">'+esc(s.l.join(', '))+'</span>':''}${s.new?'<br><b>'+esc(s.new)+'</b>':''}`).addTo(g)})}
+  L.circleMarker([s.lat,s.lon],{renderer:XCANV,radius:s.new?6:3.4,color:s.new?'#d9730d':'#10263F',weight:s.new?2.4:1.3,fillColor:'#fff',fillOpacity:1}).bindTooltip(`<b>${esc(s.n)}</b><br>${esc(s.m.join(' · '))}${s.l.length?'<br><span class="src">'+esc(s.l.join(', '))+'</span>':''}${s.new?'<br><b>'+esc(s.new)+'</b>':''}`).addTo(g)})}
 const FUTC={'Under construction':'#c0472f','Approved, construction delayed':'#d9730d','Planned, not funded':'#2f6fd1','Route safeguarded, not funded':'#7d3c98'};
 function xFUT(){const g=XG.fut;g.clearLayers();const v=X$('xfut').value;if(v==='none'||!XL.d)return;
  XL.d.fut.filter(f=>v==='all'||f.s===v).forEach(f=>{const c=FUTC[f.s]||'#555';
@@ -2202,7 +2219,7 @@ map.on('moveend zoomend',xSatView);
 {const _ws=wstyle;wstyle=function(f){const s=_ws(f);if(XL.on.sat)s.fillOpacity=s.fillOpacity*.5;return s}}
 function xLegend(){const p=[];
  if(X$('xhe').value!=='none')p.push('<b>Colleges:</b> U university, S seminary or theological college, B Bible college, T training centre, × closed. Colour = tradition.');
- if(X$('xsch').value!=='none')p.push('<b>Schools:</b> <i class="xdot" style="background:#3b2a8c"></i>Church of England <i class="xdot" style="background:#7d3c98"></i>Catholic <i class="xdot" style="background:#1f9e89"></i>other Christian; black ring = independent.');
+ if(X$('xsch').value!=='none')p.push('<b>Schools:</b> <i class="xdot" style="background:#1D426F"></i>Church of England <i class="xdot" style="background:#7d3c98"></i>Catholic <i class="xdot" style="background:#1f9e89"></i>other Christian; black ring = independent.');
  if(X$('xfut').value!=='none')p.push('<b>Future stations:</b> '+Object.entries(FUTC).map(([k,c])=>`<span style="color:${c}">●</span> ${k}`).join(' '));
  if(X$('xst').value!=='none')p.push('<b>Stations:</b> orange ring = opened since 2021.');
  if(X$('xsoc').checked)p.push('<b>Social housing:</b> <i class="xdot" style="background:#e0708f"></i>50–70% of households <i class="xdot" style="background:#8b1e3f"></i>70%+ (Census 2021 output areas).');
@@ -2598,7 +2615,7 @@ addEventListener('resize',()=>{if(!$1('#card').hidden)dock(true)});
 
 /* ---------- 6. Layer symbols that differ by shape ---------- */
 const svgI=(w,h,b)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${b}</svg>`;
-const stIcon=s=>{const nw=!!s.new;const z=nw?12:8;return L.divIcon({className:'uxsti',html:svgI(z,z,`<rect x="1" y="1" width="${z-2}" height="${z-2}" fill="#fff" stroke="${nw?'#d9730d':'#17192a'}" stroke-width="${nw?2.2:1.4}"/>`),iconSize:[z,z],iconAnchor:[z/2,z/2]})};
+const stIcon=s=>{const nw=!!s.new;const z=nw?12:8;return L.divIcon({className:'uxsti',html:svgI(z,z,`<rect x="1" y="1" width="${z-2}" height="${z-2}" fill="#fff" stroke="${nw?'#d9730d':'#10263F'}" stroke-width="${nw?2.2:1.4}"/>`),iconSize:[z,z],iconAnchor:[z/2,z/2]})};
 xST=function(){const g=XG.st;g.clearLayers();const v=X$('xst').value;if(v==='none'||!XL.d)return;
  XL.d.tfl.st.filter(s=>v==='all'||(v==='new'?s.new:s.m.includes(v))).forEach(s=>{
   L.marker([s.lat,s.lon],{icon:stIcon(s),keyboard:false,pane:'xpts'}).bindTooltip(`<b>${esc(s.n)}</b><br>${esc(s.m.join(' · '))}${s.l.length?'<br><span class="src">'+esc(s.l.join(', '))+'</span>':''}${s.new?'<br><b>'+esc(s.new)+'</b>':''}`).addTo(g)})};
@@ -2610,17 +2627,17 @@ xSOC=function(){const g=XG.soc;g.clearLayers();if(!X$('xsoc').checked||!XL.d)ret
  const fc={type:'FeatureCollection',features:XL.d.soc.map(s=>({type:'Feature',properties:{k:s.k},geometry:s.g}))};
  /* a light casing under a dark line reads on every ward colour, light or dark */
  L.geoJSON(fc,{pane:'xpoly',interactive:false,style:f=>({color:'#ffffff',weight:f.properties.k==='b'?4:3,opacity:.85,fill:false})}).addTo(g);
- L.geoJSON(fc,{pane:'xpoly',interactive:false,style:f=>({color:'#17192a',weight:f.properties.k==='b'?2:1.2,dashArray:f.properties.k==='b'?null:'4 3',opacity:1,fill:false})}).addTo(g)};
+ L.geoJSON(fc,{pane:'xpoly',interactive:false,style:f=>({color:'#10263F',weight:f.properties.k==='b'?2:1.2,dashArray:f.properties.k==='b'?null:'4 3',opacity:1,fill:false})}).addTo(g)};
 xEST=function(){const g=XG.est;g.clearLayers();const v=X$('xest').value;if(v==='none'||!XL.d)return;
  XL.d.est.filter(e=>v==='all'||(v==='future'?e.s!=='Completed':e.s===v)).forEach(e=>{const done=e.s==='Completed';
-  L.circleMarker([e.lat,e.lon],{renderer:XCANV,radius:Math.max(5,Math.min(16,Math.sqrt(e.pr||50)/2.6)),color:done?'#5b6a7a':'#17192a',weight:done?1.6:2.4,dashArray:done?'3 3':null,fillColor:'#ffffff',fillOpacity:.35}).bindPopup(xpop(`<b>${esc(e.n)}</b><div>${esc(e.b)} · ${esc(e.s)}${e.d?' · decided '+esc(e.d):''}</div><div>${e.ex??'–'} existing homes → ${e.pr??'–'} proposed</div><p class="src">${esc(e.desc)}</p><div class="src">Planning application ${esc(e.ref||'')} · Planning London Datahub</div>`),{maxWidth:320}).addTo(g)})};
-const sym={st:svgI(10,10,'<rect x="1" y="1" width="8" height="8" fill="#fff" stroke="#17192a" stroke-width="1.4"/>'),stn:svgI(12,12,'<rect x="1" y="1" width="10" height="10" fill="#fff" stroke="#d9730d" stroke-width="2.2"/>'),
- tri:c=>svgI(11,11,`<path d="M5.5 1 L10 10 L1 10 Z" fill="${c}" stroke="#fff"/>`),sb:svgI(18,10,'<path d="M1 5h16" stroke="#fff" stroke-width="4"/><path d="M1 5h16" stroke="#17192a" stroke-width="2"/>'),ea:svgI(12,12,'<circle cx="6" cy="6" r="4.6" fill="#fff" fill-opacity=".35" stroke="#17192a" stroke-width="2"/>'),ed:svgI(12,12,'<circle cx="6" cy="6" r="4.6" fill="#fff" fill-opacity=".35" stroke="#5b6a7a" stroke-width="1.6" stroke-dasharray="3 3"/>'),sa:svgI(18,10,'<path d="M1 5h16" stroke="#fff" stroke-width="3"/><path d="M1 5h16" stroke="#17192a" stroke-width="1.2" stroke-dasharray="4 3"/>')};
+  L.circleMarker([e.lat,e.lon],{renderer:XCANV,radius:Math.max(5,Math.min(16,Math.sqrt(e.pr||50)/2.6)),color:done?'#5b6a7a':'#10263F',weight:done?1.6:2.4,dashArray:done?'3 3':null,fillColor:'#ffffff',fillOpacity:.35}).bindPopup(xpop(`<b>${esc(e.n)}</b><div>${esc(e.b)} · ${esc(e.s)}${e.d?' · decided '+esc(e.d):''}</div><div>${e.ex??'–'} existing homes → ${e.pr??'–'} proposed</div><p class="src">${esc(e.desc)}</p><div class="src">Planning application ${esc(e.ref||'')} · Planning London Datahub</div>`),{maxWidth:320}).addTo(g)})};
+const sym={st:svgI(10,10,'<rect x="1" y="1" width="8" height="8" fill="#fff" stroke="#10263F" stroke-width="1.4"/>'),stn:svgI(12,12,'<rect x="1" y="1" width="10" height="10" fill="#fff" stroke="#d9730d" stroke-width="2.2"/>'),
+ tri:c=>svgI(11,11,`<path d="M5.5 1 L10 10 L1 10 Z" fill="${c}" stroke="#fff"/>`),sb:svgI(18,10,'<path d="M1 5h16" stroke="#fff" stroke-width="4"/><path d="M1 5h16" stroke="#10263F" stroke-width="2"/>'),ea:svgI(12,12,'<circle cx="6" cy="6" r="4.6" fill="#fff" fill-opacity=".35" stroke="#10263F" stroke-width="2"/>'),ed:svgI(12,12,'<circle cx="6" cy="6" r="4.6" fill="#fff" fill-opacity=".35" stroke="#5b6a7a" stroke-width="1.6" stroke-dasharray="3 3"/>'),sa:svgI(18,10,'<path d="M1 5h16" stroke="#fff" stroke-width="3"/><path d="M1 5h16" stroke="#10263F" stroke-width="1.2" stroke-dasharray="4 3"/>')};
 xLegend=function(){const p=[],S_=s=>`<span class="uxsym">${s}</span>`;
  if(X$('xst').value!=='none')p.push(`<b>Stations</b> ${S_(sym.st)}station ${S_(sym.stn)}opened since 2021`);
  if(X$('xfut').value!=='none')p.push('<b>Future stations</b> '+Object.entries(FUTC).map(([k,c])=>`<span style="color:${c}">⊕</span> ${k}`).join(' '));
  if(X$('xhe').value!=='none')p.push('<b>Colleges</b> lettered squares: U university, S seminary, B Bible college, T training centre, × closed');
- if(X$('xsch').value!=='none')p.push(`<b>Schools</b> ${S_(sym.tri('#3b2a8c'))}Church of England ${S_(sym.tri('#7d3c98'))}Catholic ${S_(sym.tri('#1f9e89'))}other Christian; black edge = independent`);
+ if(X$('xsch').value!=='none')p.push(`<b>Schools</b> ${S_(sym.tri('#1D426F'))}Church of England ${S_(sym.tri('#7d3c98'))}Catholic ${S_(sym.tri('#1f9e89'))}other Christian; black edge = independent`);
  if(X$('xsoc').checked)p.push(`<b>Social housing</b> ${S_(sym.sa)}50–70% of households ${S_(sym.sb)}70% or more`);
  if(X$('xest').value!=='none')p.push(`<b>Estate regeneration</b> ${S_(sym.ea)}approved or under way ${S_(sym.ed)}completed; size = homes`);
  if(X$('xoa').checked)p.push('<b>Opportunity Areas</b> teal dashed outline');
@@ -2734,11 +2751,11 @@ async function attSave(copy){const R=attRows();const n=R.length-1;
 const GAP=D3.gap;let gapLayer=null;
 function gapDraw(){const on=$1('#xgap')&&$1('#xgap').checked;if(!GAP)return;
  if(on&&!gapLayer){const R=GAP.runs.map(([r,c0,c1])=>{const n=GAP.lat0-r*GAP.dlat,s=n-GAP.dlat,w=GAP.lon0+c0*GAP.dlon,e=GAP.lon0+(c1+1)*GAP.dlon;return [[s,w],[s,e],[n,e],[n,w]]});
-   gapLayer=L.polygon(R,{pane:'xpoly',renderer:L.canvas({pane:'xpoly'}),interactive:false,stroke:false,fillColor:'#17192a',fillOpacity:.55,className:'uxgapl'})}
+   gapLayer=L.polygon(R,{pane:'xpoly',renderer:L.canvas({pane:'xpoly'}),interactive:false,stroke:false,fillColor:'#10263F',fillOpacity:.55,className:'uxgapl'})}
  if(gapLayer){if(on&&!map.hasLayer(gapLayer))gapLayer.addTo(map);if(!on&&map.hasLayer(gapLayer))gapLayer.remove()}
  xLegend()}
 {const el=$1('#xgap');if(el)el.addEventListener('change',gapDraw)}
-{const _xl=xLegend;xLegend=function(){_xl.apply(this,arguments);if($1('#xgap')&&$1('#xgap').checked&&GAP){const x=$1('#xleg');const s='<span class="uxsym"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><rect x="1" y="1" width="12" height="8" fill="#17192a" fill-opacity=".55"/></svg></span>';
+{const _xl=xLegend;xLegend=function(){_xl.apply(this,arguments);if($1('#xgap')&&$1('#xgap').checked&&GAP){const x=$1('#xleg');const s='<span class="uxsym"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><rect x="1" y="1" width="12" height="8" fill="#10263F" fill-opacity=".55"/></svg></span>';
   x.innerHTML=(x.innerHTML?x.innerHTML+'<br>':'')+`<b>Far from a church</b> ${s}homes more than 1 km in a straight line from a mapped worship place: about ${N(GAP.res)} residents, ${GAP.pct}% of London`}}}
 /* the same figure for each ward, as a measure */
 if(D3.wgap){WD.forEach(w=>{w.gapr=D3.wgap[w.c]??0});

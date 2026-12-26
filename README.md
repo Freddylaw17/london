@@ -69,6 +69,19 @@ read and quote the figures without running the map. They are built by
 ward figures averaged, weighted by residents; churches counted by their `borough`
 field. GitHub Actions fails if they are out of date.
 
+## Brand look
+
+Every page carries the ChurchMaps brand look (Marine 1.2), applied by `scripts/brand_look.py`:
+the shared site header and fonts on the content pages, and a Marine masthead with the ChurchMaps
+mark on the map page. The map's colour ramp, legend wording and dark theme are not changed by it.
+
+- `scripts/build_area_pages.py` applies it to every page it writes. After editing any other page
+  by hand, run `python3 scripts/brand_look.py`; `--check` fails in CI if a page lacks it.
+- `scripts/brand/header.snippet` and `scripts/brand/fonts.snippet` are copies of the files in
+  `brand/` of the main repository (freddylaw17.github.io). When the header changes there, copy
+  them here again and re-run the script. The stylesheet `/brand/brand.css` is served by the main
+  repository, so opening a content page from this folder alone shows it without that stylesheet.
+
 ## Reporting a correction
 
 Each church card has a **Suggest a correction or add information** link. It opens a
